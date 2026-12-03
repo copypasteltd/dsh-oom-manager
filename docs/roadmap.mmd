@@ -1,0 +1,41 @@
+gantt
+    title DSH OOM Manager - observed baseline and estimated follow-up (anchor 2026-12-03)
+    dateFormat YYYY-MM-DD
+    axisFormat %b %d
+    todayMarker off
+
+    %% Anchor is the user-supplied calendar date, 2026-12-03.
+    %% All future task dates/durations are planning estimates in calendar days, not commitments.
+    %% Baseline means source implementation observed; it does not claim native deployment acceptance.
+    %% Current implementation: src/host/index.mjs; src/host/service.mjs; src/host/runtime.mjs;
+    %% src/client/panel.mjs; src/host/desktop-bridge.mjs; integration/desktop/*.mjs.
+    %% Full transaction library: src/supervisor/index.mjs and src/supervisor/CONTRACT.md.
+    %% The production Host wires the local rc5 facade only when marker 1 is present.
+    %% Local rc5 saves next-launch config after native consent; AWAITING_NORMAL_QUIT.
+    %% No automatic quit, full transactional restart, or automatic rollback is claimed.
+
+    section Observed source baseline
+        Diagnostics - settings - local rc5 save implemented :done, milestone, baseline, 2026-12-03, 0d
+        Independent supervisor contract implemented :done, milestone, library, 2026-12-03, 0d
+
+    section Current release acceptance - estimated
+        Freeze source evidence and delivery artifacts :crit, evidence, 2026-12-03, 1d
+        Native consent and manual normal-quit walkthrough :crit, native, after evidence, 2d
+        Reproducible checks and recovery guidance review :crit, checks, after native, 1d
+        Stabilization buffer for observed failures :crit, buffer, after checks, 2d
+        Review current release evidence :milestone, release, after buffer, 0d
+
+    section Optional full cooperative executor - estimated
+        Native feasibility and trust boundary review :feasibility, 2026-12-04, 3d
+        Explicit product decision to fund adapter :milestone, decision, after feasibility, 0d
+        Durable handoff and complete native adapter :executor, after decision, 5d
+        Restart health and one owned recovery matrix :matrix, after executor, 3d
+        Review full contract evidence before enabling :milestone, contract, after matrix, 0d
+
+    %% Critical path for current release: evidence -> native -> checks -> buffer -> release.
+    %% Earliest estimated review is 2026-12-09, with 2 calendar days of explicit buffer.
+    %% Optional executor dates are a scenario beginning after a positive decision, not authorization.
+    %% Risks: exact rc5 build fingerprints, native-dialog availability, clean task teardown,
+    %% packaged Node/Electron heap ceilings, and uncertain effects across process loss.
+    %% A successful config save is not proof that the next Host reached its heap target.
+    %% Acceptance evidence must measure the reopened Host; never reuse diagram receipts as plugin tests.

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/copypasteltd/dsh-oom-manager/schemas/monitoring.schema.json",
+  "title": "MonitoringConfigV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "revision",
+    "enabled",
+    "sampleIntervalMs",
+    "historyMaxSamples",
+    "warningPercent",
+    "criticalPercent"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "sampleIntervalMs": {
+      "type": "integer",
+      "minimum": 5000,
+      "maximum": 60000,
+      "default": 10000
+    },
+    "historyMaxSamples": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 1440,
+      "default": 720
+    },
+    "warningPercent": {
+      "type": "integer",
+      "minimum": 50,
+      "maximum": 94,
+      "default": 75
+    },
+    "criticalPercent": {
+      "type": "integer",
+      "minimum": 51,
+      "maximum": 95,
+      "default": 85
+    }
+  },
+  "$comment": "Semantic validation additionally requires warningPercent < criticalPercent; clearPercent is warningPercent - 5. Defaults do not change launch configuration."
+}

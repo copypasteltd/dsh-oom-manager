@@ -1,0 +1,25 @@
+# Changelog / 更新说明
+
+## 0.1.0-alpha.1 — 2026-12-03
+
+### Added / 新增
+
+- In-process Host runtime/isolate identity, actual V8 heap limits, separate JS/native/system metrics, bounded history and persistent-pressure rules. / Host原位运行时识别、实际堆边界、分域内存、有界历史与持续压力规则。
+- Bilingual DSH settings tab, monitoring/draft revision checks, scoped history paging, sanitized crash evidence and exports. / 双语设置、监测与草稿修订、历史分页、崩溃证据和脱敏导出。
+- Strict authenticated/owner HTTP interface preserving DSH admission rules and request budgets. / 保留DSH准入规则、按owner授权及请求预算。
+- Exact Windows stock rc.5 and previous local Node baseline prepare/install/restore chain; complete physical resource verification. / 精确Windows官方rc.5和已有本地Node基线准备、安装、恢复及完整资源校验。
+- Native-confirmed next-launch runtime/old-space settings, default preservation, a separate opt-in normal-quit reopening helper, no automatic task interruption. / 原生确认的下次启动配置、保留默认及独立确认的正常退出后重开助手。
+- Durable cooperative Supervisor and concrete owned managed-Host integration with trusted lifecycle-guard requirement. / 耐久Supervisor及要求可信生命周期guard的managed Host适配。
+- Real isolated DSH Host/auth/settings tests and actual-action recording, editable draw.io, checked Archify HTML, dated estimated roadmap. / 真实隔离Host/认证/设置测试与实际操作录制、可编辑图和路线图。
+
+### Scope and evidence / 范围与证据
+
+- This is an alpha engineering delivery, not a claim that every target in the complete requirements has passed production acceptance. / 本版为alpha工程交付，不表示完整目标所有项目均通过生产验收。
+- Local Desktop mode saves next-launch settings and optionally prepares reopening after normal quit; it does not claim full automatic drain/restart/rollback or durable post-exit operation history. / 本地Desktop不冒充完整自动事务，操作历史限Host会话。
+- Managed-headless real transaction tests use an explicit isolated no-task profile. General production task profiles need an independently verified core-aware guard. / 实际managed事务测试使用明确无任务隔离profile，生产任务需额外可信guard。
+- No production profile, installation, credentials or runtime was changed by repository tests. / 仓库测试未改生产profile、安装、凭据或运行时。
+- No 24-hour soak, cross-platform Desktop install, official updater coordination or universal signed runtime-download service is claimed. / 未宣称24小时长稳、跨平台Desktop安装、官方更新器集成或通用签名下载服务通过。
+
+### Maintenance / 维护
+
+Update tests, both READMEs, the single requirements status, compatibility and release evidence with behavior changes. Commit and push authorized updates to origin without force push. / 行为更新同步测试、中英README、单份需求实施状态、兼容与证据；提交并推送授权origin，不force-push。

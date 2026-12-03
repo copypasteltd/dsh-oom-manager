@@ -1,0 +1,16 @@
+import http from 'node:http';
+import {readFile,mkdir} from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import {fileURLToPath} from 'node:url';
+import {build} from 'esbuild';
+import {OomService} from '../src/host/service.mjs';
+import {publicError} from '../src/shared/errors.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+await mkdir(path.join(root,'.local'),{recursive:true});
+await build({entryPoints:[path.join(root,'scripts/preview-client.mjs')],outfile:path.join(root,'.local/preview-client.js'),bundle:true,platform:'browser',format:'esm',define:{'process.env.NODE_ENV':'"production"'},logLevel:'silent'});
+const service=new OomService({stateDirectory:path.join(root,'.local/preview-state')});await service.initialized;
+const page='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DSH OOM Manager — isolated preview</title><style>html{color-scheme:light dark}body{margin:0;background:light-dark(#f5f6fa,#10131b);font-family:system-ui,sans-serif}.preview-note{font-size:12px;padding:12px 24px;color:light-dark(#454b60,#b9bfd0);border-bottom:1px solid #7774}#app{max-width:1320px;margin:auto;padding:24px}</style><div class="preview-note">Isolated preview · Metrics belong to this preview Node process, not the installed DSH Host. / 隔离预览：指标来自本预览进程，不代表已安装的 DSH 宿主。</div><div id="app"></div><script type="module" src="/preview-client.js"></script></html>';
+const server=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'http://127.0.0.1');if(!['127.0.0.1','localhost'].includes((req.headers.host||'').split(':')[0])){res.writeHead(403);return res.end();}if(req.method==='GET'&&url.pathname==='/'){res.setHeader('content-type','text/html;charset=utf-8');return res.end(page);}if(req.method==='GET'&&url.pathname==='/preview-client.js'){res.setHeader('content-type','text/javascript');return res.end(await readFile(path.join(root,'.local/preview-client.js')));}if(req.method==='POST'&&url.pathname.startsWith('/preview-api/')){if(req.headers.origin&&req.headers.origin!=='http://'+req.headers.host){res.writeHead(403);return res.end();}let body='';for await(const part of req){body+=part;if(body.length>16384){res.writeHead(413);return res.end();}}const value=await service.dispatch(url.pathname.slice(13),JSON.parse(body||'{}'),{canRead:true,canConfigure:true,ownerId:'isolated-preview'});res.setHeader('content-type','application/json');return res.end(JSON.stringify({ok:true,value}));}res.writeHead(404);res.end();}catch(error){res.setHeader('content-type','application/json');res.end(JSON.stringify({ok:false,error:publicError(error)}));}});
+server.listen(Number(process.env.OOM_PREVIEW_PORT)||0,'127.0.0.1',()=>console.log('Isolated preview: http://127.0.0.1:'+server.address().port));
+const close=()=>server.close(async()=>{await service.dispose();process.exit(0)});process.once('SIGINT',close);process.once('SIGTERM',close);

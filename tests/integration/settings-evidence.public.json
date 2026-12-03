@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-03T02:10:01.818Z",
+  "durationMs": 15453,
+  "frameTiming": "actual monotonic capture starts; no generated or simulated images",
+  "fpsTarget": 2,
+  "hostPid": 48628,
+  "node": "24.21.0",
+  "heapLimitBytes": 1006632960,
+  "actions": [
+    {
+      "elapsedMs": 0,
+      "action": "English overview shows actual Host process and heap"
+    },
+    {
+      "elapsedMs": 2062,
+      "action": "Switch panel locale EN to Chinese"
+    },
+    {
+      "elapsedMs": 4043,
+      "action": "Change monitoring interval from 10 to 15 seconds"
+    },
+    {
+      "elapsedMs": 5559,
+      "action": "Real Host confirms monitoring revision 1"
+    },
+    {
+      "elapsedMs": 8025,
+      "action": "Choose 16 GiB old-space for saved draft only"
+    },
+    {
+      "elapsedMs": 9548,
+      "action": "Real Host confirms draft revision 1; no apply"
+    },
+    {
+      "elapsedMs": 12054,
+      "action": "Refresh confirms actual Host and heap unchanged after saving draft"
+    }
+  ],
+  "rpc": [
+    {
+      "method": "inspect",
+      "http": 200,
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "crashes",
+      "http": 200,
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "getMonitoringConfig",
+      "http": 200,
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "getDraft",
+      "http": 200,
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "history",
+      "http": 200,
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "updateMonitoringConfig",
+      "http": 200,
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "saveDraft",
+      "http": 200,
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "inspect",
+      "http": 200,
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "history",
+      "http": 200,
+      "ok": true,
+      "error": null
+    }
+  ],
+  "scope": "real isolated DSH settings modules and plugin RPC; synthetic root chrome and absent Session adapter",
+  "noApply": true,
+  "externalBrowserRequests": [],
+  "pageErrors": [],
+  "officialModules": [
+    "@deepseek-ai/dsh-api-gateway",
+    "@deepseek-ai/dsh-client-modules",
+    "@deepseek-ai/dsh-client-ui-renderer",
+    "@deepseek-ai/dsh-client-ui-settings",
+    "@deepseek-ai/dsh-client-locale",
+    "@deepseek-ai/dsh-client-ui-settings-plugins",
+    "dsh-integration-settings",
+    "@deepseek-ai/dsh-api-remote-access",
+    "@deepseek-ai/dsh-api-remotes",
+    "dsh-oom-manager",
+    "@deepseek-ai/dsh-client-connection",
+    "@deepseek-ai/dsh-typert-registry"
+  ]
+}

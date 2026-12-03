@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "pluginVersion": "0.1.0-alpha.1",
+  "nodeMinimum": "24.0.0",
+  "diagnostics": {
+    "verified": [
+      {
+        "dsh": "0.2.2-rc.5",
+        "node": "24.21.0",
+        "os": "win32",
+        "arch": "x64",
+        "scope": "real isolated Host RPC and official settings module browser fixture"
+      }
+    ]
+  },
+  "desktopAdapters": [
+    {
+      "adapterId": "stock-windows-rc5-5ec8-v1",
+      "platform": "win32",
+      "arch": "x64",
+      "dsh": "0.2.2-rc.5",
+      "baselineArchiveSha256": "5ec8acd9e72b93b6680c953c1be44a729fd3a5170e472e8025690a1713d20f69",
+      "mode": "explicit offline installation, native-confirmed next-launch settings",
+      "automaticQuit": false,
+      "transactionalRestart": false,
+      "automaticRollback": false,
+      "defaultRuntime": "packaged-electron",
+      "defaultHeap": "runtime-default",
+      "offlineResourcePreparation": true
+    },
+    {
+      "adapterId": "local-windows-rc5-node-4b1-v1",
+      "platform": "win32",
+      "arch": "x64",
+      "dsh": "0.2.2-rc.5",
+      "baselineArchiveSha256": "4b1cd190c31cf9fe5a2a3d134c64ace9af9aefa0b03544bc8b5b711c285facf0",
+      "mode": "explicit offline installation, native-confirmed next-launch settings",
+      "automaticQuit": false,
+      "transactionalRestart": false,
+      "automaticRollback": false,
+      "defaultRuntime": "packaged-node",
+      "defaultOldSpaceMiB": 16384
+    }
+  ],
+  "unsupportedDefaults": {
+    "unknownDshBuild": "diagnostics-only",
+    "macOSDesktopMutations": false,
+    "linuxDesktopMutations": false,
+    "networkRuntimeAcquisition": false
+  },
+  "notes": [
+    "RuntimeId selects packaged executables, never an arbitrary executable URL or path from Web input.",
+    "Runtime defaults and startup targets are distinct from measured actual heap.",
+    "A generic Supervisor library is supplied; complete native adapter capability is required before its operations are available."
+  ],
+  "managedAdapter": {
+    "adapterId": "managed-dsh-host-v1",
+    "runtime": "DSH0.2.2-rc.5 / Node24.21.0",
+    "trustedLifecycleGuardRequired": true,
+    "verifiedProfile": "isolated no-task headless",
+    "productionTaskProfileVerified": false,
+    "desktopWindowVerified": false,
+    "actualHostHeapAuthAnd30sHealth": true
+  }
+}
