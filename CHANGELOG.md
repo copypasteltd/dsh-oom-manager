@@ -20,6 +20,10 @@
 - No production profile, installation, credentials or runtime was changed by repository tests. / 仓库测试未改生产profile、安装、凭据或运行时。
 - No 24-hour soak, cross-platform Desktop install, official updater coordination or universal signed runtime-download service is claimed. / 未宣称24小时长稳、跨平台Desktop安装、官方更新器集成或通用签名下载服务通过。
 
+### Fixed during acceptance / 验收修复
+
+- Expired native confirmation no longer authorizes a late configuration write or restart-helper preparation. Required IPC deadlines, wall/monotonic checks, native-dialog cancellation, disconnect cancellation, and the final configuration publication guard were added with regression tests. / 修复原生确认过期后仍可能产生晚到副作用的问题：IPC期限、双时钟、原生弹窗/断连取消和最终提交边界检查均有回归测试。
+
 ### Maintenance / 维护
 
 Update tests, both READMEs, the single requirements status, compatibility and release evidence with behavior changes. Commit and push authorized updates to origin without force push. / 行为更新同步测试、中英README、单份需求实施状态、兼容与证据；提交并推送授权origin，不force-push。

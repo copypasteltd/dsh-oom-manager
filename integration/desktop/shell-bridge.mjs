@@ -4,21 +4,29 @@ import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { CONFIG_BASENAME, LaunchConfigStore } from './config-store.mjs';
-import { CAPABILITIES, PROTOCOL, REQUEST_TYPE, RESPONSE_TYPE, canonical, digest, fail, parseRequest, publicError } from './protocol.mjs';
+import { CAPABILITIES, MAX_REQUEST_MS, PROTOCOL, REQUEST_TYPE, RESPONSE_TYPE, canonical, digest, fail, parseRequest, publicError } from './protocol.mjs';
 import { hashFile, hostEnvironment, packagedCatalog, probePackagedVersion, selectLaunch } from './launch.mjs';
 import { SHELL_MODULES, SUPPORTED_BUILD, STOCK_BUILD, findBuild } from './supported-build.mjs';
 
-export async function createParentController({ store, dialog, currentWindow, inspect = () => ({}), prepareRestart, isAvailable = () => true }) {
-  let pending = false;
+export async function createParentController({ store, dialog, currentWindow, inspect = () => ({}), prepareRestart, isAvailable = () => true, clock = Date.now, monotonic = () => performance.now() }) {
+  let pending = false, nativeDialogActive = false;
   return Object.freeze({
-    async handle(value) {
-      const request = parseRequest(value);
+    async handle(value, { signal } = {}) {
+      const request = parseRequest(value), started = monotonic(), budget = request.expiresAt - clock();
+      if (budget > MAX_REQUEST_MS) fail('E_INPUT', 'Request deadline exceeds the 120-second bound');
+      const guard = () => {
+        if (signal?.aborted) fail('E_BRIDGE_UNAVAILABLE', 'Desktop owner IPC disconnected');
+        if (clock() >= request.expiresAt || monotonic() - started >= budget) fail('E_REQUEST_EXPIRED', 'Native confirmation expired; inspect and request again');
+        if (!isAvailable()) fail('E_BRIDGE_UNAVAILABLE', 'Desktop owner is shutting down or updating');
+      };
+      guard();
       if (!isAvailable()) fail('E_BRIDGE_UNAVAILABLE', 'Desktop owner is shutting down or updating');
       if (request.operation === 'inspect') return { capabilities: { ...CAPABILITIES }, launchConfig: await store.read(), ...await inspect() };
-      if (pending) fail('E_BRIDGE_BUSY', 'A native Desktop confirmation is already pending');
+      if (pending || nativeDialogActive) fail('E_BRIDGE_BUSY', 'A native Desktop confirmation is already pending');
       pending = true;
       try {
         const current = await store.check(request.input.expected);
+        guard();
         const target = request.operation === 'configure' ? {
           runtimeId: request.input.runtimeId,
           oldSpace: request.input.oldSpace.mode === 'preserve' ? current.config.oldSpace : request.input.oldSpace,
@@ -37,14 +45,35 @@ export async function createParentController({ store, dialog, currentWindow, ins
           buttons: ['Cancel', applying ? 'Prepare normal restart' : 'Save next launch'],
           defaultId: 0, cancelId: 0, noLink: true,
         };
-        let answer;
-        try { answer = await dialog.showMessageBox(parent, options); }
-        catch { fail('E_CONSENT_UNAVAILABLE', 'Native confirmation is unavailable'); }
+        let answer, timer; const nativeAbort = new AbortController();
+        const cancel = () => nativeAbort.abort();
+        signal?.addEventListener('abort', cancel, { once: true });
+        try {
+          guard();
+          const expiration = new Promise((resolve, reject) => {
+            timer = setTimeout(() => { nativeAbort.abort(); reject(Object.assign(new Error('Native confirmation expired'), { code: 'E_REQUEST_EXPIRED' })); }, Math.max(1, request.expiresAt - clock()));
+            nativeAbort.signal.addEventListener('abort', () => {
+              if (signal?.aborted) reject(Object.assign(new Error('Desktop IPC disconnected'), { code: 'E_BRIDGE_UNAVAILABLE' }));
+            }, { once: true });
+          });
+          nativeDialogActive = true;
+          let native;
+          try { native = Promise.resolve(dialog.showMessageBox(parent, { ...options, signal: nativeAbort.signal })); }
+          catch (error) { nativeDialogActive = false; throw error; }
+          native.then(() => { nativeDialogActive = false; }, () => { nativeDialogActive = false; });
+          answer = await Promise.race([native, expiration]);
+        } catch (error) {
+          guard();
+          if (error.code === 'E_REQUEST_EXPIRED') fail('E_REQUEST_EXPIRED', 'Native confirmation expired; inspect and request again');
+          fail('E_CONSENT_UNAVAILABLE', 'Native confirmation is unavailable');
+        } finally { clearTimeout(timer); signal?.removeEventListener('abort', cancel); nativeAbort.abort(); }
+        guard();
         if (answer?.response !== 1) fail('E_CONSENT_DENIED', 'Native confirmation was declined');
         if (parent.isDestroyed() || !isAvailable()) fail('E_CONSENT_STALE', 'Desktop owner changed during native confirmation');
         await store.check(request.input.expected);
-        if (!applying) return { status: 'saved-for-next-start', restartRequested: false, launchConfig: await store.compareAndSwap(request.input.expected, target) };
-        const helper = prepareRestart ? await prepareRestart({ expected: current.expected, config: current.config }) : null;
+        guard();
+        if (!applying) return { status: 'saved-for-next-start', restartRequested: false, launchConfig: await store.compareAndSwap(request.input.expected, target, { guard }) };
+        const helper = prepareRestart ? await prepareRestart({ expected: current.expected, config: current.config, guard }) : null;
         return { status: helper ? 'awaiting-normal-user-quit' : 'deferred-external-cli', nativeConfirmed: true,
           restartRequested: false, externalExecutorRequired: true, transactionalRestart: false, expected: current.expected,
           helper: helper ? { prepared: true, operationId: helper.operationId } : { prepared: false } };
@@ -69,9 +98,11 @@ export function createOwnedIpcDispatcher({ controller, currentChild }) {
     if (seen.has(requestId)) { reply({ ok: false, error: { code: 'E_REPLAY', message: 'Bridge request was already consumed' } }); return true; }
     if (seen.size >= 4096 || pending) { reply({ ok: false, error: { code: 'E_BRIDGE_BUSY', message: 'Bridge session is busy or exhausted' } }); return true; }
     seen.add(requestId); pending++;
-    Promise.resolve().then(() => controller.handle(message)).then(
+    const abort = new AbortController(), disconnect = () => abort.abort();
+    child.once?.('disconnect', disconnect); child.once?.('close', disconnect);
+    Promise.resolve().then(() => controller.handle(message, { signal: abort.signal })).then(
       result => reply({ ok: true, result }), error => reply({ ok: false, error: publicError(error) }),
-    ).finally(() => { pending--; }).catch(() => {});
+    ).finally(() => { child.removeListener?.('disconnect', disconnect); child.removeListener?.('close', disconnect); pending--; }).catch(() => {});
     return true;
   };
 }
@@ -117,12 +148,14 @@ export async function createRc5ShellBridge({ app, dialog, currentWindow, resourc
     inspect: async () => ({ generation: await store.generation(), activeLaunch: activeLaunch ?? null,
       runtimes: catalog.runtimes.map(runtime => ({ runtimeId: runtime.runtimeId, runtimeDigest: runtime.runtimeDigest,
         engine: runtime.engine, nodeVersion: versions.get(runtime.runtimeId), physicalRuntime: true })) }),
-    prepareRestart: async ({ expected }) => {
+    prepareRestart: async ({ expected, guard }) => {
+      guard();
       if (helper) fail('E_HELPER_BUSY', 'A normal restart helper is already prepared');
       if (!currentChild?.connected || !activeLaunch) fail('E_BRIDGE_UNAVAILABLE', 'No owned Host is running');
       const operationId = randomBytes(16).toString('hex');
       const node = catalog.runtimes.find(runtime => runtime.runtimeId === 'packaged-node');
       const helperPath = path.join(moduleDirectory, 'restart-helper.mjs');
+      guard();
       const processObject = spawn(node.executable, [helperPath], { cwd: resourcesPath,
         env: hostEnvironment(process.env, 'packaged-node'), detached: true, windowsHide: true, stdio: ['ignore', 'ignore', 'ignore', 'ipc'] });
       helper = { processObject, operationId, expected, hostPid: currentChild.pid, prepared: false };
@@ -143,7 +176,7 @@ export async function createRc5ShellBridge({ app, dialog, currentWindow, resourc
       });
       processObject.send({ type: 'prepare', protocol: PROTOCOL, operationId, parentPid: process.pid, hostPid: currentChild.pid,
         resourcesPath, electronExecutable, moduleDirectory, configPath: store.configPath, expected, resourceDigests: catalog.resourceDigests, metadataDigest: digest(metadata) }, () => {});
-      try { await ready; await store.check(expected); helper.prepared = true; }
+      try { await ready; guard(); await store.check(expected); guard(); helper.prepared = true; }
       catch { if (processObject.connected) processObject.disconnect(); helper = undefined; fail('E_HELPER_UNAVAILABLE', 'External helper did not accept the prepared launch'); }
       processObject.unref(); processObject.channel?.unref();
       return { operationId };

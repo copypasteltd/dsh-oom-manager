@@ -41,7 +41,7 @@
                   → 真实Host/堆/认证健康回读 → 提交或一次受控恢复
 ~~~
 
-第一条是精确Windows版本的可用设置流程；第二条包含已用真实DSH无任务headless profile验证的managed Host执行器，必须有可信生命周期guard；不能接管现有Desktop或替生产任务profile背书，也不能用本地“保存后手动退出”冒充完整自动事务。详见[启动器适配说明](<integration/desktop/README.md>)、[Supervisor API](<src/supervisor/CONTRACT.md>)。
+第一条是精确Windows版本的可用设置流程；第二条包含已用真实DSH无任务headless profile验证的managed Host执行器，必须有可信生命周期guard；不能接管现有Desktop或替生产任务profile背书，也不能用本地“保存后手动退出”冒充完整自动事务。详见[启动器适配说明](<integration/desktop/README.md>)、[Supervisor API](<src/supervisor/CONTRACT.md>)和[managed Host接口及限制](<src/adapters/README.md>)。
 
 ![架构总览](<assets/diagrams/runtime-memory.png>)
 
@@ -99,7 +99,7 @@ node integration/desktop/install-rc5.mjs /new/review-directory /path/to/resource
 5. 保存工作并从应用菜单**正常退出**。可单独确认准备“退出后重开”的helper。
 6. 重新进入设置页读取新Host实际指标；Electron接受16GiB参数不意味着实际堆已经达到目标。
 
-helper不请求退出、不发kill、不绕过任务检查。缺shutdown ack、非零/强制退出、更新器交接、配置变化或PID复用时拒绝重开。本地计划/请求幂等只在Host当前会话有效；原生回复丢失标记unknown，不盲重试。
+helper不请求退出、不发kill、不绕过任务检查。缺shutdown ack、非零/强制退出、更新器交接、配置变化或PID复用时拒绝重开。本地计划/请求幂等只在Host当前会话有效；原生回复丢失标记unknown，不盲重试。原生请求最长120秒到期，父进程在确认后、配置提交和助手准备前重查期限，过期确认不能授权后续变更。
 
 ## 恢复和卸载
 

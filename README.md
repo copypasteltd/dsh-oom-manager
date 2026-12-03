@@ -43,7 +43,7 @@ trusted native adapter → durable handoff → graceful stop → activate
     → start → actual Host/heap/auth health → commit / one owned recovery
 ~~~
 
-The first path is implemented for exact supported Windows builds. The second includes a concrete owned managed-Host adapter tested with a real DSH no-task headless profile and a trusted lifecycle guard. It does not take over an existing Desktop or certify production task profiles; a local next-launch bridge must never pretend to implement it. See [supervisor API](<src/supervisor/CONTRACT.md>) and [Desktop adapter](<integration/desktop/README.md>).
+The first path is implemented for exact supported Windows builds. The second includes a concrete owned managed-Host adapter tested with a real DSH no-task headless profile and a trusted lifecycle guard. It does not take over an existing Desktop or certify production task profiles; a local next-launch bridge must never pretend to implement it. See [supervisor API](<src/supervisor/CONTRACT.md>), [managed Host API and restrictions](<src/adapters/README.md>) and [Desktop adapter](<integration/desktop/README.md>).
 
 ![Runtime architecture](<assets/diagrams/runtime-memory.png>)
 
@@ -101,7 +101,7 @@ In the panel:
 5. Save work and quit Desktop normally. Optionally prepare its normal-quit reopen helper through the separate native-confirmed action.
 6. Reopen/read the actual Host metrics. A parameter accepted by Electron does not prove that its effective heap grew.
 
-The helper cannot force quit, kill processes, or bypass task confirmation. A missing shutdown acknowledgment, nonzero/forced exit, updater handoff, stale configuration or PID reuse prevents reopening. Local plan/operation deduplication is **Host-session scoped**; lost native replies become unknown and are not replayed.
+The helper cannot force quit, kill processes, or bypass task confirmation. A missing shutdown acknowledgment, nonzero/forced exit, updater handoff, stale configuration or PID reuse prevents reopening. Local plan/operation deduplication is **Host-session scoped**; lost native replies become unknown and are not replayed. Native requests expire within 120 seconds. The parent rechecks expiry after confirmation and immediately before configuration publication or helper preparation, so an expired confirmation cannot authorize a later change.
 
 ## Restore or remove
 

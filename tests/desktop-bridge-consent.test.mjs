@@ -9,8 +9,8 @@ import { LaunchConfigStore } from '../integration/desktop/config-store.mjs';
 import { createParentController, createOwnedIpcDispatcher } from '../integration/desktop/shell-bridge.mjs';
 import { createCooperativeDesktopAdapter } from '../integration/desktop/cooperative-adapter.mjs';
 import { runRestartHelper, validateQuitProof, waitForParentExit } from '../integration/desktop/restart-helper.mjs';
-const request = (operation, input) => ({ type: 'runtime-manager', protocol: 1, requestId: randomBytes(16).toString('hex'), operation, input });
-async function fixture(t, respond) {
+const request = (operation, input) => ({ type: 'runtime-manager', protocol: 1, requestId: randomBytes(16).toString('hex'), operation, input, expiresAt: Date.now() + 120000 });
+async function fixture(t, respond, options = {}) {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-desktop-consent-test-'));
   t.after(() => fs.rm(directory, { recursive: true, force: true }));
   let generation = 'a'.repeat(64), dialogCalls = 0, helperCalls = 0;
@@ -18,7 +18,7 @@ async function fixture(t, respond) {
   const window = { isDestroyed: () => false };
   const controller = await createParentController({ store, currentWindow: () => window,
     dialog: { showMessageBox: async (parent, options) => { dialogCalls++; assert.equal(parent, window); assert.equal(options.defaultId, 0); assert.equal(options.cancelId, 0); return respond(options); } },
-    prepareRestart: async () => { helperCalls++; return { operationId: 'helper-test' }; } });
+    prepareRestart: async () => { helperCalls++; return { operationId: 'helper-test' }; }, ...options });
   return { store, controller, updateGeneration: () => { generation = 'b'.repeat(64); }, calls: () => ({ dialogCalls, helperCalls }) };
 }
 test('native denial and unavailable dialog leave config and helper untouched', async t => {
@@ -87,6 +87,50 @@ test('unpatched Desktop marker blocks IPC before any message is sent', async () 
   await assert.rejects(adapter.inspectRuntime(), { code: 'E_BRIDGE_UNAVAILABLE' });
   await assert.rejects(adapter.requestNativeApply({ expected: { generation: 'a'.repeat(64), revision: 0, digest: 'b'.repeat(64) } }), { code: 'E_BRIDGE_UNAVAILABLE' });
   assert.equal(sends, 0); adapter.dispose();
+});
+test('expired deferred native confirmation cannot save or prepare helper', async t => {
+  for (const operation of ['configure', 'apply']) {
+    let now = 1000, elapsed = 0, accept, opened;
+    const opening = new Promise(resolve => { opened = resolve; });
+    const f = await fixture(t, () => { opened(); return new Promise(resolve => { accept = resolve; }); }, { clock: () => now, monotonic: () => elapsed });
+    const initial = await f.store.read();
+    const input = operation === 'configure' ? { expected: initial.expected, runtimeId: 'packaged-node', oldSpace: { mode: 'explicit', limitMiB: 8192 } } : { expected: initial.expected };
+    const result = f.controller.handle({ ...request(operation, input), expiresAt: 1100 });
+    const rejected = assert.rejects(result, { code: 'E_REQUEST_EXPIRED' });
+    await opening; now = 1101; elapsed = 101; accept({ response: 1 }); await rejected;
+    assert.equal((await f.store.read()).source, 'default'); assert.equal(f.calls().helperCalls, 0);
+  }
+});
+test('expiry returns promptly but retains busy state until old native dialog settles', async t => {
+  let accept, opened; const opening = new Promise(resolve => { opened = resolve; });
+  const f = await fixture(t, () => { opened(); return new Promise(resolve => { accept = resolve; }); });
+  const input = { expected: (await f.store.read()).expected };
+  const expired = assert.rejects(f.controller.handle({ ...request('apply', input), expiresAt: Date.now() + 20 }), { code: 'E_REQUEST_EXPIRED' });
+  await opening; await expired;
+  await assert.rejects(f.controller.handle(request('apply', input)), { code: 'E_BRIDGE_BUSY' });
+  assert.equal(f.calls().dialogCalls, 1); accept({ response: 1 }); await new Promise(resolve => setImmediate(resolve));
+  assert.equal(f.calls().helperCalls, 0); assert.equal((await f.store.read()).source, 'default');
+});
+test('disconnect revokes native pending authority and late confirmation has no effect', async t => {
+  let accept, opened; const opening = new Promise(resolve => { opened = resolve; });
+  const f = await fixture(t, () => { opened(); return new Promise(resolve => { accept = resolve; }); });
+  const owned = new EventEmitter(); owned.connected = true; owned.send = () => {};
+  const dispatch = createOwnedIpcDispatcher({ currentChild: () => owned, controller: f.controller });
+  const input = { expected: (await f.store.read()).expected };
+  dispatch(owned, request('apply', input)); await opening; owned.connected = false; owned.emit('disconnect');
+  await new Promise(resolve => setImmediate(resolve));
+  await assert.rejects(f.controller.handle(request('apply', input)), { code: 'E_BRIDGE_BUSY' });
+  accept({ response: 1 }); await new Promise(resolve => setImmediate(resolve));
+  assert.equal(f.calls().helperCalls, 0); assert.equal((await f.store.read()).source, 'default');
+});
+test('missing or overlong request deadlines are rejected before native dialog', async t => {
+  const f = await fixture(t, () => ({ response: 1 })), input = { expected: (await f.store.read()).expected };
+  const noDeadline = request('apply', input); delete noDeadline.expiresAt;
+  for (const value of [noDeadline, { ...request('apply', input), expiresAt: Infinity }, { ...request('apply', input), expiresAt: Date.now() + 300000 }]) {
+    await assert.rejects(f.controller.handle(value), { code: 'E_INPUT' });
+  }
+  assert.equal(f.calls().dialogCalls, 0); assert.equal(f.calls().helperCalls, 0);
+  assert.throws(() => createCooperativeDesktopAdapter({ timeoutMs: 120001 }), { code: 'E_INPUT' });
 });
 test('external helper refuses unauthenticated execution and stale/nonclean quit proof', async () => {
   await assert.rejects(runRestartHelper({ processObject: { connected: false } }), { code: 'E_OWNER_REQUIRED' });

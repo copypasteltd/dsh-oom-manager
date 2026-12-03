@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 
 export const PROTOCOL = 1;
+export const MAX_REQUEST_MS = 120000;
 export const REQUEST_TYPE = 'runtime-manager';
 export const RESPONSE_TYPE = 'runtime-manager-result';
 export const RUNTIME_IDS = Object.freeze(['packaged-node', 'packaged-electron']);
@@ -57,9 +58,10 @@ export function applyInput(value) {
   record(value, ['expected']); return { expected: expected(value.expected) };
 }
 export function parseRequest(value) {
-  record(value, ['type', 'protocol', 'requestId', 'operation', 'input'], 'IPC envelope');
+  record(value, ['type', 'protocol', 'requestId', 'operation', 'input', 'expiresAt'], 'IPC envelope');
   if (value.type !== REQUEST_TYPE || value.protocol !== PROTOCOL || typeof value.requestId !== 'string'
     || !/^[a-f0-9]{32}$/.test(value.requestId)) fail('E_INPUT', 'Invalid IPC envelope');
+  if (!Number.isSafeInteger(value.expiresAt) || value.expiresAt <= 0) fail('E_INPUT', 'A bounded request deadline is required');
   if (value.operation === 'inspect') { record(value.input, []); return { ...value, input: {} }; }
   if (value.operation === 'configure') return { ...value, input: configureInput(value.input) };
   if (value.operation === 'apply') return { ...value, input: applyInput(value.input) };

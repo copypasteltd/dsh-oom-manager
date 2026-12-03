@@ -71,6 +71,13 @@ test('config path refuses links rather than following a redirected user file', a
   catch (error) { if (error.code === 'EPERM') { t.skip('Windows file symlink privilege unavailable'); return; } throw error; }
   await assert.rejects(store.read(), { code: 'E_PATH' });
 });
+test('expired authority at final CAS publication preserves config and removes staging', async t => {
+  const { store, directory } = await fixture(t), initial = await store.read(); let checks = 0;
+  await assert.rejects(store.compareAndSwap(initial.expected, { runtimeId: 'packaged-node', oldSpace: { mode: 'explicit', limitMiB: 8192 } },
+    { guard: () => { if (++checks === 2) throw Object.assign(new Error('expired'), { code: 'E_REQUEST_EXPIRED' }); } }), { code: 'E_REQUEST_EXPIRED' });
+  assert.equal(checks, 2); assert.equal((await store.read()).source, 'default');
+  assert.deepEqual(await fs.readdir(directory), []);
+});
 test('concurrent expected revision permits exactly one writer and never steals a lock', async t => {
   const { store } = await fixture(t), current = await store.read();
   const results = await Promise.allSettled([8192, 12288].map(limitMiB => store.compareAndSwap(current.expected, { runtimeId: 'packaged-node', oldSpace: { mode: 'explicit', limitMiB } })));

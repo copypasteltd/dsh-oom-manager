@@ -70,7 +70,8 @@ export class LaunchConfigStore {
     if (wanted.revision !== current.expected.revision || wanted.digest !== current.expected.digest) fail('E_CONFIG_CONFLICT', 'Launch config changed; inspect and confirm again');
     return current;
   }
-  async compareAndSwap(wanted, target) {
+  async compareAndSwap(wanted, target, { guard = () => {} } = {}) {
+    guard();
     expected(wanted); record(target, ['runtimeId', 'oldSpace']);
     const selected = runtimeId(target.runtimeId), heap = oldSpace(target.oldSpace);
     await assertPlainPath(path.dirname(this.configPath), { allowMissing: true });
@@ -92,6 +93,7 @@ export class LaunchConfigStore {
       finally { await handle.close(); }
       // Recheck both disk bytes and build generation at the last mutation boundary.
       await this.check(wanted);
+      guard();
       await fs.rename(temporary, this.configPath); temporary = undefined;
       const result = await this.read();
       if (canonical(result.config) !== canonical(config)) fail('E_CONFIG_CONFLICT', 'Launch config readback changed');
