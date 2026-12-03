@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-alpha.1",
+  "status": "alpha-engineering-delivery",
+  "contentCommit": "7e35e1e3a5105e857a7477c797b221b6ed609423",
+  "sourceCommit": "6b0d1d4ef8475f63998cd50695f639f1ad15bc75",
+  "createdAt": "2026-12-03T02:45:20.125Z",
+  "archive": {
+    "filename": "dsh-oom-manager-0.1.0-alpha.1.tgz",
+    "bytes": 1900577,
+    "sha256": "2407cca43e8c2f7d994bf9e0e66a53751a2e9daa0e7497fd043c86b342bb07ec",
+    "files": 81
+  },
+  "finalArchiveInstall": {
+    "node": "24.21.0",
+    "npm": "10.9.2",
+    "pnpm": "10.13.1",
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 5067.0472,
+    "observedNetworkAttempts": 0,
+    "lifecycleScripts": false,
+    "workspaceSymlink": false,
+    "installedHostImport": true,
+    "clientAndBundleBytesMatch": true,
+    "cleanedScratch": true
+  },
+  "coverage": {
+    "realHostRpc": true,
+    "officialSettingsModulesWithSyntheticRoot": true,
+    "realIsolatedNativeConsentAndHelperReopen": true,
+    "restrictedManagedDshTransaction": true,
+    "productionInstallation": false,
+    "fullInstalledShellAcceptance": false,
+    "automaticDesktopTransaction": false,
+    "longDuration24h": false
+  },
+  "notes": [
+    "This manifest is outside the npm package allowlist to avoid a self-referential archive checksum.",
+    "The archive is available as a local deliverable; no npm registry publication or GitHub Release upload is implied.",
+    "Unknown Desktop builds retain diagnostics and cannot silently patch or select arbitrary executables."
+  ]
+}
