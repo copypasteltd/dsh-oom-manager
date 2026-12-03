@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "path-redacted-receipt-projection",
+  "originalReceipt": ".archify/architecture-runtime-memory-20261203-092230/roadmap-render-receipt.json",
+  "originalSha256": "863bcbec6b0a4334391d9246db1c35c7c88d3cb86de609a37eaa8b5bf6981817",
+  "notice": "Tool-produced result; only private machine path prefixes are replaced. Original local receipt retains exact bytes.",
+  "result": {
+    "input": "docs/roadmap.mmd",
+    "renderer": "Mermaid 10.9.3 in native Chromium",
+    "startedAt": "2026-12-03T02:20:30.090Z",
+    "status": "pass",
+    "svg": "assets/diagrams/roadmap.svg",
+    "png": "assets/diagrams/roadmap.png",
+    "parse": true,
+    "browserClosed": true,
+    "finishedAt": "2026-12-03T02:20:37.871Z"
+  }
+}

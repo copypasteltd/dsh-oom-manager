@@ -20,6 +20,12 @@
 - No production profile, installation, credentials or runtime was changed by repository tests. / 仓库测试未改生产profile、安装、凭据或运行时。
 - No 24-hour soak, cross-platform Desktop install, official updater coordination or universal signed runtime-download service is claimed. / 未宣称24小时长稳、跨平台Desktop安装、官方更新器集成或通用签名下载服务通过。
 
+### Verified / 验证
+
+- Stable-source tests:168 passed; real isolated Host RPC:9 passed; local tarball installation:1 passed; final deadline-affected config/consent/candidate/restore:27 passed. Suites overlap; counts must not be summed as unique cases. / 测试组存在重叠，不将数字相加冒充独立用例总量。
+- Real isolated Electron native confirmation and helper reopening passed on the fixed source: old Host512MiB remained unchanged after save; normal quit reopened a new Host768MiB with measured V8 heap1,006,632,960bytes. This is a minimal test-owned app, not production shell acceptance. / 修复后真实隔离原生确认与助手重开通过，范围不等于生产完整shell验收。
+- Archify HTML was source-pinned to6b0d1d4 and passed all four gates; editable draw.io and a dated estimated roadmap are included. / 图表固定到修复提交并通过检查，提供可编辑图与估算路线图。
+
 ### Fixed during acceptance / 验收修复
 
 - Expired native confirmation no longer authorizes a late configuration write or restart-helper preparation. Required IPC deadlines, wall/monotonic checks, native-dialog cancellation, disconnect cancellation, and the final configuration publication guard were added with regression tests. / 修复原生确认过期后仍可能产生晚到副作用的问题：IPC期限、双时钟、原生弹窗/断连取消和最终提交边界检查均有回归测试。

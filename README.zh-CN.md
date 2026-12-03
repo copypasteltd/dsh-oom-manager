@@ -143,7 +143,7 @@ node scripts/integration-host.mjs --settings-browser
 
 独立开发预览可用pnpm preview，访问输出的本机地址。横幅明确指标来自**预览进程**，不是安装版DSH，也不替换你的DSH GUI服务。
 
-证据：[真实Host](<assets/evidence/real-host.json>) · [真实设置运行](<tests/integration/settings-evidence.public.json>) · [图表检查](<assets/diagrams/quality.json>)。单元/mock、隔离真实Host、浏览器、真实安装版Desktop执行分别记录；发布说明必须列出未跑的native/长稳/平台项，不能用30秒测试冒充24小时保证。
+证据：[测试汇总](<assets/evidence/test-results.json>) · [隔离原生确认与重开](<assets/evidence/native-desktop.json>) · [压缩包离线安装](<assets/evidence/packaged-install.json>) · [真实Host](<assets/evidence/real-host.json>) · [真实设置运行](<assets/evidence/settings-browser.json>) · [图表检查](<assets/diagrams/quality.json>)。单元/mock、隔离真实Host、浏览器、真实安装版Desktop执行分别记录；发布说明必须列出未跑的native/长稳/平台项，不能用30秒测试冒充24小时保证。
 
 ## 安全与限制
 

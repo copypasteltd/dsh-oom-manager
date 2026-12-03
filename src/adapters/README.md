@@ -69,9 +69,18 @@ try {
   });
   // Keep this owner process alive through the terminal operation. Query using
   // operation.operationId; do not submit apply again after a transport timeout.
-  const current = await supervisor.status(operation.operationId, {
-    ownerId:'authenticated-native-owner',
-  });
+  const terminal = new Set(['COMMITTED','ABORTED','ROLLED_BACK','RECOVERY_REQUIRED']);
+  let current;
+  do {
+    current = await supervisor.status(operation.operationId, {
+      ownerId:'authenticated-native-owner',
+    });
+    if (!terminal.has(current.state)) {
+      await new Promise(resolve => setTimeout(resolve, 500));
+    }
+  } while (!terminal.has(current.state));
+  // Report current.state/effectState. RECOVERY_REQUIRED is not success.
+  // Do not automatically resubmit apply or delete a retained recovery lock.
 } finally {
   // Invoke only after the transaction has settled. This sends stock DSH
   // shutdown IPC and requires shutdown-complete + actual exit. Never force-kill.

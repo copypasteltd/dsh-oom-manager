@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-03T02:40:21.515Z",
+  "origin": "git@github.com:copypasteltd/dsh-oom-manager.git",
+  "sourceKind": "committed-repository",
+  "revision": "6b0d1d4ef8475f63998cd50695f639f1ad15bc75",
+  "repoRoot": ".",
+  "workingTreeSourceMatchesCommit": true,
+  "notice": "Authoritative diagram evidence is committed repository source. The prior local snapshot and bundle are superseded and removed from delivery authority.",
+  "files": [
+    {
+      "path": "integration/desktop/config-store.mjs",
+      "sha256": "ff0c729992cffcd8735f589171c1c4853ac4aa5538d508475ded7e5ea6ba4122",
+      "gitBlob": "d5ce4f49212898501277aa3c74bfc5dca348edf9",
+      "bytes": 6147
+    },
+    {
+      "path": "integration/desktop/cooperative-adapter.mjs",
+      "sha256": "349a92df4d827cacdad2e86c2f9afbddc3aa1f9e87dd984b5ddb20d3cfec3746",
+      "gitBlob": "3b59ea4b4e02099bfa8454d16f9cea4fd8b4dfd8",
+      "bytes": 4185
+    },
+    {
+      "path": "integration/desktop/launch.mjs",
+      "sha256": "793acc805790ef32fe3178a3cee0186b86609f3f0e930dd73b117113700864d6",
+      "gitBlob": "1d780a097f101f6a734207a47d58bd1ff2708722",
+      "bytes": 4877
+    },
+    {
+      "path": "integration/desktop/prepare-stock-rc5.mjs",
+      "sha256": "47e02b29215a00df50b07e1075558e49604f4206548f5aa342ca72ac88784a34",
+      "gitBlob": "ea700ec8cd3c358e90cebdee7baf4e421820178a",
+      "bytes": 14140
+    },
+    {
+      "path": "integration/desktop/restart-helper.mjs",
+      "sha256": "203bee01334b150ed60160f51a4763b19f49ba8ad6d4b6ad1ce9979dddef3a9d",
+      "gitBlob": "3b7583e9b89286b52119ab46dc35b822adb7fb1e",
+      "bytes": 7856
+    },
+    {
+      "path": "integration/desktop/shell-bridge.mjs",
+      "sha256": "c8574877a88ef086184b2183e35b3ad3e3705e83ec4f86fcbaa44f8057150ab3",
+      "gitBlob": "05105c225b98fecaed304d6481e0f932e9d98f6c",
+      "bytes": 16590
+    },
+    {
+      "path": "src/adapters/managed-host.mjs",
+      "sha256": "20f6210ad578db85131252c9a681bdf3de94ee8a3dd735ee341c9da739504cfa",
+      "gitBlob": "27c5761aa527da4be5f0c9287cba49e857ff4e2b",
+      "bytes": 32658
+    },
+    {
+      "path": "src/adapters/managed-lifecycle-guard.mjs",
+      "sha256": "a4006f2cc7d626e9d5f546b1459c7435619a98798e797c3c10e56690d7c03414",
+      "gitBlob": "d98352430af4580022469dac81b1f64526c33eb0",
+      "bytes": 5718
+    },
+    {
+      "path": "src/client/panel.mjs",
+      "sha256": "618466578d7d9c623f9d9e57978e71a9252714bb2f0b6987fbdcdc280f63f622",
+      "gitBlob": "a1e8032c06c976818b728f04e65d531e2a0d508a",
+      "bytes": 90086
+    },
+    {
+      "path": "src/host/desktop-bridge.mjs",
+      "sha256": "9361aaf272c044880f29e93a29cb1b76358457ae43a97c3438e3b9d179cea635",
+      "gitBlob": "41eb08d20fd6b934674ea50ba1624e5b421e58ee",
+      "bytes": 23058
+    },
+    {
+      "path": "src/host/diagnostics.mjs",
+      "sha256": "82b4b29707f65e904dd3723207d1a00c5000bc7989363ded62b8b4372301ef1a",
+      "gitBlob": "4424ae5f9a7b2f191d87f47eca1a89e0cf05dc50",
+      "bytes": 15663
+    },
+    {
+      "path": "src/host/index.mjs",
+      "sha256": "c3bb1f4753df9a6bb17802c1e8e302557ea0992713995611ef76b21a47055035",
+      "gitBlob": "81006721bab16dbfce2d5121a04c62afae6d6a1f",
+      "bytes": 1314
+    },
+    {
+      "path": "src/host/rpc.mjs",
+      "sha256": "80c08cc8e3a0f2ccc76ac69ae2c1ccf9ff70b980e50f66c22c30a2004aca3223",
+      "gitBlob": "8bcc256a1908f5f948a4fc794160c1ad6223beb6",
+      "bytes": 2565
+    },
+    {
+      "path": "src/host/runtime.mjs",
+      "sha256": "3ae74ea71b45ad99c459721099bb89b40c1fc3bda38f4764b4c9f801846866b0",
+      "gitBlob": "3e1e43dc1ecd3251c8de5df31813c8c5a3562d98",
+      "bytes": 5306
+    },
+    {
+      "path": "src/host/service.mjs",
+      "sha256": "840361bd1549242441c5ac59e6e9c361548123b54355aaaabb517558d2d8a48d",
+      "gitBlob": "7c90f9ba1e969e5fa7c789c11aa8c06c6b516a25",
+      "bytes": 17155
+    },
+    {
+      "path": "src/host/store.mjs",
+      "sha256": "ad8e41b893707cff85e0fa05d006b250d93678c6a5047c8d3afa24ab3c66bc1a",
+      "gitBlob": "ca96a3c95a173d85ab57e02471ac54bf2378086f",
+      "bytes": 7982
+    },
+    {
+      "path": "src/supervisor/index.mjs",
+      "sha256": "3074884b035cdff7f6b47b54ee0d993f8ff493ad898c501d1c2098472ad347aa",
+      "gitBlob": "3881b50424f33694ad8685299a1cfb2b88a18d49",
+      "bytes": 39714
+    }
+  ]
+}

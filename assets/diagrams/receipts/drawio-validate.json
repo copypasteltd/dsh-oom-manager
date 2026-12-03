@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "kind": "path-redacted-receipt-projection",
+  "originalReceipt": ".archify/architecture-runtime-memory-20261203-092230/drawio-validate.json",
+  "originalSha256": "21aa1c5da41075314de330c5c231d83b7b85256c1f0fd1a6aca3ccedec0e2c5c",
+  "notice": "Tool-produced result; only private machine path prefixes are replaced. Original local receipt retains exact bytes.",
+  "result": {
+    "schemaVersion": 1,
+    "recordedAt": "2026-12-03T02:21:07.983Z",
+    "input": "assets/diagrams/runtime-memory.drawio",
+    "result": {
+      "exitCode": 0,
+      "timedOut": false,
+      "timeoutMs": 120000,
+      "stdout": {
+        "text": "0 error(s), 0 warning(s)\r\nscore: 0 (0 through-vertex, 0 crossings, 0 overlaps)\r\n",
+        "truncated": false
+      },
+      "stderr": {
+        "text": "",
+        "truncated": false
+      },
+      "sandbox": {
+        "mode": "danger-full-access",
+        "denied": false
+      },
+      "status": "completed",
+      "kind": "foreground",
+      "signal": null,
+      "aborted": false,
+      "resolvedFrom": ".",
+      "cwdSource": "workingDirectory"
+    }
+  }
+}

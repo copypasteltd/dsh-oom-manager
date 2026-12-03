@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "package": {
+    "name": "dsh-oom-manager",
+    "version": "0.1.0-alpha.1"
+  },
+  "node": "24.21.0",
+  "npm": "10.9.2",
+  "pnpm": "10.13.1",
+  "pack": {
+    "command": "npm pack --ignore-scripts --offline --json --pack-destination <scratch>",
+    "filename": "dsh-oom-manager-0.1.0-alpha.1.tgz",
+    "bytes": 1550644,
+    "sha256": "4f230f9e35024064fecd0f63fb9b208850bbf1d068e5bbb8a88ca63fc60f8bf4",
+    "files": 75
+  },
+  "install": {
+    "command": "pnpm --dir <isolated-profile> add file:<actual-tarball> --offline --ignore-scripts --ignore-workspace --prod --store-dir <isolated-store>",
+    "installedFromTarball": true,
+    "workspaceSymlink": false,
+    "lifecycleScripts": false,
+    "observedNetworkAttempts": 0
+  },
+  "verified": {
+    "name": true,
+    "version": true,
+    "hostImport": true,
+    "hostExportBytes": true,
+    "clientExportBytes": true,
+    "moduleLoaderRegistration": true,
+    "settingsSlot": true,
+    "bundleManifest": true,
+    "bundlePatchBytes": true,
+    "profileBundlesEmpty": true
+  },
+  "noRegistryClaim": true,
+  "limits": [
+    "Local tarball package-manager installation and exported artifact verification only",
+    "No npm publish or registry resolution, no production profile, no DSH plugin-manager add lifecycle",
+    "Host module is imported from installed tarball; real Host RPC boot is covered by the separate Host test"
+  ],
+  "outcome": "passed",
+  "cleanedScratch": true,
+  "testResult": {
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "testDurationMs": 21385.222
+  }
+}

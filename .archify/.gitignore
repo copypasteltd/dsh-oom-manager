@@ -1,0 +1,22 @@
+# Local execution details may contain private host paths.
+# Portable source, candidate, receipts and status live with diagram deliverables.
+**/source-snapshot/.git/
+**/review-*/
+**/visual-*/
+**/*.delivery.json
+**/*-geometry.json
+**/drawio-doctor.json
+**/*-receipt.json
+**/*-validate.json
+**/*-semantic.json
+**/freeze-evidence.mjs
+**/build-editable.mjs
+**/render-drawio.mjs
+**/render-roadmap.mjs
+**/load-mermaid.mjs
+**/package-evidence.mjs
+**/check-artifacts.mjs
+**/repin-source.mjs
+**/cleanup-evidence.mjs
+**/source-lines.mjs
+**/mermaid.min.js

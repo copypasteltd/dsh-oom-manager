@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "kind": "path-redacted-receipt-projection",
+  "originalReceipt": ".archify/architecture-runtime-memory-20261203-092230/drawio-render-receipt.json",
+  "originalSha256": "927c64200e5c9f61084115716f9bd67f2d71d60005da5b7a96bb341d34b25cf8",
+  "notice": "Tool-produced result; only private machine path prefixes are replaced. Original local receipt retains exact bytes.",
+  "result": {
+    "tool": "documented drawio viewer browser fallback",
+    "nativeExport": false,
+    "input": "assets/diagrams/runtime-memory.drawio",
+    "urlOrigin": "https://viewer.diagrams.net",
+    "xmlInFragmentOnly": true,
+    "startedAt": "2026-12-03T02:20:29.034Z",
+    "status": "pass",
+    "renderer": "diagrams.net actual SVG DOM",
+    "png": "assets/diagrams/runtime-memory.png",
+    "svg": "assets/diagrams/runtime-memory.svg",
+    "svgPaths": 47,
+    "rect": {
+      "x": -1206,
+      "y": -1135,
+      "width": 3802,
+      "height": 3410,
+      "top": -1135,
+      "right": 2596,
+      "bottom": 2275,
+      "left": -1206
+    },
+    "geometry": ".archify/architecture-runtime-memory-20261203-092230/drawio-renderer-geometry.json",
+    "browserClosed": true,
+    "finishedAt": "2026-12-03T02:20:35.030Z"
+  }
+}

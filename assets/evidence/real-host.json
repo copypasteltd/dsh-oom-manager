@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03T02:09:54.136Z",
+  "runtimeVersion": "0.2.2-rc.5",
+  "node": "24.21.0",
+  "testPid": 47776,
+  "hostPid": 14100,
+  "oldSpaceMiB": 768,
+  "http": {
+    "missingRoot": 401,
+    "invalidToken": 401,
+    "tokenExchange": 303,
+    "redirect": "./",
+    "authenticatedRoot": 200,
+    "tamperedCookie": 401,
+    "missingRpcCookie": 401,
+    "forgedRpcOrigin": 403,
+    "crossSiteRpc": 403
+  },
+  "rpc": {
+    "inspect": {
+      "pid": 14100,
+      "node": "24.21.0",
+      "engine": "node",
+      "requestedOldSpaceMiB": 768,
+      "heapLimitBytes": 1006632960,
+      "startupProbeHeapLimitBytes": 1006632960,
+      "historySamples": 1
+    },
+    "monitoring": {
+      "revision": 1,
+      "enabled": false,
+      "staleRevisionError": "E_CONFIG_CONFLICT",
+      "invalidThresholdError": "E_INPUT",
+      "persistedInScratch": true
+    },
+    "draft": {
+      "revision": 1,
+      "target": {
+        "runtime": {
+          "mode": "preserve"
+        },
+        "oldSpace": {
+          "mode": "explicit",
+          "limitMiB": 4096
+        }
+      },
+      "staleRevisionError": "E_CONFIG_CONFLICT",
+      "planError": "E_BRIDGE_UNAVAILABLE",
+      "applyError": "E_BRIDGE_UNAVAILABLE",
+      "processAndHeapUnchanged": true,
+      "launchFilesWritten": false
+    },
+    "diagnostics": {
+      "unknownMethodStatus": 404,
+      "contentTypeStatus": 415,
+      "oversizedStatus": 413,
+      "mismatchError": "E_INPUT",
+      "crashReports": 0,
+      "exportBytes": 2157
+    }
+  },
+  "coverage": "real DSH Host RPC and authentication; isolated static fixture, not browser settings UI",
+  "notTested": [
+    "production profile or credentials",
+    "model/network providers",
+    "runtime download or acquisition",
+    "bridge apply, native confirmation, restart or rollback",
+    "browser settings in this RPC-only run"
+  ],
+  "probe": {
+    "pid": 14100,
+    "nodeVersion": "24.21.0",
+    "heapLimitBytes": 1006632960,
+    "flags": [
+      "--permission",
+      "--allow-addons",
+      "--allow-fs-read=<runtime>",
+      "--allow-fs-read=<plugin>",
+      "--allow-fs-read=<scratch>",
+      "--allow-fs-write=<scratch>",
+      "--max-old-space-size=768",
+      "--expose-internals",
+      "--require=<test-loopback-guard>"
+    ],
+    "permission": {
+      "enabled": true,
+      "canWritePlugin": false,
+      "canWriteScratch": true,
+      "canSpawn": false,
+      "canStartWorker": false
+    },
+    "guardSelfTests": {
+      "externalSocketDenied": true,
+      "externalDnsDenied": true,
+      "publicListenerDenied": true
+    }
+  },
+  "shutdown": {
+    "code": 0,
+    "signal": null,
+    "forced": false,
+    "shutdownComplete": true,
+    "events": [
+      "oom-integration-probe",
+      "starting",
+      "ready",
+      "oom-integration-network",
+      "shutdown-complete"
+    ],
+    "network": [
+      {
+        "action": "non-loopback connection",
+        "host": "203.0.113.1",
+        "allowed": false,
+        "selfTest": true
+      },
+      {
+        "action": "external DNS",
+        "host": "integration-denied.invalid",
+        "allowed": false,
+        "selfTest": true
+      },
+      {
+        "action": "non-loopback listener",
+        "host": "0.0.0.0",
+        "allowed": false,
+        "selfTest": true
+      },
+      {
+        "action": "listener",
+        "host": "127.0.0.1",
+        "allowed": true,
+        "selfTest": false
+      }
+    ],
+    "stderrWarningKinds": [
+      "Node permission --allow-addons warning"
+    ]
+  },
+  "outcome": "passed"
+}

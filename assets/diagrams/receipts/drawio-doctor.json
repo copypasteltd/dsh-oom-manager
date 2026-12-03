@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "path-redacted-receipt-projection",
+  "originalReceipt": ".archify/architecture-runtime-memory-20261203-092230/drawio-doctor.json",
+  "originalSha256": "a5ae1e158d86711e68666faaf70edbb86d0dd3022cfb32f4e21dcd9893923b49",
+  "notice": "Tool-produced result; only private machine path prefixes are replaced. Original local receipt retains exact bytes.",
+  "result": {
+    "schemaVersion": 1,
+    "recordedAt": "2026-12-03T01:45:03.551Z",
+    "input": null,
+    "result": {
+      "exitCode": 0,
+      "timedOut": false,
+      "timeoutMs": 120000,
+      "stdout": {
+        "json": {
+          "python": {
+            "status": "ok",
+            "path": "<skill-runtime>\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+            "version": "3.12.14"
+          },
+          "drawio": {
+            "status": "missing",
+            "path": null,
+            "note": "not executed unless --probe is passed; safe in macOS sandboxes"
+          },
+          "graphviz": {
+            "status": "missing",
+            "path": null
+          },
+          "git": {
+            "status": "available",
+            "path": "<skill-runtime>\\dsh-ops\\shells\\niubash-prepared\\e3765d439d5d873f50e910706e380ece9fa29d6349c02cf383cb54aeae4e4701\\winuxcmd\\usr\\bin\\git.EXE"
+          },
+          "yaml": {
+            "status": "optional-missing"
+          },
+          "pptx": {
+            "status": "available"
+          },
+          "PIL": {
+            "status": "available"
+          },
+          "capabilities": {
+            "xml_generation": true,
+            "semantic_ir": true,
+            "sync": true,
+            "native_export": false,
+            "auto_layout": false,
+            "network_required": false
+          }
+        },
+        "truncated": false
+      },
+      "stderr": {
+        "text": "",
+        "truncated": false
+      },
+      "sandbox": {
+        "mode": "danger-full-access",
+        "denied": false
+      },
+      "status": "completed",
+      "kind": "foreground",
+      "signal": null,
+      "aborted": false,
+      "resolvedFrom": "<repo>",
+      "cwdSource": "workingDirectory"
+    }
+  }
+}

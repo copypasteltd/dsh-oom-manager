@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0-alpha.1",
+  "sourceCommit": "510ad970a5313dbedcecd238861b503548bd7c0f",
+  "recordedAt": "2026-12-03T02:17:38.515Z",
+  "platform": "win32-x64",
+  "node": "24.21.0",
+  "checks": [
+    {
+      "name": "stable source regression including real managed DSH",
+      "passed": 168,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 46861.3073,
+      "command": "node --test --test-concurrency=3 tests/client-panel.test.mjs tests/desktop-bridge-config.test.mjs tests/desktop-bridge-consent.test.mjs tests/desktop-bridge-launch.test.mjs tests/diagnostics.test.mjs tests/local-bridge.test.mjs tests/managed-host.test.mjs tests/runtime.test.mjs tests/service.test.mjs tests/supervisor.test.mjs"
+    },
+    {
+      "name": "complete desktop adapter suite with stock-resource fixtures",
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "exact stock/local prepare, source/archive/tree verification, native-controller tests, install/restore plan and conflicts; production install not run"
+    },
+    {
+      "name": "real isolated DSH Host RPC",
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 2428.7651,
+      "evidence": "assets/evidence/real-host.json"
+    },
+    {
+      "name": "real official settings modules browser",
+      "outcome": "passed",
+      "pageErrors": [],
+      "externalRequests": [],
+      "cleanup": {
+        "browserClosed": true,
+        "shutdownComplete": true,
+        "exitCode": 0,
+        "forced": false
+      },
+      "evidence": "assets/evidence/settings-browser.json"
+    },
+    {
+      "name": "syntax/package exports/document links",
+      "outcome": "passed",
+      "scope": "not a runtime test"
+    },
+    {
+      "name": "npm pack dry-run",
+      "outcome": "passed",
+      "entryCount": 74,
+      "packedBytes": 1544660
+    },
+    {
+      "name": "expired native confirmation regression and affected config/consent/candidate/restore",
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "final source; no full 20563-file stock extraction rerun after deadline-only source change"
+    },
+    {
+      "name": "real isolated native Electron confirmation and helper reopen",
+      "outcome": "passed",
+      "oldSpaceMiB": {
+        "before": 512,
+        "after": 768
+      },
+      "actualHeapBytes": {
+        "before": 738197504,
+        "after": 1006632960
+      },
+      "evidence": "assets/evidence/native-desktop.json",
+      "productionVerified": false
+    },
+    {
+      "name": "actual local tarball offline installation",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "assets/evidence/packaged-install.json",
+      "scope": "actual packaged Host import and Client/bundle byte equality; not registry publication"
+    }
+  ],
+  "limitations": [
+    "No production profile/credentials or installed runtime was changed.",
+    "Managed transaction is real DSH with a trusted guard in a restricted no-task profile, not production Desktop task lifecycle certification.",
+    "No 24-hour soak, cross-platform Desktop installation or network runtime acquisition claimed.",
+    "Native acceptance uses a same-hash signed Electron copy and minimal test-owned app; not the full installed shell/task/tray/updater lifecycle."
+  ],
+  "finalSourceCommit": "6b0d1d4ef8475f63998cd50695f639f1ad15bc75"
+}

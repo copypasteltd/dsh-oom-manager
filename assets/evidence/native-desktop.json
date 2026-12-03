@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03T02:39:08.058Z",
+  "status": "passed-isolated-native-integration",
+  "productionVerified": false,
+  "scope": "Same-hash signed Electron copy with a minimal trusted test main; real plugin and real Node24 Host. Test-owned archive, manifest, generation and launch catalogue; not a full installed rc.5 shell acceptance. First launch selected a physical minimal app directory; the signed distribution reports app.isPackaged=true. The helper empty-argv reopen selected the owned minimal app archive. The controller generation/catalogue are test-owned and do not claim packaged installer or full shell lifecycle validation.",
+  "identity": {
+    "electronVersion": "44.7.0",
+    "electronSha256": "96062a66a78baa8a4e8ddbf16f21057f9719043c37c8de8c05d04fa062d3029a",
+    "installedSignatureStatus": "Valid",
+    "installedPublisher": "CN=\"Hangzhou DeepSeek Artificial Intelligence Co., Ltd.\", O=\"Hangzhou DeepSeek Artificial Intelligence Co., Ltd.\", L=Hangzhou, S=Zhejiang, C=CN, OID.1.3.6.1.4.1.311.60.2.1.1=Hangzhou, OID.1.3.6.1.4.1.311.60.2.1.2=Zhejiang, OID.1.3.6.1.4.1.311.60.2.1.3=CN, SERIALNUMBER=91330105MACPN4X08Y, OID.2.5.4.15=Private Organization",
+    "nodeVersion": "24.21.0",
+    "nodeSha256": "ba4e6d110e8c1592a1ecd390f6b05f3da124b13871a5be62b341a07a853c6c32",
+    "realHostEntrySha256": "5cc5a812e1439b1ff5d537f831fdfaca29eace24428dcbeecb4b84ce1360f25c",
+    "productionArchiveBeforeAfterSha256": "4b1cd190c31cf9fe5a2a3d134c64ace9af9aefa0b03544bc8b5b711c285facf0",
+    "harnessMainSha256": "421ea91e08b803a3799163f769e2689d562942158bdb81f43f24a0f9907d9157",
+    "testModuleSha256": {
+      "protocol.mjs": "8f8ef6ca93e0a672043d2f58ced916dcadcb0e5bc7b35b1b235ba867a986517a",
+      "config-store.mjs": "ff0c729992cffcd8735f589171c1c4853ac4aa5538d508475ded7e5ea6ba4122",
+      "launch.mjs": "793acc805790ef32fe3178a3cee0186b86609f3f0e930dd73b117113700864d6",
+      "supported-build.mjs": "ebe07e60b921c5c4c7d447b223f6ef4eb68b5dc105e049d9d7ce9939bb3703ee",
+      "shell-bridge.mjs": "c8574877a88ef086184b2183e35b3ad3e3705e83ec4f86fcbaa44f8057150ab3",
+      "restart-helper.mjs": "203bee01334b150ed60160f51a4763b19f49ba8ad6d4b6ad1ce9979dddef3a9d"
+    },
+    "testArchiveSha256": "3feee2ced473b5a0986f339f9029752ed1faa910c7a28b70c0f6395522551323",
+    "testGeneration": "3ff33bac686108f0bc9882cbb16f0c07650bed90ba64735e535293e71f41f480",
+    "frozenBridgeSource": {
+      "at": "2026-12-03T02:39:36.153Z",
+      "copiedModulesMatchFrozenSource": true,
+      "hashes": {
+        "protocol.mjs": "8f8ef6ca93e0a672043d2f58ced916dcadcb0e5bc7b35b1b235ba867a986517a",
+        "config-store.mjs": "ff0c729992cffcd8735f589171c1c4853ac4aa5538d508475ded7e5ea6ba4122",
+        "launch.mjs": "793acc805790ef32fe3178a3cee0186b86609f3f0e930dd73b117113700864d6",
+        "supported-build.mjs": "ebe07e60b921c5c4c7d447b223f6ef4eb68b5dc105e049d9d7ce9939bb3703ee",
+        "shell-bridge.mjs": "c8574877a88ef086184b2183e35b3ad3e3705e83ec4f86fcbaa44f8057150ab3",
+        "restart-helper.mjs": "203bee01334b150ed60160f51a4763b19f49ba8ad6d4b6ad1ce9979dddef3a9d",
+        "cooperative-adapter.mjs": "349a92df4d827cacdad2e86c2f9afbddc3aa1f9e87dd984b5ddb20d3cfec3746"
+      }
+    }
+  },
+  "nativeConsent": {
+    "configureConfirmed": true,
+    "helperPreparationConfirmed": true,
+    "mechanism": "Real Electron dialog.showMessageBox, attended through Windows MCP by lead; no dialog override or consent flag",
+    "recordedUiEvidence": [
+      {
+        "path": "assets/screenshots/native-confirmation.png",
+        "sha256": "c1987cdb4e196af8b3593400fec66631632808ae5a2c3558504ecbebb762d683"
+      },
+      {
+        "path": "assets/screenshots/native-restart-confirmation.png",
+        "sha256": "4ca8064d6b94839ec43cdbff25574149613e714c2f9ad70649d4bc309588de0f"
+      }
+    ],
+    "recordedUiEvidenceProvenance": "Cropped native dialogs from the earlier isolated run, retained as illustrative UI evidence. Final rerun was separately attended through Windows MCP; its fresh receipts, module identities, timings and real Host samples are recorded here.",
+    "responseTimesMs": {
+      "configure": 94624,
+      "helperPreparation": 22798
+    }
+  },
+  "bridge": {
+    "realParentController": true,
+    "realOwnedIpcDispatcher": true,
+    "realCooperativeAdapter": true,
+    "realHostPlugin": true,
+    "marker": "1",
+    "ownedChildIpc": true,
+    "realAuthentication": {
+      "missingRoot": 401,
+      "tokenExchange": 303
+    },
+    "configPersisted": {
+      "revision": 1,
+      "runtimeId": "packaged-node",
+      "oldSpace": {
+        "limitMiB": 768,
+        "mode": "explicit"
+      }
+    },
+    "oldHost": {
+      "pid": 15240,
+      "nodeVersion": "24.21.0",
+      "oldSpaceMiB": 512,
+      "heapLimitBytes": 738197504
+    },
+    "newHost": {
+      "pid": 16380,
+      "nodeVersion": "24.21.0",
+      "oldSpaceMiB": 768,
+      "heapLimitBytes": 1006632960,
+      "realPluginSample": true
+    },
+    "currentHostAfterSave": {
+      "pid": 15240,
+      "oldSpaceMiB": 512,
+      "heapLimitBytes": 738197504,
+      "verification": "pending-restart"
+    }
+  },
+  "helper": {
+    "realUnmodifiedHelperProcess": true,
+    "preparedThroughInheritedIpc": true,
+    "normalQuitProof": true,
+    "oldParentAndHostExited": true,
+    "reopenedSameHashTestExecutableWithEmptyArgv": true,
+    "gracefulShutdowns": [
+      {
+        "pid": 15240,
+        "code": 0,
+        "signal": null,
+        "shutdownAcknowledged": true
+      },
+      {
+        "pid": 16380,
+        "code": 0,
+        "signal": null,
+        "shutdownAcknowledged": true
+      }
+    ],
+    "transactionalVerification": false,
+    "manifestIsTestOwned": true,
+    "hostPreparationReceipt": {
+      "state": "HELPER_PREPARED_WAITING_NORMAL_QUIT",
+      "errorCode": null,
+      "effectState": "applied"
+    },
+    "lateNativeAcceptance": false,
+    "responseDeadlineMs": 120000,
+    "receiptSucceeded": true
+  },
+  "isolation": {
+    "defaultBundles": [],
+    "noProviders": true,
+    "nodePermissionModel": true,
+    "hostCanWritePlugin": false,
+    "hostCanSpawn": false,
+    "hostCanStartWorker": false,
+    "hostNetworkGuard": true,
+    "hostNetworkEvents": [
+      {
+        "pid": 15240,
+        "network": [
+          {
+            "action": "non-loopback connection",
+            "host": "203.0.113.1",
+            "allowed": false,
+            "selfTest": true
+          },
+          {
+            "action": "external DNS",
+            "host": "integration-denied.invalid",
+            "allowed": false,
+            "selfTest": true
+          },
+          {
+            "action": "non-loopback listener",
+            "host": "0.0.0.0",
+            "allowed": false,
+            "selfTest": true
+          },
+          {
+            "action": "listener",
+            "host": "127.0.0.1",
+            "allowed": true,
+            "selfTest": false
+          }
+        ]
+      },
+      {
+        "pid": 16380,
+        "network": [
+          {
+            "action": "non-loopback connection",
+            "host": "203.0.113.1",
+            "allowed": false,
+            "selfTest": true
+          },
+          {
+            "action": "external DNS",
+            "host": "integration-denied.invalid",
+            "allowed": false,
+            "selfTest": true
+          },
+          {
+            "action": "non-loopback listener",
+            "host": "0.0.0.0",
+            "allowed": false,
+            "selfTest": true
+          },
+          {
+            "action": "listener",
+            "host": "127.0.0.1",
+            "allowed": true,
+            "selfTest": false
+          }
+        ]
+      }
+    ],
+    "electronRendererNetworkBlocked": true,
+    "testLaunchOnly": "copied-executable + minimal test app",
+    "globalEnvironmentChanged": false,
+    "productionInstallChanged": false,
+    "productionProfileChanged": false,
+    "productionServerRestarted": false
+  },
+  "notTested": [
+    "createRc5ShellBridge packaged bootstrap and full patched main lifecycle",
+    "real installed Desktop profile/menu/tray/task confirmation/update paths",
+    "production credentials or provider/model network traffic",
+    "runtime switching, high heap allocations, Electron Host heap cap",
+    "transactional restart or automatic rollback",
+    "Test-owned prepareRestart callback deadline-expiry behavior and full createRc5ShellBridge helper preparation lifecycle; the final happy path did not expire"
+  ],
+  "cleanup": {
+    "processesVerifiedAbsent": true,
+    "volumeRootRemoved": true,
+    "browserTabsOpened": 0,
+    "gracefulOnly": true,
+    "checkedAt": "2026-12-03T02:39:09.525Z",
+    "initialFailedHostShutdown": {
+      "pid": 45624,
+      "exitCode": 0,
+      "shutdownAcknowledged": true
+    },
+    "ownedJobsCollected": true
+  },
+  "evidenceFiles": {
+    "nativeEventsSha256": "e996be10b66bb0cfd334e142ec62c1fd28449384c0588cd96a93b2ec11fcf4c2",
+    "persistedConfigSha256": "598648ad051867615ad019e98353699cc8a6c1ad50ba033bc945a2629f153166"
+  },
+  "previousAcceptanceRun": {
+    "status": "partial-isolated-native-integration-helper-response-timeout",
+    "productionVerified": false,
+    "initialAttempt": {
+      "status": "failed-test-filesystem-layout",
+      "code": "E_STORAGE",
+      "cause": "Real JsonStore ancestor lstat checks exceeded restricted read roots under the user workspace",
+      "recovery": "Gracefully closed failed isolated app; used an authorized fresh volume-root state directory; no user-root read grant",
+      "productionAffected": false
+    },
+    "oldHost": {
+      "pid": 55444,
+      "nodeVersion": "24.21.0",
+      "oldSpaceMiB": 512,
+      "heapLimitBytes": 738197504
+    },
+    "newHost": {
+      "pid": 50296,
+      "nodeVersion": "24.21.0",
+      "oldSpaceMiB": 768,
+      "heapLimitBytes": 1006632960,
+      "realPluginSample": true
+    },
+    "helper": {
+      "realUnmodifiedHelperProcess": true,
+      "preparedThroughInheritedIpc": true,
+      "normalQuitProof": true,
+      "oldParentAndHostExited": true,
+      "reopenedSameHashTestExecutableWithEmptyArgv": true,
+      "gracefulShutdowns": [
+        {
+          "pid": 55444,
+          "code": 0,
+          "signal": null,
+          "shutdownAcknowledged": true
+        },
+        {
+          "pid": 50296,
+          "code": 0,
+          "signal": null,
+          "shutdownAcknowledged": true
+        }
+      ],
+      "transactionalVerification": false,
+      "manifestIsTestOwned": true,
+      "hostPreparationReceipt": {
+        "state": "RECOVERY_REQUIRED",
+        "errorCode": "E_BRIDGE_UNAVAILABLE",
+        "effectState": "unknown"
+      },
+      "lateNativeAcceptance": true,
+      "responseDeadlineMs": 120000,
+      "receiptSucceeded": false
+    },
+    "cleanup": {
+      "processesVerifiedAbsent": true,
+      "volumeRootRemoved": true,
+      "browserTabsOpened": 0,
+      "gracefulOnly": true,
+      "checkedAt": "2026-12-03T02:31:46.510Z",
+      "initialFailedHostShutdown": {
+        "pid": 45624,
+        "exitCode": 0,
+        "shutdownAcknowledged": true
+      },
+      "ownedJobsCollected": true
+    },
+    "evidenceFiles": {
+      "nativeEventsSha256": "80864f1dd53f2b7be1ffe4ffded1bbce0e13dc4b8161a9566dd0b36ea73c07df",
+      "persistedConfigSha256": "d0a56df8b7ba0f03c4d0ad0b39eb491c17c1f692a461ee36596ac9cb05f4ef27"
+    }
+  },
+  "initialAttempt": {
+    "status": "failed-test-filesystem-layout",
+    "code": "E_STORAGE",
+    "cause": "Real JsonStore ancestor lstat checks exceeded restricted read roots under the user workspace",
+    "recovery": "Gracefully closed failed isolated app; used an authorized fresh volume-root state directory; no user-root read grant",
+    "productionAffected": false
+  }
+}

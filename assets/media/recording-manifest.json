@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-03T02:10:01.818Z",
+  "durationMs": 15453,
+  "frameTiming": "actual monotonic capture starts; no generated or simulated images",
+  "fpsTarget": 2,
+  "hostPid": 48628,
+  "node": "24.21.0",
+  "heapLimitBytes": 1006632960,
+  "actions": [
+    {
+      "elapsedMs": 0,
+      "action": "English overview shows actual Host process and heap"
+    },
+    {
+      "elapsedMs": 2062,
+      "action": "Switch panel locale EN to Chinese"
+    },
+    {
+      "elapsedMs": 4043,
+      "action": "Change monitoring interval from 10 to 15 seconds"
+    },
+    {
+      "elapsedMs": 5559,
+      "action": "Real Host confirms monitoring revision 1"
+    },
+    {
+      "elapsedMs": 8025,
+      "action": "Choose 16 GiB old-space for saved draft only"
+    },
+    {
+      "elapsedMs": 9548,
+      "action": "Real Host confirms draft revision 1; no apply"
+    },
+    {
+      "elapsedMs": 12054,
+      "action": "Refresh confirms actual Host and heap unchanged after saving draft"
+    }
+  ],
+  "frames": [
+    {
+      "file": "frames/frame-000.png",
+      "elapsedMs": 0
+    },
+    {
+      "file": "frames/frame-001.png",
+      "elapsedMs": 498
+    },
+    {
+      "file": "frames/frame-002.png",
+      "elapsedMs": 998
+    },
+    {
+      "file": "frames/frame-003.png",
+      "elapsedMs": 1496
+    },
+    {
+      "file": "frames/frame-004.png",
+      "elapsedMs": 1992
+    },
+    {
+      "file": "frames/frame-005.png",
+      "elapsedMs": 2494
+    },
+    {
+      "file": "frames/frame-006.png",
+      "elapsedMs": 2992
+    },
+    {
+      "file": "frames/frame-007.png",
+      "elapsedMs": 3492
+    },
+    {
+      "file": "frames/frame-008.png",
+      "elapsedMs": 3976
+    },
+    {
+      "file": "frames/frame-009.png",
+      "elapsedMs": 4465
+    },
+    {
+      "file": "frames/frame-010.png",
+      "elapsedMs": 4961
+    },
+    {
+      "file": "frames/frame-011.png",
+      "elapsedMs": 5450
+    },
+    {
+      "file": "frames/frame-012.png",
+      "elapsedMs": 5939
+    },
+    {
+      "file": "frames/frame-013.png",
+      "elapsedMs": 6439
+    },
+    {
+      "file": "frames/frame-014.png",
+      "elapsedMs": 6926
+    },
+    {
+      "file": "frames/frame-015.png",
+      "elapsedMs": 7426
+    },
+    {
+      "file": "frames/frame-016.png",
+      "elapsedMs": 7928
+    },
+    {
+      "file": "frames/frame-017.png",
+      "elapsedMs": 8429
+    },
+    {
+      "file": "frames/frame-018.png",
+      "elapsedMs": 8930
+    },
+    {
+      "file": "frames/frame-019.png",
+      "elapsedMs": 9416
+    },
+    {
+      "file": "frames/frame-020.png",
+      "elapsedMs": 9914
+    },
+    {
+      "file": "frames/frame-021.png",
+      "elapsedMs": 10416
+    },
+    {
+      "file": "frames/frame-022.png",
+      "elapsedMs": 10913
+    },
+    {
+      "file": "frames/frame-023.png",
+      "elapsedMs": 11415
+    },
+    {
+      "file": "frames/frame-024.png",
+      "elapsedMs": 11916
+    },
+    {
+      "file": "frames/frame-025.png",
+      "elapsedMs": 12420
+    },
+    {
+      "file": "frames/frame-026.png",
+      "elapsedMs": 12919
+    },
+    {
+      "file": "frames/frame-027.png",
+      "elapsedMs": 13437
+    },
+    {
+      "file": "frames/frame-028.png",
+      "elapsedMs": 13939
+    },
+    {
+      "file": "frames/frame-029.png",
+      "elapsedMs": 14439
+    },
+    {
+      "file": "frames/frame-030.png",
+      "elapsedMs": 14955
+    }
+  ],
+  "rpc": [
+    {
+      "method": "inspect",
+      "http": 200,
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "crashes",
+      "http": 200,
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "getMonitoringConfig",
+      "http": 200,
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "getDraft",
+      "http": 200,
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "history",
+      "http": 200,
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "updateMonitoringConfig",
+      "http": 200,
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "saveDraft",
+      "http": 200,
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "inspect",
+      "http": 200,
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "history",
+      "http": 200,
+      "ok": true,
+      "error": null
+    }
+  ],
+  "scope": "real isolated DSH settings modules and plugin RPC; synthetic root chrome and absent Session adapter",
+  "noApply": true,
+  "externalBrowserRequests": [],
+  "pageErrors": []
+}

@@ -145,7 +145,7 @@ The integration wrapper discovers a real unpacked DSH runtime or accepts DSH_RUN
 
 For an independent development preview, run pnpm preview and open the printed loopback URL. Its banner states that metrics belong to the **preview process**. This is not a replacement server for the installed DSH GUI.
 
-Evidence: [real Host](<assets/evidence/real-host.json>) · [settings run](<tests/integration/settings-evidence.public.json>) · [diagram checks](<assets/diagrams/quality.json>). Unit/model tests, isolated real Host tests, browser tests and actual installed Desktop execution are different evidence levels. The release notes must state unrun native/long-duration/platform checks; a 30-second test is not a 24-hour stability guarantee.
+Evidence: [test summary](<assets/evidence/test-results.json>) · [isolated native confirmation and helper reopen](<assets/evidence/native-desktop.json>) · [offline tarball installation](<assets/evidence/packaged-install.json>) · [real Host](<assets/evidence/real-host.json>) · [settings run](<assets/evidence/settings-browser.json>) · [diagram checks](<assets/diagrams/quality.json>). Unit/model tests, isolated real Host tests, browser tests and actual installed Desktop execution are different evidence levels. The release notes must state unrun native/long-duration/platform checks; a 30-second test is not a 24-hour stability guarantee.
 
 ## Safety and limits
 

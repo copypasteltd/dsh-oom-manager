@@ -12,11 +12,13 @@ gantt
     %% Full transaction library: src/supervisor/index.mjs and src/supervisor/CONTRACT.md.
     %% The production Host wires the local rc5 facade only when marker 1 is present.
     %% Local rc5 saves next-launch config after native consent; AWAITING_NORMAL_QUIT.
-    %% No automatic quit, full transactional restart, or automatic rollback is claimed.
+    %% Desktop has no automatic quit, full transactional restart, or automatic rollback.
+    %% Separate ManagedHostAdapter supports a restricted isolated-no-tasks profile with a verified guard.
+    %% Future executor work below means ordinary-task/core-aware profile support, not the implemented isolated adapter.
 
     section Observed source baseline
         Diagnostics - settings - local rc5 save implemented :done, milestone, baseline, 2026-12-03, 0d
-        Independent supervisor contract implemented :done, milestone, library, 2026-12-03, 0d
+        Supervisor and restricted managed adapter implemented :done, milestone, library, 2026-12-03, 0d
 
     section Current release acceptance - estimated
         Freeze source evidence and delivery artifacts :crit, evidence, 2026-12-03, 1d
@@ -25,10 +27,10 @@ gantt
         Stabilization buffer for observed failures :crit, buffer, after checks, 2d
         Review current release evidence :milestone, release, after buffer, 0d
 
-    section Optional full cooperative executor - estimated
+    section Optional ordinary-task profile support - estimated
         Native feasibility and trust boundary review :feasibility, 2026-12-04, 3d
         Explicit product decision to fund adapter :milestone, decision, after feasibility, 0d
-        Durable handoff and complete native adapter :executor, after decision, 5d
+        Core-aware guard and ordinary-profile adapter :executor, after decision, 5d
         Restart health and one owned recovery matrix :matrix, after executor, 3d
         Review full contract evidence before enabling :milestone, contract, after matrix, 0d
 

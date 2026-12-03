@@ -1,0 +1,25 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { hashFile } from '../../integration/desktop/launch.mjs';
+import { readArchive, readMember } from '../../integration/desktop/asar.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const install=path.join(process.env.LOCALAPPDATA,'Programs/DeepSeek Harness');
+const scratch=path.join(root,'.local/native-acceptance');
+await fs.mkdir(scratch,{recursive:true});
+const executable=path.join(install,'DeepSeek Harness.exe');
+const nodeExecutable=path.join(install,'resources/runtime/node/node.exe');
+const runtime=path.join(install,'resources/runtime/dsh');
+const archive=path.join(install,'resources/app.asar');
+const version=execFileSync(nodeExecutable,['--version'],{encoding:'utf8',windowsHide:true}).trim();
+if(!/^v24\./.test(version))throw Error('Node24 required');
+const signature=JSON.parse(execFileSync('C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe',['-NoLogo','-NoProfile','-NonInteractive','-Command',await fs.readFile(path.join(root,'tests/native/preflight.ps1'),'utf8')],{encoding:'utf8',windowsHide:true}));
+if(signature.status!=='Valid')throw Error('Installed executable signature is not Valid');
+const files=[];
+for(const item of await fs.readdir(install,{withFileTypes:true}))if(item.isFile())files.push({name:item.name,size:(await fs.stat(path.join(install,item.name))).size});
+let shell;
+try { const a=await readArchive(archive); const m=await readMember(a,'lib/main.js'); const pkg=JSON.parse((await readMember(a,'package.json')).toString());shell={archiveSha256:await hashFile(archive),mainSha256:(await import('../../integration/desktop/protocol.mjs')).sha256(m),version:pkg.version}; } catch(error){shell={error:error.message};}
+const output={generatedAt:new Date().toISOString(),nodeVersion:version.slice(1),nodeExecutable,nodeSha256:await hashFile(nodeExecutable),executable,executableSha256:await hashFile(executable),signature,runtime,hostEntry:path.join(runtime,'node_modules/@deepseek-ai/dsh-desktop-host/lib/index.js'),hostSha256:await hashFile(path.join(runtime,'node_modules/@deepseek-ai/dsh-desktop-host/lib/index.js')),shell,files};
+await fs.writeFile(path.join(scratch,'preflight.json'),JSON.stringify(output,null,2));
+console.log(JSON.stringify({...output,executable:'<installed signed Electron>',nodeExecutable:'<packaged Node24>',runtime:'<physical runtime>',hostEntry:'<real Host entry>',signature:{status:signature.status,subject:signature.subject}},null,2));

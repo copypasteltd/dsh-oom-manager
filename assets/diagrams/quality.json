@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-03T02:41:06.989Z",
+  "meaningfulComponents": 12,
+  "relationships": 11,
+  "source": {
+    "kind": "committed-repository",
+    "revision": "6b0d1d4ef8475f63998cd50695f639f1ad15bc75",
+    "evidence": "assets/diagrams/source-evidence.json",
+    "workingTreeMatchesCommit": true,
+    "changedSinceCommit": []
+  },
+  "archify": {
+    "quality": "showcase",
+    "status": "pass",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    },
+    "perceptualReview": "Earlier 510ad970 captures were inspected. This final update changes source pin/citations only; no new screenshots were requested. Current artifact passed fresh browser-check. Component positions and relationship topology are preserved.",
+    "retainedCaptureEvidence": {
+      "sourceRevision": "510ad970a5313dbedcecd238861b503548bd7c0f",
+      "artifactSha256": "e068ce07c52fd790f95257767837be9cb7ffc6a56b3ded734d07e4961cbe0cb7",
+      "role": "historical geometry review; not current-byte screenshot proof"
+    },
+    "routeReview": {
+      "action": "inspect-route-readability",
+      "signals": {
+        "routesOverSuggestedBends": 2
+      },
+      "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+      "affectedRoutes": {
+        "crossings": [],
+        "detours": [
+          {
+            "relationship": {
+              "id": "next-launch",
+              "from": "service",
+              "to": "facade",
+              "label": "marker=1",
+              "collectionIndex": 4,
+              "artifactIndex": 5
+            },
+            "bends": 3,
+            "stretch": 1.121,
+            "directCorridorBlockers": [
+              {
+                "id": "metrics",
+                "label": "Host isolate metrics",
+                "box": [
+                  390,
+                  280,
+                  170,
+                  70
+                ]
+              }
+            ]
+          },
+          {
+            "relationship": {
+              "id": "optional-supervisor",
+              "from": "service",
+              "to": "supervisor",
+              "label": "if injected",
+              "collectionIndex": 8,
+              "artifactIndex": 9
+            },
+            "bends": 3,
+            "stretch": 1
+          }
+        ],
+        "truncated": false
+      },
+      "hints": [
+        "service → supervisor needs 3 bends: move node service or supervisor so they share a row or column with matching centers, or sit diagonally with a clear corner."
+      ],
+      "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+    },
+    "receipt": "assets/diagrams/receipts/archify-finalize.json",
+    "publishedCopy": {
+      "path": "assets/diagrams/runtime-memory.html",
+      "validatedOriginal": ".archify/architecture-runtime-memory-20261203-092230/runtime-memory.html",
+      "byteIdentical": true,
+      "sha256": "cd1cdf8fc405d79c2871addc0b2bc02cf25e44aba6cbe2dc7082e5f85b89f882",
+      "bytes": 858527
+    }
+  },
+  "drawio": {
+    "sourceRevision": "510ad970a5313dbedcecd238861b503548bd7c0f",
+    "status": "retained validated static export; final deadline update is source-only in Archify",
+    "doctor": {
+      "nativeExport": false,
+      "reason": "Native draw.io executable unavailable"
+    },
+    "structuralValidation": {
+      "errors": 0,
+      "warnings": 0,
+      "throughVertex": 0,
+      "crossings": 0,
+      "overlaps": 0
+    },
+    "semanticModel": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "xmlSemanticLint": {
+      "errors": 0,
+      "warnings": 10,
+      "reason": "Display title, notes and legend are annotation orphans; the canonical 12-node model has zero findings."
+    },
+    "render": {
+      "status": "pass",
+      "method": "documented drawio viewer browser fallback",
+      "nativeExport": false,
+      "perceptualReview": "Final exported PNG inspected; unchanged node layout and readable managed-profile note"
+    },
+    "receipt": "assets/diagrams/receipts/drawio-render.json"
+  },
+  "roadmap": {
+    "anchor": "2026-12-03",
+    "futureDates": "estimates in calendar days",
+    "estimatedCurrentReleaseReview": "2026-12-09",
+    "bufferDays": 2,
+    "mermaidParse": true,
+    "renderer": "Mermaid 10.9.3 in native Chromium",
+    "receipt": "assets/diagrams/receipts/roadmap-render.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.4",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.4",
+    "severity": "normal",
+    "summary": "Defaults Explainer to lightweight offer mode with opt-in proactive and opt-out on-demand, and links contributor card replies to archify.si.",
+    "checkedAt": "2026-12-03T01:31:45.771Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.4. A previous check at 2026-12-03T01:31:45.771Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.4. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:5fe3dc8ea44ba520fb85bdd7ab7f0ceff6ee8c8957eef91d6540dc947d8c5f99"
+  },
+  "limitations": [
+    "Artifact checks are not installed Host acceptance.",
+    "Local rc5 Desktop supports native next-launch save and manual normal quit, not full transactional restart or automatic rollback.",
+    "ManagedHostAdapter is a separate native lifecycle implementation restricted by the bundled guard to isolated-no-tasks. Ordinary task profiles require an independently validated core-aware guard."
+  ],
+  "cleanup": {
+    "supersededSnapshotRemoved": true,
+    "removed": [],
+    "ownBrowsers": "closed in finally",
+    "backgroundJobs": "all collected; none running",
+    "virtualizationUsed": false
+  },
+  "artifacts": [
+    {
+      "path": "assets/diagrams/index.html",
+      "sha256": "dbe8aa7fdb4b8faa1ae1910998b9f4e4974aeb26c765d8d2973d00310a5f3a1a",
+      "bytes": 2822
+    },
+    {
+      "path": "assets/diagrams/runtime-memory.html",
+      "sha256": "cd1cdf8fc405d79c2871addc0b2bc02cf25e44aba6cbe2dc7082e5f85b89f882",
+      "bytes": 858527
+    },
+    {
+      "path": "assets/diagrams/runtime-memory.drawio",
+      "sha256": "ee4113acc07c86a5af06a5f224011cb82785ff60ef4ca6290a634c59e2a1873e",
+      "bytes": 16820
+    },
+    {
+      "path": "assets/diagrams/runtime-memory.ir.json",
+      "sha256": "b48bec1f25565220f993b063b8f7840a5df1d6076bb2a9a030a567779e718b8a",
+      "bytes": 12580
+    },
+    {
+      "path": "assets/diagrams/runtime-memory.png",
+      "sha256": "fe451a5b91de92996b18e1db341542cae6a2f5c9506236f1df4cf5d73fe62834",
+      "bytes": 95068
+    },
+    {
+      "path": "assets/diagrams/runtime-memory.svg",
+      "sha256": "6691964f3337952cba5f909e540c919d6879d0685e2d2fc31f4b1c07f3777e39",
+      "bytes": 32008
+    },
+    {
+      "path": "assets/diagrams/source-lines.json",
+      "sha256": "fa4c06ee2288c1c49162a2b7eaff528c149cf625e7ea08375a81418c961470f4",
+      "bytes": 121872
+    },
+    {
+      "path": "assets/diagrams/source-evidence.json",
+      "sha256": "e39968a0ec982c1d64ded8d83abac7f1735db9c892fdf4a597d0fdd0aaedd77e",
+      "bytes": 4294
+    },
+    {
+      "path": "docs/roadmap.mmd",
+      "sha256": "bfc666f044875d6fa1e3da34a0497e6728ebadd7dcec38030e092e2c47734175",
+      "bytes": 3064
+    },
+    {
+      "path": "assets/diagrams/roadmap.png",
+      "sha256": "8697c27959287e879a2692226fccb953926d4c9fc7acb84fe59739380eae6a60",
+      "bytes": 49289
+    },
+    {
+      "path": "assets/diagrams/roadmap.svg",
+      "sha256": "bd50e08f145a44fc80f2c77e7c5321a14f52162a3725b655810d16b3b0a4af11",
+      "bytes": 12918
+    },
+    {
+      "path": ".archify/architecture-runtime-memory-20261203-092230/candidate.json",
+      "sha256": "777e370f3d4237046fb75a3996eacf694e65ec1b1992f3813d29aecafc1cf52f",
+      "bytes": 13583
+    },
+    {
+      "path": ".archify/architecture-runtime-memory-20261203-092230/runtime-memory.html",
+      "sha256": "cd1cdf8fc405d79c2871addc0b2bc02cf25e44aba6cbe2dc7082e5f85b89f882",
+      "bytes": 858527
+    }
+  ]
+}

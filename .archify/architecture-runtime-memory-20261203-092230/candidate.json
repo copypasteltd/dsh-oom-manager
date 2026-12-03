@@ -1,0 +1,530 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Runtime & memory: diagnostics, next launch, cooperative contract",
+    "locale": "en",
+    "output": ".archify/architecture-runtime-memory-20261203-092230/runtime-memory.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@github.com:copypasteltd/dsh-oom-manager.git",
+      "revision": "6b0d1d4ef8475f63998cd50695f639f1ad15bc75",
+      "link_mode": "local-only"
+    }
+  },
+  "components": [
+    {
+      "id": "panel",
+      "type": "frontend",
+      "label": "Settings panel",
+      "sublabel": "Readings / draft / export",
+      "pos": [
+        40,
+        100
+      ],
+      "size": [
+        160,
+        70
+      ],
+      "sources": [
+        {
+          "path": "src/client/panel.mjs",
+          "line": 647,
+          "end_line": 680,
+          "label": "Telemetry and paged scoped history"
+        },
+        {
+          "path": "src/client/panel.mjs",
+          "line": 745,
+          "end_line": 803,
+          "label": "Capability-gated save and normal restart"
+        },
+        {
+          "path": "src/client/panel.mjs",
+          "line": 817,
+          "end_line": 826,
+          "label": "Sanitized diagnostic download"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "type": "backend",
+      "label": "Owner RPC + service",
+      "sublabel": "Local owner may configure",
+      "pos": [
+        390,
+        100
+      ],
+      "size": [
+        170,
+        70
+      ],
+      "sources": [
+        {
+          "path": "src/host/rpc.mjs",
+          "line": 3,
+          "end_line": 22,
+          "label": "HTTP owner admission and local peer authority"
+        },
+        {
+          "path": "src/host/service.mjs",
+          "line": 44,
+          "end_line": 80,
+          "label": "Sampling and optional backend dispatch"
+        },
+        {
+          "path": "src/host/service.mjs",
+          "line": 98,
+          "end_line": 149,
+          "label": "CAS settings, logs and authenticated dispatch"
+        }
+      ]
+    },
+    {
+      "id": "metrics",
+      "type": "backend",
+      "label": "Host isolate metrics",
+      "sublabel": "V8 / process / OS",
+      "pos": [
+        390,
+        280
+      ],
+      "size": [
+        170,
+        70
+      ],
+      "sources": [
+        {
+          "path": "src/host/runtime.mjs",
+          "line": 12,
+          "end_line": 28,
+          "label": "Observed runtime and memory"
+        },
+        {
+          "path": "src/host/runtime.mjs",
+          "line": 30,
+          "end_line": 40,
+          "label": "Bounded history and pressure rules"
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "type": "database",
+      "label": "Plugin settings",
+      "sublabel": "Monitoring + draft JSON",
+      "pos": [
+        40,
+        280
+      ],
+      "size": [
+        160,
+        70
+      ],
+      "sources": [
+        {
+          "path": "src/host/store.mjs",
+          "line": 48,
+          "end_line": 71,
+          "label": "Bounded file identity reads"
+        },
+        {
+          "path": "src/host/store.mjs",
+          "line": 74,
+          "end_line": 111,
+          "label": "Locked revision CAS writes"
+        },
+        {
+          "path": "src/host/service.mjs",
+          "line": 98,
+          "end_line": 104,
+          "label": "Monitoring and draft ownership"
+        }
+      ]
+    },
+    {
+      "id": "crashes",
+      "type": "database",
+      "label": "Crash log evidence",
+      "sublabel": "Bounded / redacted scan",
+      "pos": [
+        740,
+        100
+      ],
+      "size": [
+        180,
+        70
+      ],
+      "sources": [
+        {
+          "path": "src/host/service.mjs",
+          "line": 105,
+          "end_line": 124,
+          "label": "Cached scan and sanitized export"
+        },
+        {
+          "path": "src/host/diagnostics.mjs",
+          "line": 190,
+          "end_line": 208,
+          "label": "Configured log read and budgets"
+        },
+        {
+          "path": "src/host/diagnostics.mjs",
+          "line": 235,
+          "end_line": 280,
+          "label": "Read evidence and coverage"
+        }
+      ]
+    },
+    {
+      "id": "facade",
+      "type": "backend",
+      "label": "rc5 Host facade",
+      "sublabel": "Only with marker = 1",
+      "tag": "Next launch only",
+      "pos": [
+        390,
+        460
+      ],
+      "size": [
+        170,
+        70
+      ],
+      "sources": [
+        {
+          "path": "src/host/index.mjs",
+          "line": 13,
+          "end_line": 16,
+          "label": "Explicit Desktop marker activation"
+        },
+        {
+          "path": "src/host/desktop-bridge.mjs",
+          "line": 75,
+          "end_line": 137,
+          "label": "Next-launch capabilities and native save"
+        },
+        {
+          "path": "src/host/desktop-bridge.mjs",
+          "line": 140,
+          "end_line": 178,
+          "label": "Separate normal-restart confirmation"
+        }
+      ]
+    },
+    {
+      "id": "parent",
+      "type": "security",
+      "label": "rc5 Desktop parent",
+      "sublabel": "Native dialog + owned IPC",
+      "pos": [
+        740,
+        460
+      ],
+      "size": [
+        180,
+        70
+      ],
+      "sources": [
+        {
+          "path": "integration/desktop/cooperative-adapter.mjs",
+          "line": 29,
+          "end_line": 49,
+          "label": "Deadline-bound owned Host-parent IPC"
+        },
+        {
+          "path": "integration/desktop/shell-bridge.mjs",
+          "line": 11,
+          "end_line": 82,
+          "label": "Native consent, deadline and guarded effects"
+        },
+        {
+          "path": "integration/desktop/shell-bridge.mjs",
+          "line": 110,
+          "end_line": 150,
+          "label": "Pinned build and catalogue verification"
+        }
+      ]
+    },
+    {
+      "id": "launchConfig",
+      "type": "database",
+      "label": "Next-launch config",
+      "sublabel": "Generation + revision CAS",
+      "pos": [
+        740,
+        280
+      ],
+      "size": [
+        180,
+        70
+      ],
+      "sources": [
+        {
+          "path": "integration/desktop/config-store.mjs",
+          "line": 7,
+          "end_line": 18,
+          "label": "Parent-owned launch config"
+        },
+        {
+          "path": "integration/desktop/config-store.mjs",
+          "line": 67,
+          "end_line": 103,
+          "label": "Deadline-guarded locked revision CAS"
+        },
+        {
+          "path": "integration/desktop/launch.mjs",
+          "line": 49,
+          "end_line": 57,
+          "label": "Packaged launch target selection"
+        }
+      ]
+    },
+    {
+      "id": "helper",
+      "type": "backend",
+      "label": "Deferred rc5 helper",
+      "sublabel": "Only after normal user quit",
+      "tag": "Separate native apply",
+      "pos": [
+        740,
+        650
+      ],
+      "size": [
+        180,
+        70
+      ],
+      "sources": [
+        {
+          "path": "integration/desktop/shell-bridge.mjs",
+          "line": 151,
+          "end_line": 181,
+          "label": "Guarded native helper preparation"
+        },
+        {
+          "path": "integration/desktop/shell-bridge.mjs",
+          "line": 203,
+          "end_line": 217,
+          "label": "Clean task teardown proof"
+        },
+        {
+          "path": "integration/desktop/restart-helper.mjs",
+          "line": 69,
+          "end_line": 88,
+          "label": "Proof, exit checks and normal relaunch"
+        }
+      ]
+    },
+    {
+      "id": "supervisor",
+      "type": "backend",
+      "label": "Supervisor library",
+      "sublabel": "Optional injected contract",
+      "tag": "Not wired by default",
+      "pos": [
+        40,
+        460
+      ],
+      "size": [
+        170,
+        70
+      ],
+      "sources": [
+        {
+          "path": "src/host/service.mjs",
+          "line": 44,
+          "end_line": 64,
+          "label": "Optional native supervisor injection"
+        },
+        {
+          "path": "src/supervisor/index.mjs",
+          "line": 42,
+          "end_line": 64,
+          "label": "Trusted complete adapter capability gates"
+        },
+        {
+          "path": "src/supervisor/index.mjs",
+          "line": 176,
+          "end_line": 229,
+          "label": "Handoff, graceful lifecycle and verification"
+        }
+      ]
+    },
+    {
+      "id": "executor",
+      "type": "external",
+      "label": "Trusted native executor",
+      "sublabel": "Managed: isolated profile",
+      "tag": "Separate native setup",
+      "pos": [
+        40,
+        650
+      ],
+      "size": [
+        170,
+        70
+      ],
+      "sources": [
+        {
+          "path": "src/adapters/managed-host.mjs",
+          "line": 75,
+          "end_line": 77,
+          "label": "Restricted managed restart capabilities"
+        },
+        {
+          "path": "src/adapters/managed-host.mjs",
+          "line": 108,
+          "end_line": 129,
+          "label": "Durable lifecycle, health and owned recovery"
+        },
+        {
+          "path": "src/adapters/managed-lifecycle-guard.mjs",
+          "line": 13,
+          "end_line": 27,
+          "label": "Bundled isolated no-task restriction"
+        }
+      ]
+    },
+    {
+      "id": "catalog",
+      "type": "backend",
+      "label": "Packaged resources",
+      "sublabel": "Physical Host + Node / Electron",
+      "pos": [
+        390,
+        650
+      ],
+      "size": [
+        190,
+        70
+      ],
+      "sources": [
+        {
+          "path": "integration/desktop/launch.mjs",
+          "line": 31,
+          "end_line": 57,
+          "label": "Physical catalogue and fixed launch"
+        },
+        {
+          "path": "integration/desktop/shell-bridge.mjs",
+          "line": 124,
+          "end_line": 140,
+          "label": "Controlled resource digest checks"
+        },
+        {
+          "path": "integration/desktop/prepare-stock-rc5.mjs",
+          "line": 26,
+          "end_line": 67,
+          "label": "Exact stock resource and bundled Node checks"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "owner-rpc",
+      "from": "panel",
+      "to": "service",
+      "label": "owner RPC"
+    },
+    {
+      "id": "settings-cas",
+      "from": "service",
+      "to": "settings",
+      "label": "settings CAS"
+    },
+    {
+      "id": "sample",
+      "from": "service",
+      "to": "metrics",
+      "label": "sample"
+    },
+    {
+      "id": "log-scan",
+      "from": "service",
+      "to": "crashes",
+      "label": "read logs"
+    },
+    {
+      "id": "next-launch",
+      "from": "service",
+      "to": "facade",
+      "label": "marker=1"
+    },
+    {
+      "id": "native-save",
+      "from": "facade",
+      "to": "parent",
+      "label": "native save"
+    },
+    {
+      "id": "config-cas",
+      "from": "parent",
+      "to": "launchConfig",
+      "label": "CAS save"
+    },
+    {
+      "id": "deferred-restart",
+      "from": "parent",
+      "to": "helper",
+      "label": "native apply"
+    },
+    {
+      "id": "optional-supervisor",
+      "from": "service",
+      "to": "supervisor",
+      "label": "if injected",
+      "variant": "dashed"
+    },
+    {
+      "id": "cooperative-executor",
+      "from": "supervisor",
+      "to": "executor",
+      "label": "if complete",
+      "variant": "dashed"
+    },
+    {
+      "id": "catalog-check",
+      "from": "parent",
+      "to": "catalog",
+      "label": "verify resources"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Diagnostics + settings",
+      "items": [
+        "Metrics cover this Host JavaScript isolate. OS private commit is unavailable; missing values are not zero.",
+        "Draft saves are separate from committed next-launch settings. Diagnostic export is sanitized and downloaded locally."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Implemented local rc5 integration",
+      "items": [
+        "Marker 1 enables the local Desktop facade. Native confirmation saves next-launch settings; status becomes AWAITING_NORMAL_QUIT.",
+        "A separate prepareRestart request asks for another native confirmation. The helper waits for normal user quit, clean teardown, old Host exit and unchanged resource fingerprints.",
+        "Desktop transactionalRestart=false; automaticQuit=false. Full transactional verification and automatic rollback remain unavailable for Desktop."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Separate native managed-headless mode",
+      "items": [
+        "The supervisor remains independently constructed; default Desktop wiring does not instantiate it. Dashed edges require explicit native setup.",
+        "ManagedHostAdapter implements the complete lifecycle with a live identity-pinned guard, an operator-reviewed runtime catalogue, and a dedicated isolated profile.",
+        "The bundled guard supports isolated-no-tasks only. It verifies authentication, actual Host heap and a 30-second health window; one authorized recovery restores owned launch settings only.",
+        "Ordinary Desktop/task profiles require a separately validated lifecycle guard. Managed headless readiness does not attest an Electron window."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Source evidence scope",
+      "items": [
+        "Source commit 6b0d1d4ef8475f63998cd50695f639f1ad15bc75, inspected 2026-12-03. All citations use committed repository-relative paths.",
+        "source-evidence.json records SHA-256 and Git blob identities. The earlier local snapshot and bundle are superseded and excluded from delivery authority."
+      ]
+    }
+  ]
+}

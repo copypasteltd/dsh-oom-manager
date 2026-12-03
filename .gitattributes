@@ -1,0 +1,6 @@
+# Preserve finalized diagram bytes and their provenance receipts.
+assets/diagrams/runtime-memory.html -text whitespace=-blank-at-eol
+.archify/**/runtime-memory.html -text whitespace=-blank-at-eol
+*.png binary
+*.gif binary
+*.mp4 binary

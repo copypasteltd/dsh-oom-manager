@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "kind": "path-redacted-receipt-projection",
+  "originalReceipt": ".archify/architecture-runtime-memory-20261203-092230/review-deadline-final/runtime-memory.finalize-summary.json",
+  "originalSha256": "a6afdb1574726dbf5537f98e38ce261506d33003b2a6fb93ad02b4065fd0b2f1",
+  "notice": "Tool-produced result; only private machine path prefixes are replaced. Original local receipt retains exact bytes.",
+  "result": {
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "finalize",
+    "status": "pass",
+    "type": "architecture",
+    "quality": "showcase",
+    "specification": {
+      "path": ".\\.archify\\architecture-runtime-memory-20261203-092230\\candidate.json",
+      "sha256": "777e370f3d4237046fb75a3996eacf694e65ec1b1992f3813d29aecafc1cf52f",
+      "bytes": 13583
+    },
+    "artifact": {
+      "path": ".\\.archify\\architecture-runtime-memory-20261203-092230\\runtime-memory.html",
+      "sha256": "cd1cdf8fc405d79c2871addc0b2bc02cf25e44aba6cbe2dc7082e5f85b89f882",
+      "bytes": 858527
+    },
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "diagnostics": [],
+    "diagnosticSummary": {
+      "total": 0,
+      "shown": 0,
+      "truncated": false
+    },
+    "evidence": {
+      "receipt": ".\\.archify\\architecture-runtime-memory-20261203-092230\\review-deadline-final\\runtime-memory.finalize.json",
+      "summaryReceipt": ".\\.archify\\architecture-runtime-memory-20261203-092230\\review-deadline-final\\runtime-memory.finalize-summary.json",
+      "browserCheckReceipt": ".\\.archify\\architecture-runtime-memory-20261203-092230\\review-deadline-final\\runtime-memory.browser-check.json"
+    },
+    "update": {
+      "status": "update_available",
+      "installedVersion": "3.2.0",
+      "availableVersion": "3.3.4",
+      "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.4",
+      "severity": "normal",
+      "summary": "Defaults Explainer to lightweight offer mode with opt-in proactive and opt-out on-demand, and links contributor card replies to archify.si.",
+      "checkedAt": "2026-12-03T01:31:45.771Z",
+      "source": "cache",
+      "noticeRequired": true,
+      "noticeText": "Archify update: 3.2.0 → 3.3.4. A previous check at 2026-12-03T01:31:45.771Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.4. Would you like me to update Archify?",
+      "eventKey": "archify@sha256:5fe3dc8ea44ba520fb85bdd7ab7f0ceff6ee8c8957eef91d6540dc947d8c5f99"
+    },
+    "visualReview": "not-requested",
+    "durationMs": 6019,
+    "browserCheck": {
+      "requested": true,
+      "ran": true
+    },
+    "visualReviewRecommendation": {
+      "action": "inspect-route-readability",
+      "signals": {
+        "routesOverSuggestedBends": 2
+      },
+      "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+      "affectedRoutes": {
+        "crossings": [],
+        "detours": [
+          {
+            "relationship": {
+              "id": "next-launch",
+              "from": "service",
+              "to": "facade",
+              "label": "marker=1",
+              "collectionIndex": 4,
+              "artifactIndex": 5
+            },
+            "bends": 3,
+            "stretch": 1.121,
+            "directCorridorBlockers": [
+              {
+                "id": "metrics",
+                "label": "Host isolate metrics",
+                "box": [
+                  390,
+                  280,
+                  170,
+                  70
+                ]
+              }
+            ]
+          },
+          {
+            "relationship": {
+              "id": "optional-supervisor",
+              "from": "service",
+              "to": "supervisor",
+              "label": "if injected",
+              "collectionIndex": 8,
+              "artifactIndex": 9
+            },
+            "bends": 3,
+            "stretch": 1
+          }
+        ],
+        "truncated": false
+      },
+      "hints": [
+        "service → supervisor needs 3 bends: move node service or supervisor so they share a row or column with matching centers, or sit diagonally with a clear corner."
+      ],
+      "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+    }
+  }
+}

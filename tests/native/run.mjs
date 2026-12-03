@@ -1,0 +1,16 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawn} from 'node:child_process';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const scratch=path.join(root,'.local/native-acceptance');
+const cfg=JSON.parse(await fs.readFile(path.join(scratch,'harness.json'),'utf8'));
+const env={};for(const name of ['SystemRoot','windir','WINDIR','COMSPEC'])if(process.env[name])env[name]=process.env[name];
+for(const [key,alias] of Object.entries({HOME:'home',USERPROFILE:'home',DSH_HOME:'home',APPDATA:'appdata',LOCALAPPDATA:'localappdata',TEMP:'temp',TMP:'temp'}))env[key]=path.join(scratch,alias);
+env.DSH_TELEMETRY_DISABLED='1';env.PATH=path.join(process.env.SystemRoot,'System32');
+const child=spawn(cfg.executable,[cfg.appDir],{cwd:cfg.appRoot,env,stdio:['ignore','pipe','pipe'],windowsHide:false});
+await fs.writeFile(path.join(scratch,'launcher.json'),JSON.stringify({pid:process.pid,electronPid:child.pid,startedAt:new Date().toISOString()}));
+child.stdout.on('data',b=>fs.appendFile(path.join(scratch,'electron.log'),b));child.stderr.on('data',b=>fs.appendFile(path.join(scratch,'electron.log'),b));
+child.on('error',e=>{console.error(e.message);process.exitCode=1;});
+child.on('exit',(code,signal)=>{console.log(JSON.stringify({initialElectronExit:{code,signal}}));process.exitCode=code??1;});
+console.log(JSON.stringify({launchedIsolatedHarness:true,electronPid:child.pid}));
