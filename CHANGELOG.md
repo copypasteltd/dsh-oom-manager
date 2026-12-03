@@ -1,5 +1,10 @@
 # Changelog / 更新说明
 
+## 0.1.0-alpha.2 — 2026-12-03
+
+- Fix physical app.asar hashing inside Electron using original-fs, while retaining virtual member access. Installation preflight caught the difference from ordinary Node. / 修复Electron内物理ASAR哈希读取，保留虚拟成员访问；安装预检发现普通Node与Electron的文件系统差异。
+- Add a real installed Electron carrier regression comparing the physical archive SHA-256 with ordinary Node. / 新增真实Electron归档回归，与普通Node物理摘要交叉校验。
+
 ## 0.1.0-alpha.1 — 2026-12-03
 
 ### Added / 新增

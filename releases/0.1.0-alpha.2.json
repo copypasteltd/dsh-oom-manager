@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-alpha.2",
+  "recordedAt": "2026-12-03T04:53:19.789Z",
+  "archive": {
+    "filename": "dsh-oom-manager-0.1.0-alpha.2.tgz",
+    "bytes": 1901084,
+    "sha256": "5a7cb02263a41a0cadb4702b9203ddb9e14e6952d664fef4787382c2af2d3e58",
+    "files": 81
+  },
+  "changes": [
+    "Physical ASAR hashing uses original-fs under Electron; virtual member access remains intact."
+  ],
+  "verification": {
+    "realElectronArchiveAndLaunchTests": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "installedHost": {
+      "installationMethod": "existing DSH plugin manager UI",
+      "componentRunning": true,
+      "nodeVersion": "24.21.0",
+      "engine": "ordinary-node",
+      "observedHeapLimitGiBDisplay": 16.19
+    },
+    "otherPlugins": {
+      "existingVersionAndDependencyDeclarationsPreserved": 22,
+      "bundleSelectionPreserved": true,
+      "profileConfigurationUnchanged": true
+    },
+    "launcherBridgeInstalled": false
+  },
+  "limitations": [
+    "Current installation provides diagnostics and monitoring; runtime switching remains unavailable without the optional launcher bridge.",
+    "Existing agent-teams reported a compatibility warning during manager reload; no other plugin was upgraded, disabled or removed."
+  ]
+}

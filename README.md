@@ -64,7 +64,7 @@ npm pack --ignore-scripts
 Install the generated tarball using the **installed DSH carrier's** plugin manager, or its local package UI. For a Desktop profile, initialize Desktop once and fully quit it before the installed carrier's CLI modifies that profile:
 
 ~~~sh
-dsh plugin --profile desktop add /absolute/path/to/dsh-oom-manager-0.1.0-alpha.1.tgz
+dsh plugin --profile desktop add /absolute/path/to/dsh-oom-manager-0.1.0-alpha.2.tgz
 ~~~
 
 A generic standalone DSH CLI may prohibit the reserved Desktop profile; use the Desktop-installed carrier instead of bypassing that guard. Restart/reload through DSH's supported workflow, then open the settings tab. No npm registry publication is implied. The bundle patch is [cordis.patch.yml](<cordis.patch.yml>); the package ships its built Client and has no install-time execution script.

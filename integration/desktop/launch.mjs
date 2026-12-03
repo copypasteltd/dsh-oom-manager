@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
@@ -9,7 +10,13 @@ import { fail, oldSpace, runtimeId } from './protocol.mjs';
 
 export async function hashFile(filename) {
   const hash = createHash('sha256');
-  for await (const chunk of createReadStream(filename)) hash.update(chunk);
+  // Electron virtualizes .asar paths. Hash the physical archive through its
+  // original-fs implementation, while retaining normal fs for archive members.
+  const physicalArchive = path.extname(filename).toLowerCase() === '.asar';
+  const stream = physicalArchive && process.versions.electron
+    ? createRequire(import.meta.url)('original-fs').createReadStream(filename)
+    : createReadStream(filename);
+  for await (const chunk of stream) hash.update(chunk);
   return hash.digest('hex');
 }
 export async function regularFile(filename) {
