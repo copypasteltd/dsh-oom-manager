@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pluginVersion": "0.1.0-alpha.2",
+  "pluginVersion": "0.1.0-alpha.4",
   "nodeMinimum": "24.0.0",
   "diagnostics": {
     "verified": [
@@ -61,5 +61,17 @@
     "productionTaskProfileVerified": false,
     "desktopWindowVerified": false,
     "actualHostHeapAuthAnd30sHealth": true
+  },
+  "frontend": {
+    "hostDesignSystem": "DSH 0.2.2-rc.5 --dsw aliases",
+    "nativeThemeInheritance": true,
+    "hostThemeOverrides": true,
+    "containerBreakpointsPx": [
+      520,
+      400
+    ],
+    "referenceFieldHeightPx": 34,
+    "themeBrowserCases": 6,
+    "evidence": "assets/evidence/native-theme.json"
   }
 }

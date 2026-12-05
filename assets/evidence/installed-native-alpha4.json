@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-05T18:58:39.590Z",
+  "version": "0.1.0-alpha.4",
+  "method": "Existing DSH plugin manager UI: replace only target package and enable only its bundle.",
+  "scope": "Current installed DSH Desktop; existing Host process preserved",
+  "targetEnabled": true,
+  "targetComponentRunning": true,
+  "frontendMatchesWorkspace": true,
+  "frontendSha256": "7e864db4e5576303fc4ace2d85fa3b9347d9c9830e5930e6e8f1eeef038e6909",
+  "archiveSha256": "da6128bffce24640b2303baaa440388ec17a70cb4c82bf702bfefdf40b6efefc",
+  "liveReadings": {
+    "pid": 14584,
+    "node": "24.21.0",
+    "engine": "ordinary-node",
+    "observedHeapLimitGiBDisplay": 16.19
+  },
+  "originalPluginCount": 22,
+  "otherPluginManifestOrSpecChanges": [],
+  "otherProfileConfigurationChanges": [],
+  "otherBundlesRemoved": [],
+  "hostRestarted": false,
+  "launcherChanged": false,
+  "heapTargetChanged": false,
+  "screenshot": "assets/screenshots/native-installed-alpha4.png",
+  "limitations": [
+    "Deep/light, custom theme, mobile and expanded-content cases are verified in a separate isolated real DSH settings Host; the current production screenshot confirms its current dark-theme appearance only."
+  ]
+}

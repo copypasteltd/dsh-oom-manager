@@ -1,5 +1,15 @@
 # Changelog / 更新说明
 
+## 0.1.0-alpha.4 — 2026-12-06
+
+- Correct the native primary foreground and pressed-state colors, and protect every started test Host with cleanup. / 修正原生主按钮文字及按下状态语义色，补齐测试Host的异常清理保护。
+
+## 0.1.0-alpha.3 — 2026-12-06
+
+- Rebuild the entire settings panel around DSH native `--dsw-*` theme aliases, inherited fonts, native section typography, parameter-group surfaces and 34 px fields. Remove the independent purple palette, theme detection, large hero and padded card shell. / 全面采用DSH原生主题变量、字体、分组和34px表单，移除独立紫色配色、主题判断、大标题及卡片外壳。
+- React to the Host theme and custom token overrides immediately; system color preference no longer overrides an explicit DSH theme. Use container queries for narrow settings columns and preserve keyboard focus, reduced-motion and forced-color behavior. / 随宿主深浅主题和自定义覆盖即时变化，以容器宽度响应布局，保留键盘焦点、减少动效和系统高对比能力。
+- Add real isolated DSH settings/browser checks against native computed styles in six theme/width cases. Host metrics, authentication, monitoring data and launch behavior are unchanged. / 新增六组真实隔离设置浏览器验证；不改Host指标、认证、监测数据和启动行为。
+
 ## 0.1.0-alpha.2 — 2026-12-03
 
 - Fix physical app.asar hashing inside Electron using original-fs, while retaining virtual member access. Installation preflight caught the difference from ordinary Node. / 修复Electron内物理ASAR哈希读取，保留虚拟成员访问；安装预检发现普通Node与Electron的文件系统差异。

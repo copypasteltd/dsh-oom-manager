@@ -10,6 +10,14 @@
 
 *演示来自真实隔离 DSH rc.5 Host，使用官方前端／设置模块及带标记的合成根界面。录制展示语言切换、修改采样间隔、保存16 GiB草稿和刷新真实读数；没有执行运行时切换。[视频](<assets/media/settings-demo.mp4>) · [录制证据](<assets/media/recording-manifest.json>)*
 
+**当前已安装的桌面端：**[alpha.4实际设置截图](<assets/screenshots/native-installed-alpha4.png>) · [安装验收](<assets/evidence/installed-native-alpha4.json>)。通过现成插件管理器更新；宿主未重启，其余22个插件的版本、依赖声明与profile配置保持一致。
+
+## 原生设置风格（alpha.4）
+
+界面与**设置 → 内置插件**共用DSH的 `--dsw-*` 语义色、用户字体、原生圆角、紧凑标题、34px表单和参数组底色，不再使用独立紫色配色、单独判断深浅色或覆盖DSH的主题选择。宿主主题与自定义颜色变化即时生效，无需重新挂载页面。响应式布局依据**设置栏实际宽度**而非整个屏幕。
+
+[浅色](<assets/screenshots/native-theme/light-settings-header.png>) · [深色](<assets/screenshots/native-theme/dark-settings-header.png>) · [窄面板](<assets/screenshots/native-theme/dark-narrow-header.png>) · [主题验收](<assets/evidence/native-theme.json>)。截图来自真实隔离DSH Host和官方设置模块，根界面与原生参考控件带明确测试标记；不冒充生产profile截图。下方旧录屏保留alpha.1的行为与外观记录。
+
 ## 功能与支持边界
 
 | 功能 | 单独安装插件 | 受支持 Desktop 适配器 |
@@ -62,7 +70,7 @@ npm pack --ignore-scripts
 使用 **Desktop安装包随附的DSH CLI** 或插件管理页安装本地压缩包。Desktop profile须先启动过一次完成初始化，并在CLI修改前完全正常退出：
 
 ~~~sh
-dsh plugin --profile desktop add /absolute/path/to/dsh-oom-manager-0.1.0-alpha.2.tgz
+dsh plugin --profile desktop add /absolute/path/to/dsh-oom-manager-0.1.0-alpha.4.tgz
 ~~~
 
 通用独立DSH CLI可能禁止保留的desktop profile；不要绕过这个检查，应使用Desktop安装的carrier。按DSH支持流程重载/重启后打开设置页。这里不代表已经发布npm注册表包。插件附带[注册补丁](<cordis.patch.yml>)及构建好的Client，不执行安装时脚本。

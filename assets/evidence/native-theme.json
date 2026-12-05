@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-alpha.4",
+  "verifiedAt": "2026-12-05T18:52:09.874Z",
+  "scope": "Real isolated DSH Host and official settings modules; native CSS loaded from the installed theme and WebSearchCard. Synthetic settings-only root, not production profile.",
+  "themeSources": [
+    "@deepseek-ai/dsh-client-ui-theme/src/styles/base.css",
+    "@deepseek-ai/dsh-client-ui-theme/src/styles/design-platform.css",
+    "@deepseek-ai/dsh-client-ui-theme/src/styles/focus.css",
+    "@deepseek-ai/dsh-client-ui-theme/src/styles/corner-shape.css"
+  ],
+  "nativeFieldSource": "@deepseek-ai/dsh-client-ui-settings-web-search/src/client/WebSearchCard.module.css",
+  "node": "24.21.0",
+  "hostPid": 46960,
+  "cases": [
+    {
+      "name": "light-settings",
+      "width": 559,
+      "dark": false,
+      "system": "dark",
+      "overrides": false,
+      "metrics": {
+        "panelWidth": 559,
+        "color": "rgb(15, 17, 21)",
+        "hostColor": "rgb(15, 17, 21)",
+        "background": "rgba(0, 0, 0, 0)",
+        "primaryForeground": "rgb(255, 255, 255)",
+        "expectedPrimaryForeground": "rgb(255, 255, 255)",
+        "font": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "bodyFont": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "headingSize": "14px",
+        "referenceHeadingSize": "14px",
+        "headingWeight": "500",
+        "referenceHeadingWeight": "500",
+        "inputHeight": "34px",
+        "selector": {
+          "height": "34px",
+          "radius": "12px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(15, 17, 21)",
+          "border": "rgba(0, 0, 0, 0.16)"
+        },
+        "reference": {
+          "height": "34px",
+          "radius": "12px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(15, 17, 21)",
+          "border": "rgba(0, 0, 0, 0.16)"
+        },
+        "overflow": []
+      },
+      "screenshot": "assets/screenshots/native-theme/light-settings.png"
+    },
+    {
+      "name": "dark-settings",
+      "width": 559,
+      "dark": true,
+      "system": "light",
+      "overrides": false,
+      "metrics": {
+        "panelWidth": 559,
+        "color": "rgb(249, 250, 251)",
+        "hostColor": "rgb(249, 250, 251)",
+        "background": "rgba(0, 0, 0, 0)",
+        "primaryForeground": "rgb(15, 17, 21)",
+        "expectedPrimaryForeground": "rgb(15, 17, 21)",
+        "font": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "bodyFont": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "headingSize": "14px",
+        "referenceHeadingSize": "14px",
+        "headingWeight": "500",
+        "referenceHeadingWeight": "500",
+        "inputHeight": "34px",
+        "selector": {
+          "height": "34px",
+          "radius": "12px",
+          "background": "rgb(53, 54, 56)",
+          "color": "rgb(249, 250, 251)",
+          "border": "rgba(255, 255, 255, 0.2)"
+        },
+        "reference": {
+          "height": "34px",
+          "radius": "12px",
+          "background": "rgb(53, 54, 56)",
+          "color": "rgb(249, 250, 251)",
+          "border": "rgba(255, 255, 255, 0.2)"
+        },
+        "overflow": []
+      },
+      "screenshot": "assets/screenshots/native-theme/dark-settings.png"
+    },
+    {
+      "name": "dark-narrow",
+      "width": 320,
+      "dark": true,
+      "system": "light",
+      "overrides": false,
+      "metrics": {
+        "panelWidth": 320,
+        "color": "rgb(249, 250, 251)",
+        "hostColor": "rgb(249, 250, 251)",
+        "background": "rgba(0, 0, 0, 0)",
+        "primaryForeground": "rgb(15, 17, 21)",
+        "expectedPrimaryForeground": "rgb(15, 17, 21)",
+        "font": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "bodyFont": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "headingSize": "14px",
+        "referenceHeadingSize": "14px",
+        "headingWeight": "500",
+        "referenceHeadingWeight": "500",
+        "inputHeight": "34px",
+        "selector": {
+          "height": "34px",
+          "radius": "12px",
+          "background": "rgb(53, 54, 56)",
+          "color": "rgb(249, 250, 251)",
+          "border": "rgba(255, 255, 255, 0.2)"
+        },
+        "reference": {
+          "height": "34px",
+          "radius": "12px",
+          "background": "rgb(53, 54, 56)",
+          "color": "rgb(249, 250, 251)",
+          "border": "rgba(255, 255, 255, 0.2)"
+        },
+        "overflow": []
+      },
+      "screenshot": "assets/screenshots/native-theme/dark-narrow.png"
+    },
+    {
+      "name": "light-wide",
+      "width": 760,
+      "dark": false,
+      "system": "dark",
+      "overrides": false,
+      "metrics": {
+        "panelWidth": 760,
+        "color": "rgb(15, 17, 21)",
+        "hostColor": "rgb(15, 17, 21)",
+        "background": "rgba(0, 0, 0, 0)",
+        "primaryForeground": "rgb(255, 255, 255)",
+        "expectedPrimaryForeground": "rgb(255, 255, 255)",
+        "font": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "bodyFont": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "headingSize": "14px",
+        "referenceHeadingSize": "14px",
+        "headingWeight": "500",
+        "referenceHeadingWeight": "500",
+        "inputHeight": "34px",
+        "selector": {
+          "height": "34px",
+          "radius": "12px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(15, 17, 21)",
+          "border": "rgba(0, 0, 0, 0.16)"
+        },
+        "reference": {
+          "height": "34px",
+          "radius": "12px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(15, 17, 21)",
+          "border": "rgba(0, 0, 0, 0.16)"
+        },
+        "overflow": []
+      },
+      "screenshot": "assets/screenshots/native-theme/light-wide.png"
+    },
+    {
+      "name": "custom-host-theme",
+      "width": 559,
+      "dark": true,
+      "system": "light",
+      "overrides": true,
+      "metrics": {
+        "panelWidth": 559,
+        "color": "rgb(220, 235, 228)",
+        "hostColor": "rgb(220, 235, 228)",
+        "background": "rgba(0, 0, 0, 0)",
+        "primaryForeground": "rgb(15, 39, 25)",
+        "expectedPrimaryForeground": "rgb(15, 39, 25)",
+        "font": "Georgia, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "bodyFont": "Georgia, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "headingSize": "14px",
+        "referenceHeadingSize": "14px",
+        "headingWeight": "500",
+        "referenceHeadingWeight": "500",
+        "inputHeight": "34px",
+        "selector": {
+          "height": "34px",
+          "radius": "10px",
+          "background": "rgb(38, 54, 47)",
+          "color": "rgb(220, 235, 228)",
+          "border": "rgba(255, 255, 255, 0.2)"
+        },
+        "reference": {
+          "height": "34px",
+          "radius": "10px",
+          "background": "rgb(38, 54, 47)",
+          "color": "rgb(220, 235, 228)",
+          "border": "rgba(255, 255, 255, 0.2)"
+        },
+        "overflow": []
+      },
+      "screenshot": "assets/screenshots/native-theme/custom-host-theme.png"
+    },
+    {
+      "name": "mobile-host",
+      "width": 360,
+      "dark": false,
+      "system": "dark",
+      "overrides": false,
+      "metrics": {
+        "panelWidth": 360,
+        "color": "rgb(15, 17, 21)",
+        "hostColor": "rgb(15, 17, 21)",
+        "background": "rgba(0, 0, 0, 0)",
+        "primaryForeground": "rgb(255, 255, 255)",
+        "expectedPrimaryForeground": "rgb(255, 255, 255)",
+        "font": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "bodyFont": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "headingSize": "14px",
+        "referenceHeadingSize": "14px",
+        "headingWeight": "500",
+        "referenceHeadingWeight": "500",
+        "inputHeight": "34px",
+        "selector": {
+          "height": "34px",
+          "radius": "12px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(15, 17, 21)",
+          "border": "rgba(0, 0, 0, 0.16)"
+        },
+        "reference": {
+          "height": "34px",
+          "radius": "12px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(15, 17, 21)",
+          "border": "rgba(0, 0, 0, 0.16)"
+        },
+        "overflow": []
+      },
+      "screenshot": "assets/screenshots/native-theme/mobile-host.png"
+    }
+  ],
+  "pageErrors": [],
+  "externalBrowserRequests": [],
+  "checks": {
+    "selectorsMatchNativeComputedStyles": true,
+    "headingsMatchNativeComputedStyles": true,
+    "oppositeOsSchemeIgnored": true,
+    "liveTokenOverrides": true,
+    "narrowPanelNoHorizontalOverflow": true,
+    "reducedMotion": true,
+    "forcedColorsNotDisabled": true,
+    "primaryForegroundMatchesHost": true,
+    "expandedHistoryAndExportBounded": true,
+    "englishNarrowLayoutBounded": true
+  },
+  "outcome": "passed"
+}

@@ -10,6 +10,14 @@ This repository contains a DSH Host/Client plugin, a version-pinned Windows Desk
 
 *Recorded from a real, isolated DSH rc.5 Host with official frontend/settings modules and synthetic root chrome. The demo changes the monitoring interval, saves a 16 GiB draft, and confirms the live heap remains unchanged. It does not apply a runtime change. [MP4](<assets/media/settings-demo.mp4>) · [recording evidence](<assets/media/recording-manifest.json>).*
 
+**Current installed Desktop:** [actual alpha.4 settings screenshot](<assets/screenshots/native-installed-alpha4.png>) · [installed verification](<assets/evidence/installed-native-alpha4.json>). Updated using the existing plugin manager; the Host was not restarted and other 22 plugin versions, dependency declarations and profile configuration were preserved.
+
+## Native settings appearance (alpha.4)
+
+The panel now follows **Settings → Built-in plugins** directly: DSH `--dsw-*` color aliases, user fonts, native rounding, compact headings, 34 px fields and parameter-group surfaces. There is no private light/dark palette or OS-theme override. Host theme/token changes apply without remounting the panel. Layout responds to the **settings column**, not the screen width.
+
+[Light](<assets/screenshots/native-theme/light-settings-header.png>) · [Dark](<assets/screenshots/native-theme/dark-settings-header.png>) · [Narrow](<assets/screenshots/native-theme/dark-narrow-header.png>) · [Theme verification](<assets/evidence/native-theme.json>). These images use a real isolated DSH Host and official settings modules, with an explicitly labeled synthetic root and native reference field; they are not production-profile screenshots. Older recordings below show alpha.1 behavior and appearance.
+
 ## What it does
 
 | Capability | Plugin alone | Supported Desktop adapter |
@@ -64,7 +72,7 @@ npm pack --ignore-scripts
 Install the generated tarball using the **installed DSH carrier's** plugin manager, or its local package UI. For a Desktop profile, initialize Desktop once and fully quit it before the installed carrier's CLI modifies that profile:
 
 ~~~sh
-dsh plugin --profile desktop add /absolute/path/to/dsh-oom-manager-0.1.0-alpha.2.tgz
+dsh plugin --profile desktop add /absolute/path/to/dsh-oom-manager-0.1.0-alpha.4.tgz
 ~~~
 
 A generic standalone DSH CLI may prohibit the reserved Desktop profile; use the Desktop-installed carrier instead of bypassing that guard. Restart/reload through DSH's supported workflow, then open the settings tab. No npm registry publication is implied. The bundle patch is [cordis.patch.yml](<cordis.patch.yml>); the package ships its built Client and has no install-time execution script.

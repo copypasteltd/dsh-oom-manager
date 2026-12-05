@@ -89,10 +89,22 @@ test('panel exports an import-free factory and a scoped CSS string for DSH wrapp
   assert.equal(typeof exported.createPanel, 'function');
   assert.equal(exported.panelCss, panelCss);
   assert.match(panelCss, /\.dsh-oom-panel/);
-  assert.match(panelCss, /prefers-color-scheme:dark/);
-  assert.match(panelCss, /prefers-reduced-motion:reduce/);
+  assert.doesNotMatch(panelCss, /prefers-color-scheme|color-scheme\s*:|data-theme|data-color-mode/);
+  assert.match(panelCss, /--dsw-alias-label-primary/);
+  assert.match(panelCss, /@container dsh-oom-panel/);
+  assert.match(panelCss, /prefers-reduced-motion:\s*reduce/);
   assert.match(panelCss, /:focus-visible/);
   assert.doesNotMatch(panelCss, /@import|url\(/);
+});
+
+test('native styles stay scoped and consume the Host design system rather than choose a theme', () => {
+  assert.doesNotMatch(panelCss, /#[0-9a-f]{3,8}\b|prefers-color-scheme|color-scheme\s*:|--oom-purple/i);
+  for (const token of ['--dsw-font-family','--ds-font-family-code','--dsw-alias-bg-module-platform','--dsw-alias-bg-layer-3','--dsw-alias-label-primary','--dsw-alias-label-tertiary','--dsw-alias-state-business-primary','--dsw-radius-md','--dsw-alias-button-primary-fill','--dsw-alias-label-primary-foreground']) assert.ok(panelCss.includes(token), token);
+  assert.match(panelCss, /container:\s*dsh-oom-panel\s*\/\s*inline-size/);
+  assert.match(panelCss, /background:\s*transparent/);
+  assert.match(panelCss, /height:\s*34px/);
+  assert.doesNotMatch(panelCss, /forced-color-adjust:\s*none/);
+  assert.match(panelCss, /data-input-modality="pointer"/);
 });
 
 test('history stays bounded, units are binary, and missing/invalid values are not zero', () => {

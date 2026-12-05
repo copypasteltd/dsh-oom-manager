@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-alpha.4",
+  "recordedAt": "2026-12-05T18:59:22.654Z",
+  "archive": {
+    "filename": "dsh-oom-manager-0.1.0-alpha.4.tgz",
+    "sha256": "da6128bffce24640b2303baaa440388ec17a70cb4c82bf702bfefdf40b6efefc",
+    "bytes": 3203922,
+    "scope": "Installed archive; subsequent README and installed-UI evidence additions are repository documentation only."
+  },
+  "frontendSha256": "7e864db4e5576303fc4ace2d85fa3b9347d9c9830e5930e6e8f1eeef038e6909",
+  "changes": [
+    "Adopt DSH native semantic theme/font/radius aliases without an independent theme or palette.",
+    "Use native built-in settings typography, density, parameter groups and 34px inputs.",
+    "Use container-responsive layouts, accessible focus, reduced-motion and forced-color inheritance.",
+    "Use native primary-foreground token and protect primary pressed contrast."
+  ],
+  "verification": {
+    "unit": {
+      "total": 186,
+      "passed": 182,
+      "failed": 0,
+      "skipped": 4
+    },
+    "frontendUnit": {
+      "passed": 29,
+      "failed": 0
+    },
+    "nativeTheme": {
+      "cases": 6,
+      "evidence": "assets/evidence/native-theme.json",
+      "expandedHistoryAndExport": true,
+      "englishNarrowLayout": true
+    },
+    "currentDesktop": {
+      "evidence": "assets/evidence/installed-native-alpha4.json",
+      "screenshot": "assets/screenshots/native-installed-alpha4.png",
+      "hostRestarted": false,
+      "other22PluginVersionsAndConfigurationPreserved": true
+    }
+  },
+  "limitations": [
+    "Native style comparisons verify the listed fields/headings/tokens and bounded layouts, not blanket pixel equivalence of every possible state.",
+    "Production Desktop confirms its current dark theme; other theme/width cases use a separate real isolated DSH Host and official settings modules.",
+    "No launcher, heap target, Host metrics or authentication changes."
+  ]
+}
