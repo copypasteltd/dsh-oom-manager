@@ -1,0 +1,77 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.28.5
+      - run: pnpm install --frozen-lockfile
+      - name: Verify release tag
+        shell: bash
+        run: node -e 'const p=require("./package.json");if(process.env.GITHUB_REF_NAME!=="v"+p.version)throw Error("Tag/version mismatch")'
+      - run: pnpm build
+      - name: Run release regression tests
+        shell: bash
+        run: |
+          mkdir -p .local/release
+          if ! node --test --test-reporter=tap tests/*.test.mjs > .local/release/tests.tap 2>&1; then
+            node -e 'const t=require("node:fs").readFileSync(".local/release/tests.tap","utf8");console.log(t);for(const l of t.split("\n").filter(x=>/not ok|error:|expected:|actual:/.test(x)))console.log("::error::"+l.replaceAll("%","%25").replaceAll("\r","%0D"))'
+            exit 1
+          fi
+      - name: Preserve test diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-test-log
+          path: .local/release/tests.tap
+          if-no-files-found: ignore
+          include-hidden-files: true
+      - run: pnpm check
+      - name: Build and verify installable archive
+        shell: bash
+        run: |
+          mkdir -p .local/release
+          npm pack --ignore-scripts --json --pack-destination .local/release > .local/release/pack.json
+          node scripts/release-assets.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: |
+            .local/release/*.tgz
+            .local/release/SHA256SUMS.txt
+            .local/release/release-manifest.json
+          if-no-files-found: error
+          include-hidden-files: true
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-assets
+          path: release-assets
+      - name: Publish prerelease with verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          gh release create "$GITHUB_REF_NAME" release-assets/*.tgz release-assets/SHA256SUMS.txt release-assets/release-manifest.json --verify-tag --prerelease --title "DSH OOM Manager $GITHUB_REF_NAME — Native settings themes" --notes-file releases/0.1.0-alpha.4.md

@@ -2,6 +2,8 @@
 
 ## 0.1.0-alpha.4 — 2026-12-06
 
+- Add tagged GitHub prerelease builds with verified installable tarball, SHA-256 checksums and source-bound release manifest. / 新增标签触发的GitHub预发布构建，提供经验证的安装包、SHA-256和绑定源码提交的构建清单。
+
 - Correct the native primary foreground and pressed-state colors, and protect every started test Host with cleanup. / 修正原生主按钮文字及按下状态语义色，补齐测试Host的异常清理保护。
 
 ## 0.1.0-alpha.3 — 2026-12-06

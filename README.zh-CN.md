@@ -18,6 +18,10 @@
 
 [浅色](<assets/screenshots/native-theme/light-settings-header.png>) · [深色](<assets/screenshots/native-theme/dark-settings-header.png>) · [窄面板](<assets/screenshots/native-theme/dark-narrow-header.png>) · [主题验收](<assets/evidence/native-theme.json>)。截图来自真实隔离DSH Host和官方设置模块，根界面与原生参考控件带明确测试标记；不冒充生产profile截图。下方旧录屏保留alpha.1的行为与外观记录。
 
+## 下载发行版
+
+可安装的预发布包与 SHA-256 校验文件在 [GitHub Releases](https://github.com/copypasteltd/dsh-oom-manager/releases) 提供。选择 `.tgz` 安装包，不要将 GitHub 自动生成的源码归档当作插件安装包。
+
 ## 功能与支持边界
 
 | 功能 | 单独安装插件 | 受支持 Desktop 适配器 |

@@ -18,6 +18,10 @@ The panel now follows **Settings → Built-in plugins** directly: DSH `--dsw-*` 
 
 [Light](<assets/screenshots/native-theme/light-settings-header.png>) · [Dark](<assets/screenshots/native-theme/dark-settings-header.png>) · [Narrow](<assets/screenshots/native-theme/dark-narrow-header.png>) · [Theme verification](<assets/evidence/native-theme.json>). These images use a real isolated DSH Host and official settings modules, with an explicitly labeled synthetic root and native reference field; they are not production-profile screenshots. Older recordings below show alpha.1 behavior and appearance.
 
+## Download release
+
+Installable prereleases and SHA-256 checksums are published at [GitHub Releases](https://github.com/copypasteltd/dsh-oom-manager/releases). Choose the `.tgz` asset, not GitHub’s auto-generated source archive.
+
 ## What it does
 
 | Capability | Plugin alone | Supported Desktop adapter |
