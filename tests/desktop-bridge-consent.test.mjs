@@ -101,13 +101,14 @@ test('expired deferred native confirmation cannot save or prepare helper', async
     assert.equal((await f.store.read()).source, 'default'); assert.equal(f.calls().helperCalls, 0);
   }
 });
-test('expiry returns promptly but retains busy state until old native dialog settles', async t => {
-  let accept, opened; const opening = new Promise(resolve => { opened = resolve; });
-  const f = await fixture(t, () => { opened(); return new Promise(resolve => { accept = resolve; }); });
+test('expiry returns promptly but retains busy state until old native dialog settles', { timeout: 10000 }, async t => {
+  let now = 1000, elapsed = 0, accept, opened; const opening = new Promise(resolve => { opened = resolve; });
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const f = await fixture(t, () => { opened(); return new Promise(resolve => { accept = resolve; }); }, { clock: () => now, monotonic: () => elapsed });
   const input = { expected: (await f.store.read()).expected };
-  const expired = assert.rejects(f.controller.handle({ ...request('apply', input), expiresAt: Date.now() + 20 }), { code: 'E_REQUEST_EXPIRED' });
-  await opening; await expired;
-  await assert.rejects(f.controller.handle(request('apply', input)), { code: 'E_BRIDGE_BUSY' });
+  const expired = assert.rejects(f.controller.handle({ ...request('apply', input), expiresAt: 1100 }), { code: 'E_REQUEST_EXPIRED' });
+  await opening; now = 1101; elapsed = 101; t.mock.timers.tick(101); await expired;
+  await assert.rejects(f.controller.handle({ ...request('apply', input), expiresAt: 1200 }), { code: 'E_BRIDGE_BUSY' });
   assert.equal(f.calls().dialogCalls, 1); accept({ response: 1 }); await new Promise(resolve => setImmediate(resolve));
   assert.equal(f.calls().helperCalls, 0); assert.equal((await f.store.read()).source, 'default');
 });

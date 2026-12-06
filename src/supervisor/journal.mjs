@@ -1,4 +1,5 @@
 import { open, readFile, rename, unlink, mkdir, lstat, statfs } from 'node:fs/promises';
+import { constants } from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { setTimeout as pause } from 'node:timers/promises';
@@ -35,10 +36,52 @@ export class JsonJournal {
     try { const info = await lstat(file); if (!info.isFile() || info.isSymbolicLink() || info.nlink !== 1 || info.size > limit) fail('E_JOURNAL_IO', 'Unsafe or oversized journal file'); return true; }
     catch (error) { if (missing(error)) return false; throw ioError(error); }
   }
+  async readSnapshot() {
+    const same = (a, b) => a.dev === b.dev && a.ino === b.ino;
+    const safe = info => info.isFile() && !info.isSymbolicLink() && info.ino > 0n && info.nlink === 1n && info.size <= BigInt(JOURNAL_BYTE_CAP);
+    const replaced = async (handle, old, current) => {
+      if (!old.isFile() || old.ino <= 0n || ![0n, 1n].includes(old.nlink) || old.size > BigInt(JOURNAL_BYTE_CAP)) return false;
+      // lstat itself can observe an inode just unlinked by a second rename.
+      if (current.isFile() && current.nlink === 0n && current.size <= BigInt(JOURNAL_BYTE_CAP)) current = await lstat(this.file, { bigint: true });
+      if (!safe(current) || same(old, current)) return false;
+      const unlinked = await handle.stat({ bigint: true });
+      return same(old, unlinked) && unlinked.isFile() && unlinked.nlink === 0n && unlinked.size <= BigInt(JOURNAL_BYTE_CAP);
+    };
+    for (let attempt = 0; attempt < 8; attempt++) {
+      let handle;
+      try {
+        // Anchor bytes and metadata to one open file. O_NOFOLLOW protects the
+        // final component on Linux; lstat/identity checks also reject links on
+        // platforms without it. O_NONBLOCK avoids hanging on a substituted FIFO.
+        try { handle = await open(this.file, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0)); }
+        catch (error) { if (missing(error)) return null; throw error; }
+        const before = await handle.stat({ bigint: true });
+        const named = await lstat(this.file, { bigint: true });
+        // A replaced Linux inode can reach nlink=0 between open/fstat. Only a
+        // different, safe current inode AND the unlinked old handle justify a
+        // bounded read-only retry. Never accept nlink=0 as a valid snapshot.
+        if (!safe(before) || !safe(named) || !same(before, named)) {
+          if (await replaced(handle, before, named)) continue;
+          fail('E_JOURNAL_IO', 'Unsafe or oversized journal file');
+        }
+        const raw = await handle.readFile('utf8');
+        if (Buffer.byteLength(raw) > JOURNAL_BYTE_CAP) fail('E_OUTPUT_LIMIT', 'The journal exceeds its storage budget');
+        const after = await handle.stat({ bigint: true });
+        const current = await lstat(this.file, { bigint: true });
+        if (!safe(after) || !safe(current) || !same(after, current)) {
+          if (await replaced(handle, after, current)) continue;
+          fail('E_JOURNAL_IO', 'Unsafe or oversized journal file');
+        }
+        if (before.size !== after.size || before.mtimeNs !== after.mtimeNs || before.ctimeNs !== after.ctimeNs) fail('E_JOURNAL_IO', 'Unsafe or oversized journal file');
+        return raw;
+      } finally { await handle?.close(); }
+    }
+    fail('E_JOURNAL_IO', 'The journal changed during every bounded read attempt');
+  }
   async read() {
-    await this.ensure(); if (!await this.safeFile(this.file, JOURNAL_BYTE_CAP)) return EMPTY();
+    await this.ensure();
     try {
-      const raw = await readFile(this.file, 'utf8'); if (Buffer.byteLength(raw) > JOURNAL_BYTE_CAP) fail('E_OUTPUT_LIMIT', 'The journal exceeds its storage budget');
+      const raw = await this.readSnapshot(); if (raw === null) return EMPTY();
       const data = JSON.parse(raw);
       if (!data || data.schemaVersion !== 1 || !Number.isSafeInteger(data.revision) || data.revision < 0 || !data.plans || !data.operations || !data.requests || ![Object.prototype, null].includes(Object.getPrototypeOf(data.operations))) fail('E_JOURNAL_IO', 'Unsupported journal schema');
       for (const [id, op] of Object.entries(data.operations)) if (!op || id !== op.operationId || !STATES.includes(op.state) || !Number.isSafeInteger(op.stateRevision) || op.stateRevision < 1 || !op.plan) fail('E_JOURNAL_IO', 'Invalid operation journal');

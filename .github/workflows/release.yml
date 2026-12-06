@@ -28,7 +28,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p .local/release
-          if ! node --test --test-reporter=tap tests/*.test.mjs > .local/release/tests.tap 2>&1; then
+          if ! node --test --test-concurrency=1 --test-timeout=120000 --test-reporter=tap tests/*.test.mjs > .local/release/tests.tap 2>&1; then
             node -e 'const t=require("node:fs").readFileSync(".local/release/tests.tap","utf8");console.log(t);for(const l of t.split("\n").filter(x=>/not ok|error:|expected:|actual:/.test(x)))console.log("::error::"+l.replaceAll("%","%25").replaceAll("\r","%0D"))'
             exit 1
           fi
@@ -56,8 +56,23 @@ jobs:
             .local/release/release-manifest.json
           if-no-files-found: error
           include-hidden-files: true
+  verify-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.28.5
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: node --test --test-concurrency=1 --test-timeout=120000 tests/*.test.mjs
+      - run: pnpm check
   publish:
-    needs: build
+    needs: [build, verify-linux]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -74,4 +89,4 @@ jobs:
           GH_REPO: ${{ github.repository }}
         shell: bash
         run: |
-          gh release create "$GITHUB_REF_NAME" release-assets/*.tgz release-assets/SHA256SUMS.txt release-assets/release-manifest.json --verify-tag --prerelease --title "DSH OOM Manager $GITHUB_REF_NAME — Native settings themes" --notes-file releases/0.1.0-alpha.4.md
+          gh release create "$GITHUB_REF_NAME" release-assets/*.tgz release-assets/SHA256SUMS.txt release-assets/release-manifest.json --verify-tag --prerelease --title "DSH OOM Manager $GITHUB_REF_NAME — Native settings themes" --notes-file releases/0.1.0-alpha.5.md

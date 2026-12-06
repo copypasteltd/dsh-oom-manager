@@ -23,7 +23,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p .local
-          if ! node --test --test-reporter=tap tests/*.test.mjs > .local/ci-tests.tap 2>&1; then
+          if ! node --test --test-concurrency=1 --test-timeout=120000 --test-reporter=tap tests/*.test.mjs > .local/ci-tests.tap 2>&1; then
             node -e 'const t=require("node:fs").readFileSync(".local/ci-tests.tap","utf8");console.log(t);for(const l of t.split("\n").filter(x=>/not ok|error:|expected:|actual:/.test(x)))console.log("::error::"+l.replaceAll("%","%25").replaceAll("\r","%0D"))'
             exit 1
           fi

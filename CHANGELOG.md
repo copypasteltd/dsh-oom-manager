@@ -1,5 +1,11 @@
 # Changelog / 更新说明
 
+## 0.1.0-alpha.5 — 2026-12-06
+
+- Fix concurrent atomic journal reads while retaining link/hardlink safety checks. / 修复原子替换日志时的并发读取竞态，保留链接及硬链接安全检查。
+- Make native-expiry tests deterministic with controlled timers; require Windows and Ubuntu regression gates before GitHub prerelease publication. / 以受控时钟稳定原生确认超时测试，GitHub预发布增加Windows和Ubuntu双平台回归门禁。
+- Frontend bytes and launch behavior remain unchanged from alpha.4. / 前端工件及启动行为保持alpha.4不变。
+
 ## 0.1.0-alpha.4 — 2026-12-06
 
 - Add tagged GitHub prerelease builds with verified installable tarball, SHA-256 checksums and source-bound release manifest. / 新增标签触发的GitHub预发布构建，提供经验证的安装包、SHA-256和绑定源码提交的构建清单。
