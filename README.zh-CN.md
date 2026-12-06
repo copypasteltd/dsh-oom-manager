@@ -74,7 +74,7 @@ npm pack --ignore-scripts
 使用 **Desktop安装包随附的DSH CLI** 或插件管理页安装本地压缩包。Desktop profile须先启动过一次完成初始化，并在CLI修改前完全正常退出：
 
 ~~~sh
-dsh plugin --profile desktop add /absolute/path/to/dsh-oom-manager-0.1.0-alpha.5.tgz
+dsh plugin --profile desktop add /absolute/path/to/dsh-oom-manager-0.1.0-alpha.6.tgz
 ~~~
 
 通用独立DSH CLI可能禁止保留的desktop profile；不要绕过这个检查，应使用Desktop安装的carrier。按DSH支持流程重载/重启后打开设置页。这里不代表已经发布npm注册表包。插件附带[注册补丁](<cordis.patch.yml>)及构建好的Client，不执行安装时脚本。

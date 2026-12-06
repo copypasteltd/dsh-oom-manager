@@ -23,6 +23,10 @@ jobs:
       - name: Verify release tag
         shell: bash
         run: node -e 'const p=require("./package.json");if(process.env.GITHUB_REF_NAME!=="v"+p.version)throw Error("Tag/version mismatch")'
+      - name: Use canonical isolated test temporary directory
+        shell: bash
+        run: |
+          node -e 'const fs=require("node:fs"),p=require("node:path");const root=fs.realpathSync(process.env.RUNNER_TEMP);const d=p.join(root,"dsh-oom-tests");fs.mkdirSync(d,{recursive:true});const real=fs.realpathSync(d);fs.appendFileSync(process.env.GITHUB_ENV,["TEMP=","TMP=","TMPDIR="].map(k=>k+real).join("\n")+"\n");console.log(JSON.stringify({node:process.version,testTemp:real,previousTemp:require("node:os").tmpdir()}))'
       - run: pnpm build
       - name: Run release regression tests
         shell: bash
@@ -68,6 +72,10 @@ jobs:
         with:
           version: 11.28.5
       - run: pnpm install --frozen-lockfile
+      - name: Use canonical isolated test temporary directory
+        shell: bash
+        run: |
+          node -e 'const fs=require("node:fs"),p=require("node:path");const root=fs.realpathSync(process.env.RUNNER_TEMP);const d=p.join(root,"dsh-oom-tests");fs.mkdirSync(d,{recursive:true});const real=fs.realpathSync(d);fs.appendFileSync(process.env.GITHUB_ENV,["TEMP=","TMP=","TMPDIR="].map(k=>k+real).join("\n")+"\n");console.log(JSON.stringify({node:process.version,testTemp:real,previousTemp:require("node:os").tmpdir()}))'
       - run: pnpm build
       - run: node --test --test-concurrency=1 --test-timeout=120000 tests/*.test.mjs
       - run: pnpm check
@@ -89,4 +97,4 @@ jobs:
           GH_REPO: ${{ github.repository }}
         shell: bash
         run: |
-          gh release create "$GITHUB_REF_NAME" release-assets/*.tgz release-assets/SHA256SUMS.txt release-assets/release-manifest.json --verify-tag --prerelease --title "DSH OOM Manager $GITHUB_REF_NAME — Native settings themes" --notes-file releases/0.1.0-alpha.5.md
+          gh release create "$GITHUB_REF_NAME" release-assets/*.tgz release-assets/SHA256SUMS.txt release-assets/release-manifest.json --verify-tag --prerelease --title "DSH OOM Manager $GITHUB_REF_NAME — Native settings themes" --notes-file releases/0.1.0-alpha.6.md

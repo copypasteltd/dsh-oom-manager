@@ -18,6 +18,10 @@ jobs:
         with:
           version: 11.28.5
       - run: pnpm install --frozen-lockfile
+      - name: Use canonical isolated test temporary directory
+        shell: bash
+        run: |
+          node -e 'const fs=require("node:fs"),p=require("node:path");const root=fs.realpathSync(process.env.RUNNER_TEMP);const d=p.join(root,"dsh-oom-tests");fs.mkdirSync(d,{recursive:true});const real=fs.realpathSync(d);fs.appendFileSync(process.env.GITHUB_ENV,["TEMP=","TMP=","TMPDIR="].map(k=>k+real).join("\n")+"\n");console.log(JSON.stringify({node:process.version,testTemp:real,previousTemp:require("node:os").tmpdir()}))'
       - run: pnpm build
       - name: Test
         shell: bash

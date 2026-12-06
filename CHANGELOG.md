@@ -1,5 +1,9 @@
 # Changelog / 更新说明
 
+## 0.1.0-alpha.6 — 2026-12-06
+
+- Canonicalize isolated CI temporary paths before tests so Windows short-path aliases do not violate storage safety checks. Production path validation remains unchanged. / CI测试临时目录规范化，避免Windows短路径别名触发安全拒绝，生产路径校验不变。
+
 ## 0.1.0-alpha.5 — 2026-12-06
 
 - Fix concurrent atomic journal reads while retaining link/hardlink safety checks. / 修复原子替换日志时的并发读取竞态，保留链接及硬链接安全检查。

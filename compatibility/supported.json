@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pluginVersion": "0.1.0-alpha.5",
+  "pluginVersion": "0.1.0-alpha.6",
   "nodeMinimum": "24.0.0",
   "diagnostics": {
     "verified": [
