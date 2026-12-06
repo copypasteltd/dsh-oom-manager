@@ -1,4 +1,6 @@
 import test from 'node:test';
+import fsPromises from 'node:fs/promises';
+import { syncBuiltinESMExports } from 'node:module';
 import assert from 'node:assert/strict';
 import { mkdtemp, rm, writeFile, readFile, open, link, symlink, lstat, rename, mkdir } from 'node:fs/promises';
 import os from 'node:os';
@@ -76,4 +78,31 @@ test('directories, oversized journals and malformed JSON fail closed', async t =
   try { await handle.truncate(HISTORY_BYTE_CAP + OPERATION_BYTE_CAP + 1); } finally { await handle.close(); }
   await assert.rejects(journal.read(), { code: 'E_JOURNAL_IO' });
   await writeFile(journal.file, '{'); await assert.rejects(journal.read(), { code: 'E_JOURNAL_IO' });
+});
+
+test('Windows publication retries the same atomic rename beyond a brief filter hold', {skip: process.platform !== 'win32'}, async t => {
+  const journal = await fixture(t); await journal.transaction(data => { data.marker = 'before'; });
+  const original = fsPromises.rename; let attempts = 0; const seen = [];
+  const mock = t.mock.method(fsPromises, 'rename', async (from, to) => {
+    attempts++; seen.push({from, to});
+    if (attempts <= 9) throw Object.assign(new Error('simulated transient sharing violation'), {code: 'EPERM'});
+    return original(from, to);
+  });
+  syncBuiltinESMExports();
+  try { await journal.transaction(data => { data.marker = 'after'; }); }
+  finally { mock.mock.restore(); syncBuiltinESMExports(); }
+  assert.equal(attempts, 10);
+  assert(seen.every(item => item.from === seen[0].from && item.to === journal.file));
+  assert.equal((await journal.read()).marker, 'after');
+});
+
+test('Windows publication has a finite retry budget and preserves the previous journal', {skip: process.platform !== 'win32'}, async t => {
+  const journal = await fixture(t); await journal.transaction(data => { data.marker = 'before'; });
+  let attempts = 0;
+  const mock = t.mock.method(fsPromises, 'rename', async () => { attempts++; throw Object.assign(new Error('persistent sharing violation'), {code: 'EPERM'}); });
+  syncBuiltinESMExports();
+  try { await assert.rejects(journal.transaction(data => { data.marker = 'not-published'; }), error => error.code === 'E_JOURNAL_IO' && error.effectState === 'none' && error.details.systemCode === 'EPERM'); }
+  finally { mock.mock.restore(); syncBuiltinESMExports(); }
+  assert.equal(attempts, 13);
+  assert.equal((await journal.read()).marker, 'before');
 });

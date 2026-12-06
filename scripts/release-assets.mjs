@@ -6,9 +6,11 @@ import {gunzipSync} from 'node:zlib';
 import {spawnSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {pathToFileURL,fileURLToPath} from 'node:url';
+import {releasePolicy} from './release-policy.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const directory=path.join(root,'.local','release');
 const source=JSON.parse(await fs.readFile(path.join(root,'package.json'),'utf8'));
+const policy=releasePolicy(source.version);
 const expectedName=source.name+'-'+source.version+'.tgz';
 const packed=JSON.parse(await fs.readFile(path.join(directory,'pack.json'),'utf8'));
 const pack=Array.isArray(packed)?packed[0]:packed;
@@ -54,7 +56,7 @@ try{
 }finally{await fs.rm(scratch,{recursive:true,force:true});}
 const sha256=createHash('sha256').update(archive).digest('hex');
 const git=spawnSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',windowsHide:true,timeout:5000});if(git.status!==0)throw Error('Cannot bind release source commit');
-const release={schemaVersion:1,name:source.name,version:source.version,tag:'v'+source.version,sourceCommit:git.stdout.trim(),builtAt:new Date().toISOString(),buildNode:process.version,buildPlatform:process.platform,archive:{filename:expectedName,bytes:archive.length,sha256,files:members.size},checks:{archiveIdentity:true,requiredMembers:true,noPrivatePaths:true,sourceExportsMatch:true,offlineTarballInstall:true,installedHostImport:true,installedClientAndPatchMatch:true},scope:'Release archive verification only; current Desktop installation and native-theme evidence are separately retained in the repository.',limitations:['Alpha release. No blanket Linux/macOS Desktop acceptance claim.','Launcher mutations require the exact supported optional adapter; installing this plugin does not modify the launcher.']};
+const release={schemaVersion:1,name:source.name,version:source.version,tag:policy.tag,channel:policy.channel,prerelease:policy.prerelease,sourceCommit:git.stdout.trim(),builtAt:new Date().toISOString(),buildNode:process.version,buildPlatform:process.platform,archive:{filename:expectedName,bytes:archive.length,sha256,files:members.size},checks:{archiveIdentity:true,requiredMembers:true,noPrivatePaths:true,sourceExportsMatch:true,offlineTarballInstall:true,installedHostImport:true,installedClientAndPatchMatch:true},scope:'Release archive verification only; current Desktop installation and native-theme evidence are separately retained in the repository.',limitations:['Release channel does not expand verified compatibility. No blanket Linux/macOS Desktop acceptance claim.','Launcher mutations require the exact supported optional adapter; installing this plugin does not modify the launcher.']};
 await fs.writeFile(path.join(directory,'SHA256SUMS.txt'),sha256+'  '+expectedName+'\n');
 await fs.writeFile(path.join(directory,'release-manifest.json'),JSON.stringify(release,null,2)+'\n');
 console.log(JSON.stringify(release));

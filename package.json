@@ -1,6 +1,6 @@
 {
   "name": "dsh-oom-manager",
-  "version": "0.1.0-alpha.6",
+  "version": "0.1.0",
   "description": "Runtime and memory diagnostics with verified launch planning for DeepSeek Harness",
   "type": "module",
   "license": "MIT",

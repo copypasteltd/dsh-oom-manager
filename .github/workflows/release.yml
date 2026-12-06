@@ -20,9 +20,8 @@ jobs:
         with:
           version: 11.28.5
       - run: pnpm install --frozen-lockfile
-      - name: Verify release tag
-        shell: bash
-        run: node -e 'const p=require("./package.json");if(process.env.GITHUB_REF_NAME!=="v"+p.version)throw Error("Tag/version mismatch")'
+      - name: Verify release tag and notes
+        run: node scripts/release-policy.mjs --check-tag
       - name: Use canonical isolated test temporary directory
         shell: bash
         run: |
@@ -91,10 +90,22 @@ jobs:
         with:
           name: release-assets
           path: release-assets
-      - name: Publish prerelease with verified assets
+      - name: Resolve versioned release policy
+        id: policy
+        run: node scripts/release-policy.mjs --github-output
+      - name: Publish verified release assets
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ steps.policy.outputs.tag }}
+          RELEASE_NOTES: ${{ steps.policy.outputs.notes }}
+          RELEASE_PRERELEASE: ${{ steps.policy.outputs.prerelease }}
         shell: bash
         run: |
-          gh release create "$GITHUB_REF_NAME" release-assets/*.tgz release-assets/SHA256SUMS.txt release-assets/release-manifest.json --verify-tag --prerelease --title "DSH OOM Manager $GITHUB_REF_NAME — Native settings themes" --notes-file releases/0.1.0-alpha.6.md
+          flags=(--verify-tag --notes-file "$RELEASE_NOTES" --title "DSH OOM Manager $RELEASE_TAG")
+          if [[ "$RELEASE_PRERELEASE" == "true" ]]; then
+            flags+=(--prerelease)
+          else
+            flags+=(--latest)
+          fi
+          gh release create "$RELEASE_TAG" release-assets/*.tgz release-assets/SHA256SUMS.txt release-assets/release-manifest.json "${flags[@]}"

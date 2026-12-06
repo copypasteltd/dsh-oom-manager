@@ -10,7 +10,7 @@
 
 *演示来自真实隔离 DSH rc.5 Host，使用官方前端／设置模块及带标记的合成根界面。录制展示语言切换、修改采样间隔、保存16 GiB草稿和刷新真实读数；没有执行运行时切换。[视频](<assets/media/settings-demo.mp4>) · [录制证据](<assets/media/recording-manifest.json>)*
 
-**当前已安装的桌面端：**[alpha.4实际设置截图](<assets/screenshots/native-installed-alpha4.png>) · [安装验收](<assets/evidence/installed-native-alpha4.json>)。通过现成插件管理器更新；宿主未重启，其余22个插件的版本、依赖声明与profile配置保持一致。
+**最近记录的桌面安装验收（alpha.4，不代表v0.1.0已安装）：**[alpha.4实际设置截图](<assets/screenshots/native-installed-alpha4.png>) · [安装验收](<assets/evidence/installed-native-alpha4.json>)。通过现成插件管理器更新；宿主未重启，其余22个插件的版本、依赖声明与profile配置保持一致。
 
 ## 原生设置风格（alpha.4）
 
@@ -20,7 +20,7 @@
 
 ## 下载发行版
 
-可安装的预发布包与 SHA-256 校验文件在 [GitHub Releases](https://github.com/copypasteltd/dsh-oom-manager/releases) 提供。选择 `.tgz` 安装包，不要将 GitHub 自动生成的源码归档当作插件安装包。
+**正式版：[v0.1.0](https://github.com/copypasteltd/dsh-oom-manager/releases/tag/v0.1.0)。** 安装包与 SHA-256 校验文件在 [GitHub Releases](https://github.com/copypasteltd/dsh-oom-manager/releases) 提供。选择 `.tgz` 安装包，不要将 GitHub 自动生成的源码归档当作插件安装包。无后缀SemVer标签发布为普通/latest Release，alpha/beta/rc版本继续标为预发布。正式版不会扩大下面列出的兼容性与安全边界。
 
 ## 功能与支持边界
 
@@ -74,7 +74,7 @@ npm pack --ignore-scripts
 使用 **Desktop安装包随附的DSH CLI** 或插件管理页安装本地压缩包。Desktop profile须先启动过一次完成初始化，并在CLI修改前完全正常退出：
 
 ~~~sh
-dsh plugin --profile desktop add /absolute/path/to/dsh-oom-manager-0.1.0-alpha.6.tgz
+dsh plugin --profile desktop add /absolute/path/to/dsh-oom-manager-0.1.0.tgz
 ~~~
 
 通用独立DSH CLI可能禁止保留的desktop profile；不要绕过这个检查，应使用Desktop安装的carrier。按DSH支持流程重载/重启后打开设置页。这里不代表已经发布npm注册表包。插件附带[注册补丁](<cordis.patch.yml>)及构建好的Client，不执行安装时脚本。

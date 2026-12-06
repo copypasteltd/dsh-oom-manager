@@ -111,7 +111,7 @@ test('managed readiness requires native allow and trusted guard; Web requests ca
 
 test('approved desktop receipt cannot silently switch to managed readiness', async t => {
   const f = await setup(t); const original = f.adapter.verify.bind(f.adapter); f.adapter.verify = async (id, context) => ({ ...(await original(id, context)), ...(context.phase === 'candidate' ? { readinessKind: 'managed-headless' } : {}) });
-  const accepted = await apply(f, await f.plan()); const status = await settle(f.supervisor, accepted.operationId); assert.equal(status.state, 'ROLLED_BACK'); assert.equal(status.error.code, 'E_HEALTH_TIMEOUT'); assert.equal(status.healthReceipt.readinessKind, 'desktop');
+  const accepted = await apply(f, await f.plan()); const status = await settle(f.supervisor, accepted.operationId); assert.equal(status.state, 'ROLLED_BACK', JSON.stringify({status, calls: f.adapter.calls})); assert.equal(status.error.code, 'E_HEALTH_TIMEOUT'); assert.equal(status.healthReceipt.readinessKind, 'desktop');
 });
 
 test('trusted managed readiness is immutable and requires its matching receipt', async t => {
@@ -206,14 +206,14 @@ test('old process exit proof including start time is required before activation 
 
 test('heap mismatch gracefully stops candidate and performs one owned CAS recovery with verified original launch', async t => {
   const f = await setup(t); const normalVerify = f.adapter.verify.bind(f.adapter); f.adapter.verify = async (id, context) => { const r = await normalVerify(id, context); return context.phase === 'candidate' ? { ...r, observedHeapLimitBytes: 64 * MiB } : r; };
-  const accepted = await apply(f, await f.plan()); const status = await settle(f.supervisor, accepted.operationId); assert.equal(status.state, 'ROLLED_BACK'); assert.equal(status.error.code, 'E_HEAP_TARGET_UNREACHED'); assert.equal(status.recoveryAttempts, 1); assert.equal(status.healthReceipt.actualOldSpaceArgMiB, 256);
+  const accepted = await apply(f, await f.plan()); const status = await settle(f.supervisor, accepted.operationId); assert.equal(status.state, 'ROLLED_BACK', JSON.stringify({status, calls: f.adapter.calls})); assert.equal(status.error.code, 'E_HEAP_TARGET_UNREACHED'); assert.equal(status.recoveryAttempts, 1); assert.equal(status.healthReceipt.actualOldSpaceArgMiB, 256);
   assert.equal(f.adapter.calls.filter(x => x === 'rollbackOwnedChange').length, 1); assert.equal(f.adapter.calls.filter(x => x === 'start').length, 2); assert.equal(f.adapter.config.revision, 9); assert.equal(f.adapter.config.runtimeId, 'current'); assert.equal(await readFile(f.adapter.businessFile, 'utf8'), 'sessions, credentials and completed tool effects must survive');
 });
 
 test('HTTP alone, stale receipts, foreign nonce, isolate and runtime identity never commit', async t => {
   for (const mutate of [r => ({ httpStatus: 200 }), r => ({ ...r, bootNonce: 'replayed-nonce' }), r => ({ ...r, hostRunId: 'old-host' }), r => ({ ...r, runtimeDigest: hash('foreign') }), r => ({ ...r, launchConfigDigest: hash('foreign-config') }), r => ({ ...r, mainIsolate: { isMainThread: false, threadId: 1 } }), r => ({ ...r, authentication: { ok: false } }), r => ({ ...r, stableWindowMs: 29_999 }), r => ({ ...r, actualOldSpaceArgMiB: 256 }), r => ({ ...r, issuedAt: new Date(BASE_TIME - 1).toISOString() })]) {
     const f = await setup(t); const normalVerify = f.adapter.verify.bind(f.adapter); f.adapter.verify = async (id, context) => { const receipt = await normalVerify(id, context); return context.phase === 'candidate' ? mutate(receipt) : receipt; };
-    const accepted = await apply(f, await f.plan()); const status = await settle(f.supervisor, accepted.operationId); assert.equal(status.state, 'ROLLED_BACK'); assert.equal(status.recoveryAttempts, 1);
+    const accepted = await apply(f, await f.plan()); const status = await settle(f.supervisor, accepted.operationId); assert.equal(status.state, 'ROLLED_BACK', JSON.stringify({status, calls: f.adapter.calls})); assert.equal(status.recoveryAttempts, 1);
   }
 });
 
@@ -283,7 +283,7 @@ test('recovery failing its own health window freezes after one recovery and neve
 
 test('cancel after activation converges to the single recovery without starting a candidate', async t => {
   const f = await setup(t); f.adapter.hooks.afterActivate = async ({ id }) => { await f.supervisor.cancel(id, { ownerId: 'owner-a' }); };
-  const accepted = await apply(f, await f.plan()); const status = await settle(f.supervisor, accepted.operationId); assert.equal(status.state, 'ROLLED_BACK'); assert.equal(status.recoveryAttempts, 1); assert.equal(f.adapter.calls.filter(name => name === 'start').length, 1); assert.equal(f.adapter.config.runtimeId, 'current');
+  const accepted = await apply(f, await f.plan()); const status = await settle(f.supervisor, accepted.operationId); assert.equal(status.state, 'ROLLED_BACK', JSON.stringify({status, calls: f.adapter.calls})); assert.equal(status.recoveryAttempts, 1); assert.equal(f.adapter.calls.filter(name => name === 'start').length, 1); assert.equal(f.adapter.config.runtimeId, 'current');
 });
 
 test('persisted plan tampering fails closed before status, confirmation or native mutation', async t => {

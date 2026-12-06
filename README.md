@@ -10,7 +10,7 @@ This repository contains a DSH Host/Client plugin, a version-pinned Windows Desk
 
 *Recorded from a real, isolated DSH rc.5 Host with official frontend/settings modules and synthetic root chrome. The demo changes the monitoring interval, saves a 16 GiB draft, and confirms the live heap remains unchanged. It does not apply a runtime change. [MP4](<assets/media/settings-demo.mp4>) · [recording evidence](<assets/media/recording-manifest.json>).*
 
-**Current installed Desktop:** [actual alpha.4 settings screenshot](<assets/screenshots/native-installed-alpha4.png>) · [installed verification](<assets/evidence/installed-native-alpha4.json>). Updated using the existing plugin manager; the Host was not restarted and other 22 plugin versions, dependency declarations and profile configuration were preserved.
+**Last recorded installed-Desktop check (alpha.4; not a v0.1.0 installation claim):** [actual alpha.4 settings screenshot](<assets/screenshots/native-installed-alpha4.png>) · [installed verification](<assets/evidence/installed-native-alpha4.json>). Updated using the existing plugin manager; the Host was not restarted and other 22 plugin versions, dependency declarations and profile configuration were preserved.
 
 ## Native settings appearance (alpha.4)
 
@@ -20,7 +20,7 @@ The panel now follows **Settings → Built-in plugins** directly: DSH `--dsw-*` 
 
 ## Download release
 
-Installable prereleases and SHA-256 checksums are published at [GitHub Releases](https://github.com/copypasteltd/dsh-oom-manager/releases). Choose the `.tgz` asset, not GitHub’s auto-generated source archive.
+**Stable release: [v0.1.0](https://github.com/copypasteltd/dsh-oom-manager/releases/tag/v0.1.0).** Installable releases and SHA-256 checksums are published at [GitHub Releases](https://github.com/copypasteltd/dsh-oom-manager/releases). Choose the `.tgz` asset, not GitHub’s auto-generated source archive. Stable SemVer tags publish normal/latest Releases; suffixed alpha/beta/rc versions remain prereleases. The release channel does not expand the compatibility and safety boundaries below.
 
 ## What it does
 
@@ -76,7 +76,7 @@ npm pack --ignore-scripts
 Install the generated tarball using the **installed DSH carrier's** plugin manager, or its local package UI. For a Desktop profile, initialize Desktop once and fully quit it before the installed carrier's CLI modifies that profile:
 
 ~~~sh
-dsh plugin --profile desktop add /absolute/path/to/dsh-oom-manager-0.1.0-alpha.6.tgz
+dsh plugin --profile desktop add /absolute/path/to/dsh-oom-manager-0.1.0.tgz
 ~~~
 
 A generic standalone DSH CLI may prohibit the reserved Desktop profile; use the Desktop-installed carrier instead of bypassing that guard. Restart/reload through DSH's supported workflow, then open the settings tab. No npm registry publication is implied. The bundle patch is [cordis.patch.yml](<cordis.patch.yml>); the package ships its built Client and has no install-time execution script.

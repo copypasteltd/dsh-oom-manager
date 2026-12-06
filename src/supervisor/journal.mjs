@@ -118,9 +118,10 @@ export class JsonJournal {
     // Windows file-indexers and concurrent readers may briefly refuse rename.
     // Retry only the same atomic replacement while we still own the writer lock;
     // never unlink the destination or replay a lifecycle adapter effect.
+    // Twelve delays total at most 1710 ms, enough for short reader/filter holds.
     for (let attempt = 0; ; attempt++) {
       try { await rename(temporary, this.file); return; }
-      catch (error) { if (process.platform !== 'win32' || !['EPERM', 'EACCES', 'EBUSY'].includes(error.code) || attempt >= 8) throw error; await pause(5 * (attempt + 1)); }
+      catch (error) { if (process.platform !== 'win32' || !['EPERM', 'EACCES', 'EBUSY'].includes(error.code) || attempt >= 12) throw error; await pause(Math.min(10 * 2 ** attempt, 200)); }
     }
   }
   async transaction(mutator, { expectedRevision } = {}) {

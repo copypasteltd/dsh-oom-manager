@@ -1,5 +1,13 @@
 # Changelog / 更新说明
 
+## 0.1.0 — 2026-12-06
+
+- Harden Windows atomic journal publication against transient sharing/filter holds with a bounded 1710ms same-rename retry window; permanent failures still preserve the old journal and fail closed. / Windows日志原子替换增加有界1710ms同次rename重试，持续失败仍保留原日志并安全停止。
+
+- First normal/latest GitHub Release of the verified alpha.6 baseline; no Host/Client behavior or launcher compatibility expansion. / 将已验证的alpha.6基线整理为首个普通/latest正式Release，不改变Host/Client行为或扩大启动器兼容范围。
+- Add version-bound stable/prerelease policy, per-version notes and regression tests; the artifact manifest reports the release channel and prerelease flag. / 新增正式/预发布版本策略、版本对应说明及回归测试，构建清单记录发布通道和预发布标志。
+- Retain exact Windows adapter pins, diagnostics-only fallback, explicit native consent and the separate managed-profile verification boundaries. / 保留精确Windows适配摘要、诊断降级、显式原生确认及managed隔离验收边界。
+
 ## 0.1.0-alpha.6 — 2026-12-06
 
 - Canonicalize isolated CI temporary paths before tests so Windows short-path aliases do not violate storage safety checks. Production path validation remains unchanged. / CI测试临时目录规范化，避免Windows短路径别名触发安全拒绝，生产路径校验不变。
