@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "pluginVersion": "0.2.0",
+  "dshVersion": "0.3.0-rc.1",
+  "date": "2026-12-15",
+  "platform": "win32",
+  "arch": "x64",
+  "installation": {
+    "method": "plugin_manager install_bundle from locally packed candidate",
+    "application": "applied",
+    "lifecycleScripts": false,
+    "hostRestartRequested": false
+  },
+  "profileComparison": {
+    "bundleCount": 51,
+    "otherBundleCount": 50,
+    "otherNameVersionSourceEnabledChanges": 0
+  },
+  "uiAcceptance": {
+    "state": "passed-for-stated-scope",
+    "carrier": "actual installed Desktop native window",
+    "checks": {
+      "settingsSection": true,
+      "actualHostIsolateRead": true,
+      "http400Absent": true,
+      "nodeVersion": "24.22.3",
+      "electronVersion": "44.11.5",
+      "measuredHeapLimitGiB": 4.09,
+      "hostPidUnchanged": true,
+      "hostStartTimeUnchanged": true,
+      "monitoringSave": true,
+      "monitoringIntervalSecondsSequence": [
+        10,
+        15,
+        10
+      ],
+      "monitoringRevisionSequence": [
+        0,
+        1,
+        2
+      ],
+      "monitoringOriginalValuesRestored": true,
+      "draftRead": true,
+      "draftWriteProductionNotExercised": true,
+      "englishPanelToggle": true,
+      "chinesePanelRestored": true,
+      "launchCapabilitiesDisabled": true,
+      "settingsWindowClosed": true
+    }
+  },
+  "limits": [
+    "Candidate installed package/source matches repaired implementation, final release archive uses the same source but independent CI packaging.",
+    "Actual Desktop smoke covers metrics, monitoring save/restore and panel language only; rc.2 services separately cover draft writes and lifecycle.",
+    "No rc.2 Desktop launch/native protocol 5, runtime/heap mutations, restart, theme switching or long-duration acceptance."
+  ]
+}

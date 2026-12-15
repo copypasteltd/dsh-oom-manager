@@ -80,7 +80,7 @@ async function setup(t, { confirm = async () => true, clock: suppliedClock } = {
 }
 async function settle(supervisor, operationId) {
   const deadline = Date.now() + 10_000; let status;
-  do { status = await supervisor.status(operationId, { ownerId: 'owner-a' }); if (FINAL.has(status.state)) return status; await immediate(); } while (Date.now() < deadline);
+  do { status = await supervisor.status(operationId, { ownerId: 'owner-a' }); if (FINAL.has(status.state)) return status; await delay(10); } while (Date.now() < deadline);
   assert.fail('Operation did not settle: ' + status.state);
 }
 async function apply(fixture, plan, requestId = 'request-a') { return fixture.supervisor.apply({ planId: plan.planId, planDigest: plan.planDigest, ownerId: 'owner-a', requestId }); }
@@ -236,7 +236,7 @@ test('lost activation reply is unknown; no activation replay, launch or rollback
 });
 
 test('lost start reply leaves one launch intent and never starts a second host', async t => {
-  const f = await setup(t); f.adapter.hooks.start = () => { throw new Error('launch may already have happened'); }; const accepted = await apply(f, await f.plan()); const status = await settle(f.supervisor, accepted.operationId);
+  const f = await setup(t); f.adapter.hooks.start = () => { throw new Error('launch may already have happened'); }; const accepted = await apply(f, await f.plan()); await waitCall(f.adapter, 'start'); const status = await settle(f.supervisor, accepted.operationId);
   assert.equal(status.state, 'RECOVERY_REQUIRED'); assert.equal(status.pendingAction.method, 'start'); assert.equal(f.adapter.calls.filter(x => x === 'start').length, 1); assert(!f.adapter.calls.includes('rollbackOwnedChange'));
   const restored = new Supervisor({ adapter: f.adapter, stateDirectory: f.stateDirectory, confirm: async () => assert.fail('Must not reauthorize pending effect'), clock: f.clock }); assert.equal((await restored.status(accepted.operationId, { ownerId: 'owner-a' })).state, 'RECOVERY_REQUIRED'); assert.equal(f.adapter.calls.filter(x => x === 'start').length, 1);
 });
@@ -307,7 +307,10 @@ test('authenticated terminal reconciliation releases only the exact proved quies
 });
 
 test('foreign or incomplete terminal status cannot free a lease or replay an effect', async t => {
-  const f = await setup(t); f.adapter.hooks.start = () => { throw new Error('unknown process effect'); }; const plan = await f.plan(); const accepted = await apply(f, plan); await settle(f.supervisor, accepted.operationId);
+  const f = await setup(t); f.adapter.hooks.start = () => { throw new Error('unknown process effect'); }; const plan = await f.plan(); const accepted = await apply(f, plan);
+  // Wait for the injected effect before polling the concurrently replaced journal.
+  // RECOVERY_REQUIRED alone can also report an earlier journal-read failure.
+  await waitCall(f.adapter, 'start'); const failed = await settle(f.supervisor, accepted.operationId); assert.equal(failed.state, 'RECOVERY_REQUIRED'); assert.equal(failed.pendingAction.method, 'start');
   const journal = new JsonJournal(f.stateDirectory); const lease = await journal.executorLease(); assert(lease); f.adapter.status = async () => ({ schemaVersion: 1, authenticatedProof: true, operationId: accepted.operationId, ownerId: 'other-owner', installId: plan.installId, planDigest: plan.planDigest, state: 'ABORTED', executorQuiescent: true, executorLeaseId: lease.token, maintenanceLockReleased: true, activated: false, originalHostAlive: true, originalHostRunId: plan.sourceHostRunId });
   const restored = new Supervisor({ adapter: f.adapter, stateDirectory: f.stateDirectory, clock: f.clock }); const status = await restored.status(accepted.operationId, { ownerId: 'owner-a' }); assert.equal(status.state, 'RECOVERY_REQUIRED'); assert.equal((await journal.executorLease()).token, lease.token); assert.equal(f.adapter.calls.filter(name => name === 'start').length, 1);
 });

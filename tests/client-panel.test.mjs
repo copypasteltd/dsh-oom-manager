@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-import { createPanel, panelCss, formatBytes, boundHistory, sparklineData, normalizeTarget, validateTarget, validateMonitoring } from '../src/client/panel.mjs';
+import { createPanel, TRANSLATIONS, panelCss, formatBytes, boundHistory, sparklineData, normalizeTarget, validateTarget, validateMonitoring } from '../src/client/panel.mjs';
+import { buildClientArtifact } from '../scripts/build.mjs';
 
 const GiB = 1024 ** 3;
 const defaults = { revision: 3, enabled: true, sampleIntervalMs: 10000, historyMaxSamples: 720, warningPercent: 75, criticalPercent: 85 };
@@ -105,7 +106,83 @@ test('native styles stay scoped and consume the Host design system rather than c
   assert.match(panelCss, /height:\s*34px/);
   assert.doesNotMatch(panelCss, /forced-color-adjust:\s*none/);
   assert.match(panelCss, /data-input-modality="pointer"/);
+  assert.match(panelCss, /--dsh-content-font-size-secondary/);
+  assert.match(panelCss, /--dsh-content-font-size,/);
+  assert.equal(panelCss.includes("font-size: 13px;"), false);
 });
+
+test('client factory registers the 0.3 settings section and owned native locale dictionary lazily', async () => {
+  const source = await readFile(new URL('../src/client/panel.mjs', import.meta.url), 'utf8');
+  const artifact = buildClientArtifact(source);
+  let module, dictionary, removed = false, section, slotName;
+  const effects = [], required = [];
+  const locale = {
+    active: 'en',
+    register(namespace, entries) {
+      assert.equal(namespace, 'dsh-oom-manager'); dictionary = entries; return () => { removed = true; };
+    },
+    bind(namespace) { assert.equal(namespace, 'dsh-oom-manager'); return key => dictionary[this.active][key]; }
+  };
+  vm.runInNewContext(artifact, { window: { __ModuleLoader__: { load(value) { module = value; } } } });
+  assert.equal(module.id, 'dsh-oom-manager'); assert.equal(dictionary, undefined);
+  const plugin = module.factory(id => { required.push(id); assert.equal(id, 'react'); return {}; });
+  assert.deepEqual(required, ['react']); assert.equal(dictionary, undefined);
+  plugin.apply({ locale, connection: {}, effect(create) { effects.push(create()); }, slots: {
+    inject(name, register) { slotName = name; return register(); },
+    register(options, Component) { section = { ...options, Component }; return () => {}; }
+  } });
+  assert.equal(slotName, 'settings.section'); assert.equal(section.name, 'settings.section');
+  assert.equal(section.id, 'dsh-oom-manager'); assert.equal(typeof section.Component, 'function');
+  assert.equal(JSON.stringify(dictionary), JSON.stringify(TRANSLATIONS));
+  assert.equal(section.label(), TRANSLATIONS.en.title); locale.active = 'zh';
+  assert.equal(section.label(), TRANSLATIONS.zh.title);
+  assert.equal(section.inject().hostLocale, locale);
+  assert.equal(section.inject().translate('title'), TRANSLATIONS.zh.title);
+  assert.equal(effects.length, 1); effects.forEach(dispose => dispose()); assert.equal(removed, true);
+  assert.equal(artifact.includes("settings.plugins.tab"), false);
+});
+
+function localeFixture(active = 'en') {
+  let snapshot = { active, revision: 0 }; const listeners = new Set();
+  return {
+    getSnapshot() { return snapshot; },
+    subscribe(listener) { listeners.add(listener); return () => listeners.delete(listener); },
+    publish(next = snapshot.active) { snapshot = { active: next, revision: snapshot.revision + 1 }; for (const listener of listeners) listener(); },
+    listenerCount: () => listeners.size,
+    setLocale() { assert.fail('panel must not write global locale preferences'); }
+  };
+}
+
+test('panel follows Host snapshots and native translation without persisting temporary language overrides', async () => withTimers(async () => {
+  const f = fixture(), hostLocale = localeFixture();
+  const translate = key => TRANSLATIONS[hostLocale.getSnapshot().active === 'zh' ? 'zh' : 'en'][key];
+  const ui = mount({ service: f.service, hostLocale, translate });
+  try {
+    await ui.settle(); assert.equal(ui.tree().props.lang, 'en'); assert.match(ui.text(), /Runtime & memory/);
+    assert.equal(hostLocale.listenerCount(), 1);
+    await ui.click('中文'); assert.equal(ui.tree().props.lang, 'zh-CN');
+    assert.equal(hostLocale.getSnapshot().active, 'en');
+    hostLocale.publish(); await ui.settle(); assert.equal(ui.tree().props.lang, 'zh-CN');
+    hostLocale.publish('zh'); await ui.settle(); assert.match(ui.text(), /运行时与内存/);
+    await ui.click('EN'); assert.equal(ui.tree().props.lang, 'en');
+    hostLocale.publish('ja'); await ui.settle(); assert.equal(ui.tree().props.lang, 'en');
+    hostLocale.publish('zh'); await ui.settle(); assert.equal(ui.tree().props.lang, 'zh-CN');
+    hostLocale.publish('en'); await ui.settle(); assert.match(ui.text(), /Runtime & memory/);
+  } finally { ui.dispose(); }
+  assert.equal(hostLocale.listenerCount(), 0);
+}));
+
+test('locale subscriptions are replaced and released when the injected Host changes', async () => withTimers(async () => {
+  const f = fixture(), first = localeFixture('en'), second = localeFixture('zh');
+  const ui = mount({ service: f.service, hostLocale: first });
+  try {
+    await ui.settle(); await ui.click('中文'); ui.setProps({ hostLocale: second }); await ui.settle();
+    assert.equal(first.listenerCount(), 0); assert.equal(second.listenerCount(), 1);
+    assert.equal(ui.tree().props.lang, 'zh-CN'); first.publish('en'); await ui.settle();
+    assert.equal(ui.tree().props.lang, 'zh-CN');
+  } finally { ui.dispose(); }
+  assert.equal(second.listenerCount(), 0);
+}));
 
 test('history stays bounded, units are binary, and missing/invalid values are not zero', () => {
   assert.equal(formatBytes(null), '—'); assert.equal(formatBytes(NaN), '—'); assert.equal(formatBytes(-1), '—');
@@ -182,6 +259,27 @@ test('compatibility and execution readiness never expose a fake enabled apply ac
       assert.equal(f.called('apply').length, 0);
     } finally { ui.dispose(); }
   }
+}));
+
+test('saved runtime drafts remain editable without a bridge while preview stays catalogue-strict', async () => withTimers(async () => {
+  const f = fixture();
+  f.data.draft = { revision: 7, target: { runtime: { mode: 'select', runtimeId: 'node24' }, oldSpace: { mode: 'preserve' } } };
+  Object.assign(f.data.report.capabilities, { canPlan: false, canApplyLaunchConfig: false, canSwitchRuntime: false, canRestartSafely: false, canSelectRuntimeNextLaunch: false, canConfigureNextLaunch: false, runtimes: [] });
+  f.data.report.observationFingerprint = null;
+  const ui = mount({ service: f.service, initialLocale: 'en' });
+  try {
+    await ui.settle(); await ui.change('old-space', '8192');
+    await ui.click('Save draft');
+    assert.deepEqual(f.called('saveDraft')[0].payload, { expectedRevision: 7, target: { runtime: { mode: 'select', runtimeId: 'node24' }, oldSpace: { mode: 'explicit', limitMiB: 8192 } } });
+    assert.match(ui.text(), /Launch configuration is unchanged/);
+    assert.match(ui.text(), /can still be saved as a draft/);
+    assert.equal(ui.button('Preview launch plan').props.disabled, true);
+    Object.assign(f.data.report.capabilities, { canPlan: true, canApplyLaunchConfig: true, canSwitchRuntime: true, canRestartSafely: true });
+    f.data.report.observationFingerprint = 'fingerprint-a';
+    await ui.click('Refresh readings');
+    assert.equal(ui.button('Preview launch plan').props.disabled, true, 'execution capabilities cannot replace catalogue membership');
+    assert.equal(f.called('plan').length, 0); assert.equal(f.called('apply').length, 0);
+  } finally { ui.dispose(); }
 }));
 
 test('custom input validation and monitoring saves remain separate from launch configuration', async () => withTimers(async () => {

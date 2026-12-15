@@ -1,4 +1,8 @@
-# Managed DSH Host adapter
+# Historical managed DSH Host adapter — archived experiment
+
+**0.2.0 status (2026-12-15): retained DSH 0.2.2-rc.5 / Node 24.21.0 isolated experimental source, not current DSH 0.3 Desktop compatibility.** Legacy construction requires explicit `legacyOptIn:true` and exact version/hash/manifest proof; an opt-in flag alone cannot qualify a runtime. The ordinary Host plugin does not construct this adapter or a Desktop facade. Launch remains fully disabled by default, including with the old protocol marker set.
+
+The rc.2 10/10 result is official-service integration with synthetic credentials, not this managed launcher, Desktop/native protocol 5 or browser acceptance. Current production rc.1 repaired-package/UI acceptance is not yet recorded. Every runtime, launch and health result below retains its historical rc.5 scope.
 
 This adapter owns a real, separately launched DSH Host. It does not attach to an existing desktop Host, modify an installed application, patch ASAR files, replace Electron, or expose arbitrary executable/argument/environment controls to a browser. It requires native Node24+, an operator-reviewed compatible runtime catalogue, a dedicated data directory, an external long-lived supervisor process, and an identity-pinned lifecycle guard installed as a real Host plugin.
 
@@ -16,6 +20,7 @@ import { Supervisor, hash } from '../supervisor/index.mjs';
 // Verify publisher trust, compatibility, architecture, dependencies and complete
 // runtime bundle independently before constructing this local catalogue.
 const runtime = await inspectManagedRuntime({
+  legacyOptIn: true, // Also reads and verifies the selected legacy manifests.
   runtimeId: 'reviewed-node24-bundle',
   executable: process.env.MANAGED_NODE_EXECUTABLE,
   runtimeRoot: process.env.MANAGED_DSH_RUNTIME_ROOT,

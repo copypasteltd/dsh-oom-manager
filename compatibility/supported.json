@@ -1,16 +1,37 @@
 {
   "schemaVersion": 1,
-  "pluginVersion": "0.1.0",
+  "pluginVersion": "0.2.0",
   "releaseChannel": "stable",
-  "nodeMinimum": "24.0.0",
+  "nodeMinimum": "24.22.3",
   "diagnostics": {
     "verified": [
+      {
+        "dsh": "0.3.0-rc.2",
+        "node": "24.22.3",
+        "os": "win32",
+        "arch": "x64",
+        "scope": "actual official Cordis/WebServer/Connection services; synthetic credential provider and temporary state",
+        "testsPassed": 10,
+        "testsTotal": 10,
+        "desktopLaunchVerified": false,
+        "browserAcceptanceVerified": false,
+        "evidence": "tests/integration/rc030.test.mjs"
+      }
+    ],
+    "historicalVerified": [
       {
         "dsh": "0.2.2-rc.5",
         "node": "24.21.0",
         "os": "win32",
         "arch": "x64",
         "scope": "real isolated Host RPC and official settings module browser fixture"
+      }
+    ],
+    "declared": [
+      {
+        "dsh": "0.3.0-rc.1",
+        "scope": "actual installed rc.1 Desktop candidate: Host metrics, monitoring save/restore, Chinese/English panel; other 50 bundle identities unchanged and no Host restart",
+        "evidence": "assets/evidence/installed-030.json"
       }
     ]
   },
@@ -27,7 +48,15 @@
       "automaticRollback": false,
       "defaultRuntime": "packaged-electron",
       "defaultHeap": "runtime-default",
-      "offlineResourcePreparation": true
+      "offlineResourcePreparation": true,
+      "status": "historical-rc5-isolated-experiment",
+      "legacyOptInRequired": true,
+      "currentDshCompatible": false,
+      "proofRequired": [
+        "exact legacy DSH version",
+        "pinned archive/module hashes",
+        "verified manifest"
+      ]
     },
     {
       "adapterId": "local-windows-rc5-node-4b1-v1",
@@ -40,11 +69,19 @@
       "transactionalRestart": false,
       "automaticRollback": false,
       "defaultRuntime": "packaged-node",
-      "defaultOldSpaceMiB": 16384
+      "defaultOldSpaceMiB": 16384,
+      "status": "historical-rc5-isolated-experiment",
+      "legacyOptInRequired": true,
+      "currentDshCompatible": false,
+      "proofRequired": [
+        "exact legacy DSH version",
+        "pinned archive/module hashes",
+        "verified manifest"
+      ]
     }
   ],
   "unsupportedDefaults": {
-    "unknownDshBuild": "diagnostics-only",
+    "unknownDshBuild": "not declared by engines.dsh; no launcher fallback",
     "macOSDesktopMutations": false,
     "linuxDesktopMutations": false,
     "networkRuntimeAcquisition": false
@@ -52,7 +89,10 @@
   "notes": [
     "RuntimeId selects packaged executables, never an arbitrary executable URL or path from Web input.",
     "Runtime defaults and startup targets are distinct from measured actual heap.",
-    "A generic Supervisor library is supplied; complete native adapter capability is required before its operations are available."
+    "A generic Supervisor library is supplied; complete native adapter capability is required before its operations are available.",
+    "0.2.0 consumes the required-auth WebServer admitted Peer once; it never repeats admission.",
+    "Monitoring/draft writes require local owner, loopback server and socket, matching Host/port, allowsRemoteAuthorities false, and no forwarding headers; remote owners remain read-only.",
+    "Historical rc.5 evidence and alpha.4 screenshots do not qualify current rc.1/rc.2 Desktop or settings UI."
   ],
   "managedAdapter": {
     "adapterId": "managed-dsh-host-v1",
@@ -61,10 +101,13 @@
     "verifiedProfile": "isolated no-task headless",
     "productionTaskProfileVerified": false,
     "desktopWindowVerified": false,
-    "actualHostHeapAuthAnd30sHealth": true
+    "actualHostHeapAuthAnd30sHealth": true,
+    "status": "historical-rc5-isolated-experiment",
+    "legacyOptInRequired": true,
+    "currentDshCompatible": false
   },
   "frontend": {
-    "hostDesignSystem": "DSH 0.2.2-rc.5 --dsw aliases",
+    "hostDesignSystem": "DSH 0.3.0-rc.1 / 0.3.0-rc.2 inherited native tokens",
     "nativeThemeInheritance": true,
     "hostThemeOverrides": true,
     "containerBreakpointsPx": [
@@ -73,6 +116,23 @@
     ],
     "referenceFieldHeightPx": 34,
     "themeBrowserCases": 6,
-    "evidence": "assets/evidence/native-theme.json"
+    "evidence": "assets/evidence/native-theme.json",
+    "slot": "settings.section",
+    "hostLocaleRegistration": true,
+    "hostLocaleSubscription": true,
+    "panelLocaleOverride": "temporary; cleared on Host locale change",
+    "currentBrowserAcceptance": "actual rc.1 Desktop native-window smoke; metrics, monitoring save/restore and bilingual panel passed; light/dark switching not exercised",
+    "evidenceScope": "historical DSH 0.2.2-rc.5 / plugin alpha.3-alpha.4 theme cases; not current UI acceptance"
+  },
+  "nodeRange": "^24.22.3 || >=26.13.1",
+  "dshRange": "0.3.0-rc.1 || 0.3.0-rc.2",
+  "updatedAt": "2026-12-15",
+  "launch": {
+    "enabledByDefault": false,
+    "constructFacadeByDefault": false,
+    "bridgeProtocolMarkerAloneEnablesIpc": false,
+    "currentDesktopProtocol": 5,
+    "currentDesktopQualified": false,
+    "reason": "rc.1/rc.2 Desktop/native launch remains unqualified; no current runtime switch/restart support"
   }
 }

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "pluginVersion": "0.2.0",
+  "targetDsh": "0.3.0-rc.2",
+  "date": "2026-12-15",
+  "node": "24.22.3",
+  "platform": "win32",
+  "arch": "x64",
+  "result": {
+    "tests": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+  },
+  "coverage": {
+    "packages": {
+      "@deepseek-ai/dsh-host-webserver": "0.3.0-rc.2",
+      "@deepseek-ai/dsh-client-connection": "0.3.0-rc.2",
+      "@deepseek-ai/dsh-scope": "0.3.0-rc.2",
+      "@deepseek-ai/cordis": "4.2.0"
+    },
+    "coverage": "actual official Cordis/WebServer/Connection services over loopback; synthetic credential provider and temporary state",
+    "notTested": [
+      "Desktop launch/runtime switching/restart",
+      "installed settings UI",
+      "production profile or secrets"
+    ],
+    "pidMatched": true,
+    "peerDisposal": true,
+    "reloadCleanup": true,
+    "diagnosticsOnly": true
+  },
+  "limitations": [
+    "This evidence uses real official rc.2 services with fixture credentials, not a launched rc.2 Desktop installation.",
+    "No native launcher change, runtime switching or restart is enabled."
+  ]
+}

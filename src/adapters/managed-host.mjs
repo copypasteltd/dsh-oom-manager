@@ -7,6 +7,7 @@ import { createRequire } from 'node:module';
 import http from 'node:http';
 import { setTimeout as pause } from 'node:timers/promises';
 import { OomError } from '../shared/errors.mjs';
+import { LEGACY_DSH_VERSION, readManagedRuntimeIdentity, supportsRuntimeNodeVersion } from '../shared/runtime-support.mjs';
 import { hash, canonical, identifier, digest, oldSpace, uint, freeze, clone, sameProcess } from '../supervisor/schema.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -29,10 +30,15 @@ async function get(url, cookie) {
 /** Operator-only trust construction. These facts are not publisher verification:
  * the operator must independently verify the complete compatible runtime bundle.
  */
-export async function inspectManagedRuntime({ runtimeId, executable, runtimeRoot, hostEntry, nodeVersion, heapPolicies, runtimeDigest, resourceSetDigest }) {
-  nativeVersion(); const exe = await fileIdentity(executable), entry = await fileIdentity(hostEntry); const root = await realpath(runtimeRoot);
+export async function inspectManagedRuntime({ runtimeId, executable, runtimeRoot, hostEntry, nodeVersion, heapPolicies, runtimeDigest, resourceSetDigest, legacyOptIn = false }) {
+  nativeVersion(); const root = await realpath(runtimeRoot); const runtimeIdentity = readManagedRuntimeIdentity(root);
+  if (legacyOptIn !== true || runtimeIdentity?.dshVersion !== LEGACY_DSH_VERSION || runtimeIdentity?.desktopVersion !== LEGACY_DSH_VERSION) no('E_RUNTIME_UNSUPPORTED', 'Managed token authentication requires explicitly selected legacy 0.2.2-rc.5; 0.3 and unknown builds are unsupported');
+  const legacyNode = typeof nodeVersion === 'string' && /^24\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/.test(nodeVersion);
+  if (!legacyNode && !supportsRuntimeNodeVersion(nodeVersion)) no('E_RUNTIME_UNSUPPORTED', 'Unsupported verified Node version');
+  const exe = await fileIdentity(executable), entry = await fileIdentity(hostEntry);
   if (!within(root, entry.path)) no('E_RUNTIME_UNSUPPORTED', 'Host entry must belong to the trusted runtime root');
-  return freeze({ runtimeId: identifier(runtimeId), executable: exe.path, runtimeRoot: root, hostEntry: entry.path, executableDigest: exe.digest, hostEntryDigest: entry.digest, nodeVersion, heapPolicies: clone(heapPolicies), runtimeDigest: digest(runtimeDigest), resourceSetDigest: digest(resourceSetDigest) });
+  if (entry.path !== await realpath(path.join(root, 'node_modules', '@deepseek-ai', 'dsh-desktop-host', 'lib', 'index.js'))) no('E_RUNTIME_UNSUPPORTED', 'Host entry must match the verified legacy package');
+  return freeze({ runtimeId: identifier(runtimeId), executable: exe.path, runtimeRoot: root, hostEntry: entry.path, executableDigest: exe.digest, hostEntryDigest: entry.digest, nodeVersion, heapPolicies: clone(heapPolicies), runtimeDigest: digest(runtimeDigest), resourceSetDigest: digest(resourceSetDigest), legacyOptIn: true, runtimeIdentity });
 }
 export async function isolatedLifecycleGuard() { const modulePath = path.join(HERE, 'managed-lifecycle-guard.mjs'); return { id: 'isolated-no-tasks-v1', modulePath, moduleDigest: (await fileIdentity(modulePath)).digest, protocolVersion: 1, readinessKind: 'managed-headless', isolatedOnly: true }; }
 export async function createManagedIsolatedProfile({ dataDirectory, pluginDirectory = null }) {
@@ -56,7 +62,7 @@ export class ManagedHostAdapter {
     nativeVersion(); const o = this.#options; this.#stateDirectory = await privateDirectory(o.stateDirectory); this.#dataDirectory = await privateDirectory(o.dataDirectory); this.#profileDirectory = await realpath(o.profileDirectory);
     if (!within(this.#dataDirectory, this.#profileDirectory) || within(this.#dataDirectory, this.#stateDirectory) || within(this.#stateDirectory, this.#dataDirectory)) no('E_INPUT', 'Managed profile must use its own data root, separate from supervisor state');
     if (!Array.isArray(o.catalog) || o.catalog.length < 1 || o.catalog.length > 16) no('E_INPUT', 'A bounded native trusted runtime catalogue is required');
-    for (const raw of o.catalog) { const item = await inspectManagedRuntime(raw); if (this.#catalog.has(item.runtimeId) || item.executableDigest !== raw.executableDigest || item.hostEntryDigest !== raw.hostEntryDigest || !/^24\./.test(item.nodeVersion)) no('E_SIGNATURE_INVALID', 'Runtime identity or verified Node major is unsupported'); this.#catalog.set(item.runtimeId, item); }
+    for (const raw of o.catalog) { const item = await inspectManagedRuntime(raw); if (this.#catalog.has(item.runtimeId) || item.executableDigest !== raw.executableDigest || item.hostEntryDigest !== raw.hostEntryDigest || item.runtimeIdentity.manifestDigest !== raw.runtimeIdentity?.manifestDigest) no('E_SIGNATURE_INVALID', 'Runtime identity or verified Node version is unsupported'); this.#catalog.set(item.runtimeId, item); }
     this.#profileDigest = await this.#readProfileDigest(); this.#configFile = path.join(this.#stateDirectory, 'managed-launch.json');
     try { this.#state = JSON.parse(await readFile(this.#configFile, 'utf8')); } catch (error) { if (error.code !== 'ENOENT') throw error; this.#state = { schemaVersion: 1, generation: randomUUID(), revision: 0, runtimeId: identifier(o.initialRuntimeId), oldSpace: oldSpace(o.initialOldSpace, false), profileDigest: this.#profileDigest }; await atomic(this.#configFile, this.#state); }
     if (this.#state.schemaVersion !== 1 || !this.#catalog.has(this.#state.runtimeId) || this.#state.profileDigest !== this.#profileDigest) no('E_CONFIG_CONFLICT', 'Managed launch configuration/profile must be reviewed');
@@ -67,7 +73,7 @@ export class ManagedHostAdapter {
   async #readProfileDigest() { return bytesHash((await readFile(path.join(this.#profileDirectory, 'package.json'), 'utf8')) + '\0' + (await readFile(path.join(this.#profileDirectory, 'cordis.patch.yml'), 'utf8'))); }
   async #recheck() {
     if ((await this.#readProfileDigest()) !== this.#profileDigest) no('E_PLAN_STALE', 'Managed profile changed and needs review');
-    for (const item of this.#catalog.values()) if ((await fileIdentity(item.executable)).digest !== item.executableDigest || (await fileIdentity(item.hostEntry)).digest !== item.hostEntryDigest) no('E_SIGNATURE_INVALID', 'A trusted runtime file changed');
+    for (const item of this.#catalog.values()) if (readManagedRuntimeIdentity(item.runtimeRoot)?.manifestDigest !== item.runtimeIdentity.manifestDigest || (await fileIdentity(item.executable)).digest !== item.executableDigest || (await fileIdentity(item.hostEntry)).digest !== item.hostEntryDigest) no('E_SIGNATURE_INVALID', 'A trusted runtime file or version identity changed');
     const guard = this.#options.lifecycleGuard;
     if (guard && ((await fileIdentity(guard.modulePath)).digest !== guard.moduleDigest || guard.protocolVersion !== 1 || guard.readinessKind !== 'managed-headless')) no('E_ADAPTER_UNSUPPORTED', 'Trusted lifecycle guard identity is invalid');
     if (guard) { const actual = createRequire(path.join(this.#profileDirectory, 'package.json')).resolve(guard.packageName ?? 'dsh-oom-managed-guard'); if (await realpath(actual) !== await realpath(guard.modulePath)) no('E_ADAPTER_UNSUPPORTED', 'The profile does not resolve its operator-trusted lifecycle guard'); }
@@ -82,6 +88,7 @@ export class ManagedHostAdapter {
   }
   async launchInitial() { if (!this.#options.lifecycleGuard) no('E_BRIDGE_UNAVAILABLE', 'A trusted lifecycle guard is required before launching a managed Host'); if (this.#current) no('E_UPDATE_BUSY', 'A managed Host is already running'); await this.#recheck(); const config = JSON.parse(await readFile(this.#configFile, 'utf8')); const current = await this.#launch(config, { launchAttemptId: randomUUID(), bootNonce: randomBytes(32).toString('hex') }); await this.#authenticate(current); const { bootNonce, ...identity } = this.#publicIdentity(current); return { ...identity, readinessKind: 'managed-headless', lifecycleGuardVerified: this.#guardVerified }; }
   async #launch(config, intent) {
+    await this.#recheck(); // Includes recovery: reject changed versions before every spawn.
     if (this.#current?.child.exitCode === null) no('E_OLD_PROCESS_ALIVE', 'The previous owned Host is still alive', 'unknown');
     const runtime = this.#catalog.get(config.runtimeId), home = path.join(this.#dataDirectory, 'home'), temp = path.join(this.#dataDirectory, 'temp'), primary = path.join(this.#dataDirectory, 'primary-runtime'); for (const dir of [home, temp, primary]) await mkdir(dir, { recursive: true, mode: 0o700 });
     const readRoots = [runtime.runtimeRoot, this.#dataDirectory, path.resolve(HERE, '..', '..'), this.#options.lifecycleGuard ? path.dirname(this.#options.lifecycleGuard.modulePath) : HERE, ...(this.#options.pluginDirectory ? [this.#options.pluginDirectory] : [])];
@@ -100,7 +107,7 @@ export class ManagedHostAdapter {
     if (!running.child.connected) no('E_EFFECT_UNKNOWN', 'Owned Host IPC is disconnected', 'unknown'); const requestId = randomUUID(); let resolve, reject; const promise = new Promise((r, j) => { resolve = r; reject = j; }); running.pending.set(requestId, { resolve, reject });
     try { running.child.send({ type: 'dsh-oom-managed-request', protocolVersion: 1, requestId, bootNonce: running.bootNonce, action, deadlineAt }); return await bounded(promise, Math.max(1, Date.parse(deadlineAt) - Date.now()), 'Trusted lifecycle IPC'); } finally { running.pending.delete(requestId); }
   }
-  async #authenticate(running) { const ready = new URL(running.ready.url), clean = new URL('/', ready); if (!ready.searchParams.get('token')) no('E_HEALTH_TIMEOUT', 'Real DSH authenticated readiness URL is missing', 'unknown'); const missing = await get(clean); const exchange = await get(ready); const cookie = exchange.headers['set-cookie']?.[0]?.split(';')[0]; if (missing.status !== 401 || exchange.status !== 303 || !cookie || !/HttpOnly/i.test(exchange.headers['set-cookie'][0])) no('E_HEALTH_TIMEOUT', 'Real Host authentication exchange failed', 'unknown'); const authenticated = await get(clean, cookie); const invalid = await get(clean, cookie + '-invalid'); if (authenticated.status !== 200 || invalid.status !== 401) no('E_HEALTH_TIMEOUT', 'Real DSH authentication did not enforce its cookie', 'unknown'); return { ok: true, missingStatus: 401, exchangeStatus: 303, authenticatedStatus: 200, invalidCookieStatus: 401 }; }
+  async #authenticate(running) { await this.#recheck(); const ready = new URL(running.ready.url), clean = new URL('/', ready); if (!ready.searchParams.get('token')) no('E_HEALTH_TIMEOUT', 'Real DSH authenticated readiness URL is missing', 'unknown'); const missing = await get(clean); const exchange = await get(ready); const cookie = exchange.headers['set-cookie']?.[0]?.split(';')[0]; if (missing.status !== 401 || exchange.status !== 303 || !cookie || !/HttpOnly/i.test(exchange.headers['set-cookie'][0])) no('E_HEALTH_TIMEOUT', 'Real Host authentication exchange failed', 'unknown'); const authenticated = await get(clean, cookie); const invalid = await get(clean, cookie + '-invalid'); if (authenticated.status !== 200 || invalid.status !== 401) no('E_HEALTH_TIMEOUT', 'Real DSH authentication did not enforce its cookie', 'unknown'); return { ok: true, missingStatus: 401, exchangeStatus: 303, authenticatedStatus: 200, invalidCookieStatus: 401 }; }
   #publicIdentity(running) { return { operationId: running.operationId ?? 'initial', launchAttemptId: running.launchAttemptId, bootNonce: running.bootNonce, hostRunId: running.hostRunId, pid: running.pid, startTime: running.startTime }; }
   async preflight(plan) { await this.#recheck(); const identity = await this.inspectInstallation(); if (!(await this.capabilities()).canApplyLaunchConfig) no('E_BRIDGE_UNAVAILABLE', 'A live trusted lifecycle guard is required'); return { ok: true, installGeneration: identity.installGeneration, launchConfigRevision: identity.launchConfig.revision, launchConfigDigest: identity.launchConfig.digest, resourceSetDigest: this.#catalog.get(plan.effects.runtimeId)?.resourceSetDigest }; }
   async #persist(op) { await atomic(path.join(this.#stateDirectory, 'operations', op.operationId + '.json'), op); }

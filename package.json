@@ -1,11 +1,12 @@
 {
   "name": "dsh-oom-manager",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Runtime and memory diagnostics with verified launch planning for DeepSeek Harness",
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": ">=24.0.0"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "0.3.0-rc.1 || 0.3.0-rc.2"
   },
   "main": "./src/host/index.mjs",
   "exports": {
@@ -31,6 +32,7 @@
     "README.zh-CN.md",
     "LICENSE",
     "CHANGELOG.md",
+    "releases",
     "docs/需求文档.md",
     "assets",
     "docs/roadmap.mmd"
@@ -39,6 +41,7 @@
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
     "test:integration": "node --test tests/integration/*.test.mjs",
+    "test:compat030": "node scripts/verify-030.mjs",
     "test:browser": "node scripts/browser-test.mjs",
     "check": "node scripts/check.mjs",
     "preview": "node scripts/preview.mjs",
@@ -63,7 +66,7 @@
         "@deepseek-ai/dsh-client-connection",
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-settings",
-        "@deepseek-ai/dsh-client-ui-settings-plugins"
+        "@deepseek-ai/dsh-client-ui-slots"
       ]
     }
   },

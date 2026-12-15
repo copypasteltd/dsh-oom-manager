@@ -18,7 +18,7 @@ function validateRuntime(candidate) {
   if (process.platform === 'win32' && !/^[a-z]:[\\/]/i.test(root)) throw new Error('DSH runtime must be on a local drive');
   for (const name of requiredPackages) {
     const manifest = JSON.parse(fs.readFileSync(packagePath(root, name), 'utf8'));
-    if (manifest.name !== '@deepseek-ai/' + name) throw new Error('Invalid DSH package identity: ' + name);
+    if (manifest.name !== '@deepseek-ai/' + name || manifest.version !== '0.2.2-rc.5') throw new Error('Legacy integration requires exact DSH 0.2.2-rc.5: ' + name);
   }
   const hostEntry = path.join(root, 'node_modules', '@deepseek-ai', 'dsh-desktop-host', 'lib', 'index.js');
   if (!fs.statSync(hostEntry).isFile()) throw new Error('Unpacked DSH Host entry is missing');
@@ -26,25 +26,13 @@ function validateRuntime(candidate) {
 }
 
 export function discoverRuntime(env = process.env) {
-  if (env.DSH_RUNTIME_ROOT) return validateRuntime(env.DSH_RUNTIME_ROOT);
-  const candidates = [
-    path.resolve(pluginRoot, '..', 'desktop-host-isolation', 'runtime'),
-    ...(env.LOCALAPPDATA ? [path.join(env.LOCALAPPDATA, 'Programs', 'DeepSeek Harness', 'resources', 'runtime', 'dsh')] : []),
-    path.join(path.dirname(process.execPath), '..', 'dsh'),
-  ];
-  const seen = new Set();
-  for (const candidate of candidates) {
-    if (seen.has(candidate) || !fs.existsSync(candidate)) continue;
-    seen.add(candidate);
-    // An existing runtime with incomplete packages is a failure, never a skip.
-    return validateRuntime(candidate);
-  }
-  return null;
+  // Historical rc.5 checks require explicit selection; never mistake an old tree for the running release.
+  return env.DSH_LEGACY_RUNTIME_ROOT ? validateRuntime(env.DSH_LEGACY_RUNTIME_ROOT) : null;
 }
 
 export function discoverNode(runtime, env = process.env) {
   const executable = process.platform === 'win32' ? 'node.exe' : 'node';
-  const candidates = env.DSH_NODE_EXECUTABLE ? [env.DSH_NODE_EXECUTABLE] : [
+  const candidates = env.DSH_LEGACY_NODE_EXECUTABLE ? [env.DSH_LEGACY_NODE_EXECUTABLE] : [
     path.join(runtime.runtimeRoot, '..', 'node', executable),
     path.join(runtime.runtimeRoot, '..', 'primary-runtime', 'dependencies', 'node', 'bin', executable),
     process.execPath,
@@ -56,7 +44,7 @@ export function discoverNode(runtime, env = process.env) {
     const result = spawnSync(node, ['--version'], { encoding: 'utf8', windowsHide: true, timeout: 5000, env: minimalEnvironment() });
     const version = result.stdout?.trim();
     if (result.error || result.status !== 0 || !/^v24\./.test(version)) {
-      if (env.DSH_NODE_EXECUTABLE) throw new Error('DSH_NODE_EXECUTABLE must run Node 24: ' + (result.error?.message ?? version));
+      if (env.DSH_LEGACY_NODE_EXECUTABLE) throw new Error('DSH_NODE_EXECUTABLE must run Node 24: ' + (result.error?.message ?? version));
       continue;
     }
     return { nodeExecutable: node, nodeVersion: version.slice(1) };

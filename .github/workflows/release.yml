@@ -26,6 +26,13 @@ jobs:
         shell: bash
         run: |
           node -e 'const fs=require("node:fs"),p=require("node:path");const root=fs.realpathSync(process.env.RUNNER_TEMP);const d=p.join(root,"dsh-oom-tests");fs.mkdirSync(d,{recursive:true});const real=fs.realpathSync(d);fs.appendFileSync(process.env.GITHUB_ENV,["TEMP=","TMP=","TMPDIR="].map(k=>k+real).join("\n")+"\n");console.log(JSON.stringify({node:process.version,testTemp:real,previousTemp:require("node:os").tmpdir()}))'
+      - name: Install pinned official rc.2 contract fixture
+        run: pnpm --dir tests/fixtures/rc030-runtime install --frozen-lockfile --ignore-scripts --ignore-workspace --config.auto-install-peers=false
+      - name: Verify real rc.2 service contracts
+        shell: bash
+        env:
+          DSH_COMPAT_RUNTIME: ${{ github.workspace }}/tests/fixtures/rc030-runtime
+        run: pnpm test:compat030
       - run: pnpm build
       - name: Run release regression tests
         shell: bash
@@ -75,6 +82,13 @@ jobs:
         shell: bash
         run: |
           node -e 'const fs=require("node:fs"),p=require("node:path");const root=fs.realpathSync(process.env.RUNNER_TEMP);const d=p.join(root,"dsh-oom-tests");fs.mkdirSync(d,{recursive:true});const real=fs.realpathSync(d);fs.appendFileSync(process.env.GITHUB_ENV,["TEMP=","TMP=","TMPDIR="].map(k=>k+real).join("\n")+"\n");console.log(JSON.stringify({node:process.version,testTemp:real,previousTemp:require("node:os").tmpdir()}))'
+      - name: Install pinned official rc.2 contract fixture
+        run: pnpm --dir tests/fixtures/rc030-runtime install --frozen-lockfile --ignore-scripts --ignore-workspace --config.auto-install-peers=false
+      - name: Verify real rc.2 service contracts
+        shell: bash
+        env:
+          DSH_COMPAT_RUNTIME: ${{ github.workspace }}/tests/fixtures/rc030-runtime
+        run: pnpm test:compat030
       - run: pnpm build
       - run: node --test --test-concurrency=1 --test-timeout=120000 tests/*.test.mjs
       - run: pnpm check

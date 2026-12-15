@@ -1,11 +1,14 @@
 import { randomBytes } from 'node:crypto';
+import { legacyDesktopSupported } from '../../src/shared/runtime-support.mjs';
 import { CAPABILITIES, MAX_REQUEST_MS, PROTOCOL, REQUEST_TYPE, RESPONSE_TYPE, DesktopBridgeError, applyInput, configureInput, fail, record } from './protocol.mjs';
 
 // This transport is only for the Host process already owned by the patched shell.
 // It creates no HTTP endpoint, socket listener, or renderer IPC authority.
-export function createCooperativeDesktopAdapter({ processObject = process, timeoutMs = 120000 } = {}) {
+export function createCooperativeDesktopAdapter({ processObject = process, timeoutMs = 120000, legacyOptIn = false, runtimeIdentity } = {}) {
   if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > MAX_REQUEST_MS) fail('E_INPUT', 'Invalid bridge timeout');
-  const supported = processObject.env?.DSH_OOM_BRIDGE_PROTOCOL === '1';
+  // Legacy private IPC is unsafe on current Desktop protocol 5.
+  const proof = runtimeIdentity && Object.freeze({ ...runtimeIdentity });
+  const supported = () => processObject.env?.DSH_OOM_BRIDGE_PROTOCOL === '1' && legacyDesktopSupported({ legacyOptIn, runtimeIdentity: proof, processObject });
   const pending = new Map(); let disposed = false;
   const rejectAll = () => { for (const item of pending.values()) item.reject(new DesktopBridgeError('E_BRIDGE_UNAVAILABLE', 'Desktop parent IPC disconnected')); };
   const onMessage = message => {
@@ -27,7 +30,7 @@ export function createCooperativeDesktopAdapter({ processObject = process, timeo
   };
   processObject.on?.('message', onMessage); processObject.on?.('disconnect', rejectAll);
   async function request(operation, input) {
-    if (!supported || disposed || !processObject.connected || typeof processObject.send !== 'function') fail('E_BRIDGE_UNAVAILABLE', 'A supported Desktop owner parent is required');
+    if (!supported() || disposed || !processObject.connected || typeof processObject.send !== 'function') fail('E_BRIDGE_UNAVAILABLE', 'An explicitly selected verified legacy rc.5 Desktop owner is required');
     if (pending.size) fail('E_BRIDGE_BUSY', 'A Desktop confirmation is already pending');
     const requestId = randomBytes(16).toString('hex'), expiresAt = Date.now() + timeoutMs; let timer;
     try {
@@ -40,7 +43,7 @@ export function createCooperativeDesktopAdapter({ processObject = process, timeo
   }
   return Object.freeze({
     capabilities: () => {
-      const connected = supported && !disposed && processObject.connected === true;
+      const connected = supported() && !disposed && processObject.connected === true;
       return { ...CAPABILITIES, runtimeInfo: connected, launchConfig: connected, nativeConfirmation: connected, deferredApply: connected, connected };
     },
     inspectRuntime: () => request('inspect', {}),

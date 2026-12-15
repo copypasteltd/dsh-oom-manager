@@ -8,6 +8,7 @@ import { randomBytes } from 'node:crypto';
 import { LaunchConfigStore } from '../integration/desktop/config-store.mjs';
 import { createParentController, createOwnedIpcDispatcher } from '../integration/desktop/shell-bridge.mjs';
 import { createCooperativeDesktopAdapter } from '../integration/desktop/cooperative-adapter.mjs';
+import { SUPPORTED_BUILD } from '../integration/desktop/supported-build.mjs';
 import { runRestartHelper, validateQuitProof, waitForParentExit } from '../integration/desktop/restart-helper.mjs';
 const request = (operation, input) => ({ type: 'runtime-manager', protocol: 1, requestId: randomBytes(16).toString('hex'), operation, input, expiresAt: Date.now() + 120000 });
 async function fixture(t, respond, options = {}) {
@@ -74,7 +75,7 @@ test('disconnect during parent reply cannot escape as an unhandled rejection', a
 test('cooperative client uses inherited IPC only and propagates native denial', async () => {
   const proc = new EventEmitter(); proc.connected = true; proc.env = { DSH_OOM_BRIDGE_PROTOCOL: '1' };
   proc.send = (message, cb) => { cb(); queueMicrotask(() => proc.emit('message', { type: 'runtime-manager-result', protocol: 1, requestId: message.requestId, ok: false, error: { code: 'E_CONSENT_DENIED', message: 'Native confirmation was declined' } })); };
-  const adapter = createCooperativeDesktopAdapter({ processObject: proc });
+  const adapter = createCooperativeDesktopAdapter({ processObject: proc, legacyOptIn: true, runtimeIdentity: { dshVersion: '0.2.2-rc.5', desktopVersion: '0.2.2-rc.5', archiveSha256: SUPPORTED_BUILD.archiveSha256 } });
   await assert.rejects(adapter.inspectRuntime(), { code: 'E_CONSENT_DENIED' }); adapter.dispose();
   const standalone = createCooperativeDesktopAdapter({ processObject: { connected: false } });
   await assert.rejects(standalone.inspectRuntime(), { code: 'E_BRIDGE_UNAVAILABLE' }); standalone.dispose();

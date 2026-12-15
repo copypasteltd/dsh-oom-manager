@@ -1,5 +1,17 @@
 # Changelog / 更新说明
 
+## 0.2.0 — 2026-12-15
+
+- Declare exact DSH `0.3.0-rc.1 || 0.3.0-rc.2` and Node `^24.22.3 || >=26.13.1`. / 精确声明当前DSH与Node范围。
+- Repair HTTP 400 caused by repeated admission and missing nested authentication injection: consume WebServer's third admitted Peer with required authentication. / 使用WebServer已准入Peer，保留认证。
+- Permit revisioned monitoring/draft writes only for a local owner with loopback server/socket, matching Host/port, remote authorities disabled and no forwarding headers; remote owners remain read-only. / 本地owner严格校验后可保存，远程owner只读。
+- Disable all launch capabilities by default without constructing the Desktop facade or sending IPC, even when the old protocol marker is set. Retain rc.5 code only behind explicit legacy opt-in and exact proof. / 默认不构造旧桥、不发送IPC，旧适配仅作隔离实验。
+- Register independent `settings.section`; use native locale registration/subscription, temporary panel-only Chinese/English override cleared on Host locale change, and inherited font/theme tokens. / 独立设置入口、跟随宿主语言与字体。
+- rc.2 official-service integration reports 10/10: actual Cordis/WebServer/Connection, synthetic credential provider, PID, storage revisions, owner/auth/origin/revocation and unload/reload boundaries. / 服务集成与实际Desktop、浏览器验收分开。
+- Actual rc.1 candidate installation and Desktop metric/monitoring-save/language smoke passed without Host restart; rc.2 Desktop/native protocol 5 remains unverified and launch stays disabled. / rc.1真实读数、监测保存／恢复、中英面板已验收，启动兼容未扩大。
+
+All earlier entries below describe historical DSH 0.2.2-rc.5 work and their original plugin versions. / 以下记录属于历史rc.5及其原插件版本。
+
 ## 0.1.0 — 2026-12-06
 
 - Harden Windows atomic journal publication against transient sharing/filter holds with a bounded 1710ms same-rename retry window; permanent failures still preserve the old journal and fail closed. / Windows日志原子替换增加有界1710ms同次rename重试，持续失败仍保留原日志并安全停止。

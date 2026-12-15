@@ -1,4 +1,8 @@
-# Local Windows rc.5 Desktop bridge
+# Historical Windows rc.5 Desktop bridge — archived experiment
+
+**0.2.0 status (2026-12-15): this guide is only for DSH 0.2.2-rc.5 / Node 24.21.0 historical experiments. It is not a DSH 0.3 installation guide.** The current Host plugin disables launch completely by default, does not construct the Desktop facade, and sends no legacy IPC even with `DSH_OOM_BRIDGE_PROTOCOL=1`. rc.1/rc.2 Desktop/native startup protocol 5 remains unqualified; disabling it is not an implemented launcher fix.
+
+Legacy constructor use requires explicit `legacyOptIn:true` plus exact version/hash/manifest proof. The flag or protocol marker alone is insufficient. All support, commands, probes and test results below refer only to the pinned historical rc.5 builds. Old alpha.4 installed checks do not prove current Desktop compatibility.
 
 This transparent adapter supports the exact official stock Windows rc.5 build and one separately identified experimental local Node baseline. It is not an official, all-version Desktop API. Nothing in this directory runs installation, profile changes, quit, or restart automatically.
 
@@ -60,7 +64,10 @@ Restoration verifies the exact original archive backup, recomputes the expected 
 Import createCooperativeDesktopAdapter from [cooperative-adapter.mjs](./cooperative-adapter.mjs). Keep this adapter separate from RuntimeAdapterV1. It does not implement the transactional supervisor contract.
 
 ~~~js
-const bridge = createCooperativeDesktopAdapter();
+// Historical isolated harness only; also provide the exact required proof.
+const bridge = createCooperativeDesktopAdapter({
+  legacyOptIn: true, runtimeIdentity: verifiedLegacyRuntimeIdentity,
+});
 const state = await bridge.inspectRuntime();
 const saved = await bridge.requestConfigure({
   expected: state.launchConfig.expected,

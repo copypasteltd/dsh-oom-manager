@@ -6,7 +6,8 @@ import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
-import { discoverRuntime, discoverNode, pluginRoot } from '../../scripts/integration-host.mjs';
+import { pluginRoot } from '../../scripts/integration-host.mjs';
+import { supportsRuntimeNodeVersion } from '../../src/shared/runtime-support.mjs';
 
 function packageManagerCli(name, runtime, node) {
   const override = process.env[name === 'npm' ? 'DSH_NPM_CLI' : 'DSH_PNPM_CLI'];
@@ -27,10 +28,9 @@ function packageManagerCli(name, runtime, node) {
 }
 
 test('actual npm tarball installs into an isolated profile with offline pnpm', { timeout: 90000 }, async t => {
-  const runtime = discoverRuntime();
-  if (!runtime) { t.skip('Unpacked DSH runtime absent; no packed installation was simulated. Set DSH_RUNTIME_ROOT.'); return; }
-  assert.match(process.versions.node, /^24[.]/, 'Run this package installation test under bundled Node 24');
-  const node = discoverNode(runtime);
+  assert(supportsRuntimeNodeVersion(process.versions.node), 'Use the DSH 0.3-supported Node range');
+  const node = {nodeExecutable:process.execPath,nodeVersion:process.versions.node};
+  const runtime = {runtimeRoot:path.dirname(process.execPath)};
   const npm = packageManagerCli('npm', runtime, node);
   const pnpm = packageManagerCli('pnpm', runtime, node);
   const tarballParent = path.join(pluginRoot, '.local', 'tarball');
@@ -86,7 +86,7 @@ test('actual npm tarball installs into an isolated profile with offline pnpm', {
     assert.equal(host.name, source.name); assert.equal(host.CHANNEL, '/dsh-oom-manager'); assert.equal(typeof host.apply, 'function');
     assert.deepEqual(host.inject, ['connection', 'webServer']);
     const client = fs.readFileSync(clientPath, 'utf8');
-    assert.match(client, /window[.]__ModuleLoader__[.]load/); assert(client.includes('dsh-oom-manager')); assert(client.includes('settings.plugins.tab'));
+    assert.match(client, /window[.]__ModuleLoader__[.]load/); assert(client.includes('dsh-oom-manager')); assert(client.includes('settings.section')); assert(!client.includes('settings.plugins.tab'));
     assert.equal(installed.dsh.bundle.patch, './cordis.patch.yml');
     assert.equal(fs.readFileSync(patchPath, 'utf8'), fs.readFileSync(path.join(pluginRoot, 'cordis.patch.yml'), 'utf8'));
     assert.match(fs.readFileSync(patchPath, 'utf8'), /name: dsh-oom-manager/);

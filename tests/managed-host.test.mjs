@@ -15,7 +15,7 @@ async function fixture(t) {
   const runtime = discoverRuntime(); if (!runtime) { t.skip('Real unpacked DSH runtime absent; no mock substituted'); return null; } const node = discoverNode(runtime);
   const scratch = await mkdtemp(path.join(process.platform === 'win32' ? path.parse(os.tmpdir()).root : os.tmpdir(), 'dsh-oom-managed-'));
   const profile = await createManagedIsolatedProfile({ dataDirectory: path.join(scratch, 'data') });
-  const catalog = [await inspectManagedRuntime({ runtimeId: 'trusted-node', executable: node.nodeExecutable, runtimeRoot: runtime.runtimeRoot, hostEntry: runtime.hostEntry, nodeVersion: node.nodeVersion,
+  const catalog = [await inspectManagedRuntime({ legacyOptIn: true, runtimeId: 'trusted-node', executable: node.nodeExecutable, runtimeRoot: runtime.runtimeRoot, hostEntry: runtime.hostEntry, nodeVersion: node.nodeVersion,
     runtimeDigest: hash({ nodeVersion: node.nodeVersion, runtime: 'verified-local-rc5-test' }), resourceSetDigest: hash('real-local-runtime-test-resources'),
     heapPolicies: [256, 512, 768].map(oldSpaceMiB => ({ id: 'measured-node24-' + oldSpaceMiB, oldSpaceMiB, minHeapLimitBytes: oldSpaceMiB * MiB, maxHeapLimitBytes: (oldSpaceMiB + 384) * MiB })) })];
   const options = { ...profile, stateDirectory: path.join(scratch, 'adapter'), catalog, initialRuntimeId: 'trusted-node', initialOldSpace: { mode: 'explicit', limitMiB: 512 } }; const adapter = await ManagedHostAdapter.create(options);
